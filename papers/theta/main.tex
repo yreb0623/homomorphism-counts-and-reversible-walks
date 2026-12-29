@@ -1,0 +1,947 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Theta graph bounds and moments of reversible walks},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\ThetaG}{\Theta}
+\newcommand{\Om}{\Omega}
+\title{Theta graph bounds and moments of reversible walks}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+For a symmetric Markov density, which graph without a $K_4$ minor
+has the largest homomorphism density at given cycle rank $b\ge1$
+and girth at least $2r$, for an integer $r\ge2$? A maximizer for every host is
+formed by $b+1$ paths of length $r$ between two vertices. Its
+density is a moment of the $r$-step transition density.
+We determine the exact one-step integrability threshold for each
+real moment of order $p\ge2$, including continuity at the threshold.
+On a fixed space we ask whether compressions by finite partition
+projections tending strongly to the identity recover the walk
+density in $L^p$. We also ask whether convergence of the moment
+upgrades weak operator convergence to strong operator convergence
+and convergence of the walk densities in $L^p$.
+Each assertion holds universally exactly when $p=2$, or $r=2$ and
+$p$ is an integer. These approximation results allow transitions
+without a one-step density. The negative examples for partitions
+already have a strictly positive one-step density.
+\end{abstract}
+
+\section{A single walk moment}
+
+Two parameters of a graph have different roles in an upper bound on
+its homomorphism density. A lower bound on cycle length determines how
+many steps a transition can take before we need a density estimate.
+The number of independent cycles determines how many copies of a
+density may need to be multiplied. For graphs without a $K_4$ minor,
+the resulting estimate is exact. Its proof has to deal with two
+obstacles. Different paths can attach to overlapping arcs, and the
+distribution at a cut vertex need not be stationary after the rest of
+the graph has been integrated out. We change the reference walk at
+each attachment and keep track of arbitrary vertex weights.
+
+Let $(\Om,\mu)$ be a standard Borel probability space. A reversible
+Markov transition $P$ is a probability kernel such that
+$\mu(dx)P(x,dy)$ is symmetric. It also acts on $L^2(\mu)$ as a
+self-adjoint contraction. Write
+\[
+ M_j(dx,dy)=\mu(dx)P^j(x,dy),\qquad
+ f_j=\frac{dM_j}{d\mu^2}\quad\text{when this density exists}.
+\]
+Powers of $P$ are compositions. Powers of functions under an integral
+are pointwise. If $M_1$ has density $W$, call $W$ a Markov density.
+Thus $W\ge0$ is symmetric and has row integral one almost everywhere.
+There is no common upper bound on its entries. In this case every
+$f_j$ exists. For a finite simple undirected graph $H$ put
+\[
+ t(H,W)=\int_{\Om^{V(H)}}\prod_{uv\in E(H)}W(x_u,x_v)
+              \dd\mu^{V(H)},\qquad
+ b(H)=|E(H)|-|V(H)|+c(H),
+\]
+where $c(H)$ counts connected components. We allow infinite integrals.
+For integers $r\ge2$ and $b\ge1$, let $\ThetaG_{r,b+1}$ consist of
+$b+1$ paths of length $r$ sharing their two endpoints, all internal
+vertices distinct.
+
+\begin{theorem}[Extremal graph]\label{th:upper}
+Suppose $H$ has no $K_4$ minor, all its cycles have length at least
+$2r$, and $b=b(H)\ge1$. For every Markov density $W$,
+\begin{equation}\label{eq:extreme}
+ t(H,W)\le t(\ThetaG_{r,b+1},W)=\int f_r^{b+1}\dd\mu^2 .
+\end{equation}
+The graph on the right satisfies the same hypotheses. Neither
+connectedness nor bipartiteness of $H$ is required.
+For each $r,b$ one Markov density has $f_r$ in every $L^s$,
+$1\le s<b+1$, but infinite right side.
+\end{theorem}
+
+For example, among triangle-free graphs with no $K_4$ minor
+and cycle rank $b$, a maximizer is $K_{2,b+1}$ ($r=2$). Forests always have density one by successive
+leaf integration. Theorem~\ref{th:upper} gives no lower bound of one
+for a general pattern.
+
+For $2\le p<\infty$ real and $r\ge2$ integral, let $q_*=q_*(r,p)$
+be the unique solution $q\ge2$ of $\Phi_r(q)=p$, where
+\begin{equation}\label{eq:phi}
+ \Phi_{2l}(q)=2(q-1)^l,\qquad
+ \Phi_{2l+1}(q)=q(q-1)^l.
+\end{equation}
+These functions start at two and increase strictly to infinity.
+
+\begin{theorem}[One-step threshold]\label{th:q}
+For $1\le q\le\infty$ the implication
+\[
+             W\in L^q(\mu^2)\quad\Longrightarrow\quad f_r\in L^p(\mu^2)
+\]
+holds for all Markov densities on all such spaces if and only if
+$q\ge q_*$. If $W_n,W$ are Markov densities on the same space
+and $W_n\to W$ in $L^{q_*}$, then $f_{r,n}\to f_r$ in $L^p$.
+In particular for integer $p\ge2$ the exact one-step threshold
+guaranteeing finiteness for every graph in Theorem~\ref{th:upper}
+with $1\le b\le p-1$ is $q_*(r,p)$.
+\end{theorem}
+
+Thus $q_*(2,p)=1+p/2$ and $q_*(3,p)=(1+\sqrt{1+4p})/2$.
+The thresholds are for the whole class. A specific graph may need
+less integrability.
+
+The third question concerns a change in the order of two operations.
+For an orthogonal projection $E$ given by conditional expectation on
+a finite measurable partition into positive-mass cells, $EPE$ is a
+reversible transition with a bounded density. In general $(EPE)^r$
+differs from $EP^rE$. A sequence of partitions is \emph{exhausting}
+if it refines successively and generates the sigma-field modulo null
+sets. Its projections tend strongly to the identity on $L^2$.
+For transitions with $f_r\in L^p$, put
+\[
+                    A_{r,p}(P)=\int f_r^p\dd\mu^2 .
+\]
+
+\begin{theorem}[Two approximation tests]\label{th:limits}
+Fix $r,p$ as in \eqref{eq:phi}. In each test the transitions are
+reversible on the same probability space and have $r$-step densities
+in $L^p$. A one-step density is optional. Consider the following
+universal assertions over all spaces and all such transitions.
+\begin{enumerate}
+\item For every sequence of finite partition projections $E_n\to I$
+strongly, the $r$-step densities for $E_nPE_n$ converge to $f_r$
+in $L^p$.
+\item If $P_n\to P$ weakly as operators on $L^2$ and
+$A_{r,p}(P_n)\to A_{r,p}(P)$, then $P_n\to P$ strongly as
+operators and $f_{r,n}\to f_r$ in $L^p$.
+\end{enumerate}
+Each assertion holds if and only if
+\begin{equation}\label{eq:range}
+                  p=2\qquad\text{or}\qquad r=2,\ p\in\mathbb Z .
+\end{equation}
+In every other case the first assertion fails for a single
+$W\ge1/4$ in all $L^q$, $1\le q<q_*$. Along one exhausting
+sequence the $L^p$ norms tend to infinity, and along another the
+densities converge in $L^p$. The first assertion also fails for
+a transition with $W\ge1/4$ and $f_r\in L^{p+\epsilon}$ for some
+$\epsilon>0$, possibly a different example. The second assertion
+fails even with uniformly bounded one-step densities and identical
+values of $A_{r,p}$.
+\end{theorem}
+
+\paragraph{Relation to prior work.}
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy, abbreviated KLS,
+study partition approximation and integrability for Markov spaces
+\cite{KLS}. At $r=2$ the density $f_2$ is also the density of two
+conditionally independent leaves given a common stationary centre,
+after averaging out that centre. The integer $p\ge2$ partition result
+for exhausting sequences is a case of \cite[Lemma~6.12]{KLS}.
+Our argument handles projections converging strongly without nesting
+and gives the second test too. We take the statement in its context
+of complete bipartite counts with integer part sizes. The noninteger
+examples rule out an extension to arbitrary real $p>2$. We use no
+assertion about $p=1$.
+
+For integer $p$, the question about compression is related to the
+step Sidorenko property, the comparison before and after averaging
+on a partition. For connected graphs the correspondence with weak
+norms is given in \cite[Theorem~2.14, Corollary~3.24 and Theorem~3.25]{DGH}.
+Here both kernels have prescribed unit row integrals. We give
+explicit examples at the one-step integrability threshold from
+below, and include noninteger moments, which need not count any
+integer number of paths. The noninteger obstruction uses the
+entrywise power phenomenon of FitzGerald and Horn \cite{FH},
+as presented in \cite[Theorem~2.1]{GKR}.
+
+\section{Attaching paths and entire networks}
+
+Throughout this section $P$ has a one-step density $W$. Fix real
+$h\ge1$ and put $M=\int f_r^{h+1}\dd\mu^2<\infty$, $C=M^{1/h}$.
+Write $\eta_H$ for the measure with density equal to the edge product
+in $t(H,W)$. In particular $\eta_H$ need not be a probability.
+For the weighted estimates throughout this section assume that each
+norm of a weight or test function on the right is finite.
+All integrations of nonnegative functions can first be read in the
+extended sense. Inequalities with test functions follow by truncation
+where needed. Use $h/0=\infty$.
+
+\begin{lemma}[Weights on a cycle]\label{lem:cycle}
+For $j\ge r$, $d\ge1$, $j+d\ge2r$,
+\begin{equation}\label{eq:pair}
+                      \|f_j\|_{L^h(M_d)}\le C .
+\end{equation}
+On a cycle of length $L\ge2r$, consider finitely many positions,
+each a vertex with reference law $\lambda_i=\mu$ or two vertices
+joined by an arc of length $1\le d_i\le L-r$ with
+$\lambda_i=M_{d_i}$. They may overlap or repeat.
+For nonnegative functions $B_i$ of the corresponding labels and
+$u_i\ge0$ with $\sum_i u_i\le h-1$,
+\begin{equation}\label{eq:cycle}
+       \int\prod_i B_i\dd\eta_{C_L}
+       \le C\prod_i\|B_i\|_{L^{h/u_i}(\lambda_i)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The density $f_j$ is $f_r$ averaged in the first variable by
+$P^{j-r}$. By Jensen, reversibility, H\"older and contraction,
+\[
+ \int f_j^h\dd M_d
+ \le\int f_r^h f_{d+j-r}\dd\mu^2
+ \le\|f_r\|_{h+1}^h\|f_{d+j-r}\|_{h+1}\le M .
+\]
+Here $d+j-r\ge r$. At an indicated pair the marginal of the cycle
+measure is $f_{L-d_i}M_{d_i}$ by integration along both arcs.
+Its density has $L^h$ norm at most $C$ by \eqref{eq:pair}.
+Projection of an adjacent pair gives the same bound at one vertex
+by conditional Jensen. This also bounds the total mass by $C$.
+
+An index with $u_i=0$ costs only its essential supremum, by absolute
+continuity of the marginal. This suffices at $h=1$. For $h>1$ and
+$u_i>0$, H\"older at one position gives
+\[
+ \int B_i^{(h-1)/u_i}\dd\eta_{C_L}
+       \le C \|B_i\|_{L^{h/u_i}(\lambda_i)}^{(h-1)/u_i}.
+\]
+Apply H\"older on the cycle with reciprocal exponents $u_i/(h-1)$
+and use its total mass for any remainder.
+\end{proof}
+
+A two-terminal network has two distinct ordered terminals.
+Series composition concatenates networks by identifying the second
+terminal of one with the first of the next. Parallel composition
+identifies first terminals and second terminals respectively.
+There are no other identifications. We use expressions obtained from
+edges by these operations, retaining edge multiplicities. In the
+next lemma the resulting graph must be simple. Its kernel $K_N$
+is obtained by integrating the edge product times nonnegative internal
+vertex weights $g_v$ over all labels except the two terminals.
+
+\begin{lemma}[Network estimate]\label{lem:network}
+Let $N$ be such a network of cycle rank $a$ with all cycles of
+length at least $2r$. Give its internal vertices numbers $w_v\ge0$
+of sum $s$. Write $j$ for the shortest terminal distance. If
+\[
+       j\ge r,\qquad d\ge1,\qquad j+d\ge2r,\qquad a+1+s\le h,
+\]
+then
+\begin{equation}\label{eq:net}
+  \|K_N\|_{L^{h/(a+1+s)}(M_d)}
+    \le C^{a+1}\prod_{v\ {\rm internal}}\|g_v\|_{L^{h/w_v}(\mu)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use induction on expression size. Choose a shortest path $D$ by
+concatenating shortest paths in series and selecting one child of
+least distance in parallel. At a parallel choice set aside each
+unused child $N_i$ intact and recurse only on the chosen child.
+Thus the network is $D$ together with the $N_i$, whose interiors
+are disjoint from $D$ and from each other. Each $N_i$ attaches
+across a subpath of length $d_i$ of $D$. Denote its distance, rank
+and sum of internal weight parameters by $j_i,a_i,s_i$. We have
+\[
+ j_i\ge d_i,\qquad j_i+d_i\ge2r,\qquad a=\sum_i(a_i+1).
+\]
+Indeed the two paths form a cycle, and each attachment adds the
+rank of the child plus one. In particular $j_i\ge r$.
+
+Close $D$ by an external path of length $d$ to get a cycle of
+length $L=j+d$. Testing the left side of \eqref{eq:net} against
+a nonnegative function $A$ of the two terminals means integrating
+$A K_N$ against $M_d$. This is exactly the cycle integral with
+$A$, the internal weights on $D$ and the child kernels inserted.
+For $A$ use the external arc. For each child use the shorter arc
+\[
+   l_i=\min(d_i,L-d_i),\qquad
+   j_i+l_i=\min(j_i+d_i,j_i+L-d_i)\ge2r.
+\]
+The second entry in the minimum is at least $L$. Also $L-l_i\ge r$.
+Thus the reference laws $M_{l_i}$ meet both the cycle and the
+inductive requirements. This choice avoids a restriction on the
+positions of the series cuts.
+
+Use $u_i=a_i+1+s_i$ for $K_{N_i}$, the given $w_v$ for the
+internal vertices of $D$, and $h-a-1-s$ for $A$. The sum is
+$h-1$. Apply Lemma~\ref{lem:cycle} and the induction hypothesis
+to each child. This includes a path as the case of no children.
+The exponent of $C$ is $1+\sum_i(a_i+1)=a+1$. Taking the supremum
+over tests of dual norm at most one proves \eqref{eq:net},
+including bounded tests when the left exponent is one.
+\end{proof}
+
+\begin{lemma}[Choice of an external edge]\label{lem:structure}
+In a simple $2$-connected graph with at least three vertices and
+no $K_4$ minor, deleting any specified edge leaves a series-parallel
+network with the endpoints of that edge as terminals.
+\end{lemma}
+\begin{proof}
+This is a standard reduction, related to \cite[Theorems~1--2 and Corollary~4]{Duffin}.
+We include the argument. First there is a vertex of degree two away
+from the specified ends. Use induction starting with a triangle.
+A $3$-connected graph has a $K_4$ minor. Indeed deleting one vertex
+leaves a graph of minimum degree at least two, hence a cycle.
+The component off the cycle containing the deleted vertex in the
+original graph has at least three neighbors on the cycle by
+$3$-connectivity. Contract the component to one vertex and shorten each of the
+three arcs between consecutive chosen neighbours to a single edge.
+The three neighbours remain distinct and give a triangle.
+
+Otherwise take a separating pair $a,b$. Of the components remaining
+after their deletion choose one containing neither end of the specified
+edge outside the pair. This is possible since the ends are adjacent.
+Every such component meets both $a,b$ by edges. Keep the chosen
+component, the pair and the edge $ab$, adding the edge if necessary.
+This smaller graph is a minor, using a path via another component.
+It remains $2$-connected because after any single deletion a detour
+through the outside can be replaced by the edge $ab$ or by a single
+surviving endpoint. Induction with specified edge $ab$ finds the
+required vertex, whose degree is unchanged in the original graph.
+
+Suppress this degree-two vertex and keep only one edge between its
+neighbors. This is a minor and preserves $2$-connectivity down to
+the final edge, since any path through the removed vertex can use
+the new edge. Reverse the steps, keeping the specified edge throughout.
+Each step subdivides a different edge or adds a two-edge path parallel
+to an existing edge. The first added path is parallel to the specified
+edge, and any subsequent path parallel to it is put in parallel
+with the remaining network. All other steps substitute a series or
+parallel network at a leaf edge of that network.
+\end{proof}
+
+\begin{proposition}[Weighted bound]\label{prop:weighted}
+Suppose $H$ has no $K_4$ minor, all cycles have length at least
+$2r$, and $b=b(H)\ge0$. For nonnegative $g_v$ and $w_v\ge0$ with
+$b+\sum_v w_v\le h$ and finite norms on the right,
+\begin{equation}\label{eq:weighted}
+ \int\prod_v g_v(x_v)\dd\eta_H
+       \le C^b\prod_v\|g_v\|_{L^{h/w_v}(\mu)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a $2$-connected graph on at least three vertices, reserve an edge
+$xy$ and use Lemma~\ref{lem:structure} on the rest. The network
+has rank $b-1$ and terminal distance at least $2r-1$.
+Apply Lemma~\ref{lem:network} with $d=1$ and use H\"older against
+$M_1$ for the terminal weights and the kernel. Both marginals of
+$M_1$ are $\mu$. The one-edge and one-vertex cases are immediate.
+
+Induct now on the number of edges for a connected graph with a cut
+vertex $v$. Split at $v$ into two smaller connected graphs, meeting
+only there. In the first graph $B$ integrate everything but $x_v$,
+omitting $g_v$, and call the resulting function $R_B$. Put
+$u=b(B)+\sum_{z\in V(B)\setminus\{v\}}w_z$.
+The bound on $B$ with a test at $v$ of parameter $h-u$ gives
+\[
+ \|R_B\|_{h/u}\le C^{b(B)}
+          \prod_{z\in V(B)\setminus\{v\}}\|g_z\|_{h/w_z}
+\]
+by duality, also at $u=0,h$. Use $g_v R_B$ on the second graph
+with parameter $w_v+u$ and apply H\"older. Ranks add. Different
+components contribute by multiplication, including isolated vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}, except for sharpness of the moment]
+Take $h=b$ and all weights one with parameters zero in
+Proposition~\ref{prop:weighted}. If $M$ is infinite the inequality
+is automatic. Integrating the paths independently gives the stated
+equality. Their union has $(b+1)r$ edges and $2+(b+1)(r-1)$
+vertices, hence rank $b$, and every cycle has length $2r$.
+It has at most two vertices of degree at least three. A $K_4$
+minor would give a subdivision of $K_4$, by joining the three
+attachment vertices inside each branch set to a median in a tree
+spanning them. Repeated attachment vertices are allowed and give
+zero-length arms at the median. Four vertices of degree at least
+three would be required.
+\end{proof}
+
+\section{The one-step integrability threshold}
+
+\subsection{Integrating from the middle}
+
+Write $q=q_*(r,p)$ and $t=q-1$. Test the $r$-step density against
+a nonnegative $Z(x_0,x_r)$ of $L^{p'}$ norm at most one,
+$p'=p/(p-1)$. Allow a different measurable function $F_e$ on
+each path edge and bound the absolute row and column integrals of
+that function by $D_e<\infty$. We claim that for exponents
+$\theta_e>0$ specified below,
+\begin{equation}\label{eq:mixed}
+ \int Z(x_0,x_r)\prod_{e=ij}|F_e(x_i,x_j)|\dd\mu^{r+1}
+ \le\prod_e D_e^{1-\theta_e}\|F_e\|_q^{\theta_e}.
+\end{equation}
+We can assume positive $D_e$ and finite $L^q$ norms.
+
+Assign the reciprocal exponents for successive uses of H\"older
+from the two ends inwards. Reserve $1/p'$ at each endpoint for $Z$.
+The amount available there is $x=1/p$. On an edge towards the
+middle use $x$ at the outer vertex and $1-tx$ at the inner one,
+leaving $tx$ for the next edge. After $i$ steps the available
+amount is $x_i=t^i/p$.
+\begin{itemize}
+\item For $r=2l+1$ we have $x_l=1/q$. Use this at both ends of
+the central edge.
+\item For $r=2l$ we have $x_{l-1}=1/(2t)\le1/q$. The central
+vertex receives $1/2$ from either side.
+\end{itemize}
+Thus all outer amounts used are positive and at most $1/q$.
+On an edge with outer amount $x$ put $\theta_e=qx$ and on the
+central edge, if present, put $\theta_e=1$.
+
+Perform the integrations in the \emph{reverse} direction, from the
+middle outwards. The two middle vertices for odd $r$ can be integrated
+in either order. Each ordinary edge first sees the inner variable $u$,
+then the outer variable $v$, giving
+\[
+ \left\|\,\|F_e(u,v)\|_{L^{1/(1-tx)}(du)}\right\|_{L^{1/x}(dv)}
+          \le D_e^{1-\theta_e}\|F_e\|_q^{\theta_e}.
+\]
+Here the norms use $\mu$ in both variables. At fixed $v$ interpolate
+between $L^1$ and $L^q$ using $1-tx=1-\theta_e+\theta_e/q$.
+Then $\theta_e/x=q$ gives the outer norm. On a central edge both
+exponents are $q$, and on $Z$ both are $p'$. At each variable the
+assigned reciprocals sum to one, so successive H\"older inequalities
+give \eqref{eq:mixed}. In particular a factor left at a neighboring
+vertex is the inner norm of exactly that edge, as required.
+Starting the integration at the ends would generally demand a
+different mixed norm.
+
+Apply \eqref{eq:mixed} to the density $W$ on every edge and use
+duality. This proves sufficiency in Theorem~\ref{th:q}, also for
+$q$ above the threshold by inclusion of normed spaces on a probability
+space. For continuity replace one edge at a time. On a difference
+$W_n-W$ one may take $D_e=2$, and on the other edges $D_e=1$.
+Every $\theta_e$ is positive, so the telescoping sum tends to zero
+in $L^p$ when $W_n\to W$ at the threshold.
+
+\subsection{Completing row sums}
+
+Here and below we use the following elementary operation. Let $V$
+be a symmetric nonnegative kernel with row integrals at most $1/2$. Put
+\begin{equation}\label{eq:correction}
+ d=1-V\one,\qquad B=\frac{d\otimes d}{\int d\dd\mu},
+ \qquad W=V+B .
+\end{equation}
+We use $V$ also for its integral operator. Then $1/2\le d\le1$,
+$1/4\le B\le2$ and $W$ is a Markov density. In expanding its
+$r$-step kernel every term containing $B$ is bounded by two.
+Bound one such factor by two and integrate the remaining two path
+segments using row and column integrals at most one. This remains
+true after compressing each factor on any finite partition.
+Use $V^{[r]}$ to denote the kernel of the $r$-fold composition of $V$.
+
+\begin{proof}[Sharpness in Theorem~\ref{th:upper}]
+Take disjoint atoms of masses $u_j=2^{-j-1}$, $j\ge1$, and one
+more atom for the unused mass. Put $\delta=(1-2/(b+1))/r$.
+On the square of atom $j$ let $V=\tfrac12 u_j^{\delta-1}$ and
+take it zero elsewhere. Its row sums are at most $1/2$.
+On those squares $V^{[r]}=2^{-r}u_j^{-2/(b+1)}$, with zero values
+elsewhere. Apply \eqref{eq:correction}. At exponent $s$ the contribution
+from the uncorrected power is
+$2^{-rs}\sum_j u_j^{2-2s/(b+1)}$, finite for $1\le s<b+1$
+and infinite at $b+1$.
+\end{proof}
+
+When $p=2$ the same construction with $b=1$ gives $W\in L^q$
+for every $1\le q<2$ and $f_r\notin L^2$. This proves necessity
+for that case of Theorem~\ref{th:q}.
+
+\subsection{A path on small sets}\label{sec:path}
+
+Let $p>2$ and choose $2<q<q_*(r,p)$. For the rest of this
+construction $t=q-1$ and $l=\lfloor r/2\rfloor$. Give the vertices
+of a path weights
+\[
+ a_i=t^{l-\min(i,r-i)},\qquad i=0,\ldots,r .
+\]
+Give edge $e=\{i,i+1\}$ exponent $b_e=\min(a_i,a_{i+1})$
+except on the central edge in odd length, where $b_e=2/q$.
+Then $q b_e=a_i+a_{i+1}$. Summing from both ends yields
+\begin{equation}\label{eq:profit}
+ p\sum_e b_e-p\sum_{i=1}^{r-1}a_i-a_0-a_r
+   =\begin{cases}
+       p-2t^l & r=2l,\\
+       2p/q-2t^l & r=2l+1.
+     \end{cases}
+\end{equation}
+Indeed the edge sum counts every internal weight once and has one
+additional central contribution, either $1$ or $2/q$. This difference
+is positive by \eqref{eq:phi}. Decrease every $b_e$ slightly to
+keep it positive and keep the difference positive, now with
+$b_e<\min(a_i,a_{i+1})$ and $q b_e<a_i+a_{i+1}$.
+
+For a large parameter $N$, take disjoint atoms of masses $N^{-a_i}$
+and place $N^{b_e}/8$ on the rectangle corresponding to each edge
+and its transpose. This group has mass and $q$-th power integral
+tending to zero and row integrals at most $1/2$. The path following
+the designated atoms gives a term in the $p$-th power integral of
+the $r$-step kernel at least $8^{-rp}$ times $N$ to the power on
+the left of \eqref{eq:profit} with the decreased exponents.
+The two endpoint masses appear once, all interior masses $p$ times.
+
+Choose successive groups with mass and $q$-th power integral at most
+$2^{-j-2}$ and path contribution at least one. Set entries between
+different groups to zero and put unused mass at an extra atom.
+The resulting direct sum $V$ gives by \eqref{eq:correction} a
+Markov density in $L^q$ with infinite $r$-step $p$-th moment.
+For a requested exponent at most two use such an example with some
+$q>2$ below $q_*$. This proves necessity throughout. For integral
+$p$, the class assertion of Theorem~\ref{th:q} follows by
+Theorem~\ref{th:upper}, monotonicity of norms in the exponent and
+the example $\ThetaG_{r,p}$.
+
+\section{Positive approximation results}
+
+Strong and weak operator convergence are tested respectively by
+$L^2$ norm convergence on each input and by all bilinear forms.
+First observe that if $P_n\to P$ strongly then $P_n^r\to P^r$
+strongly, by telescoping and the contraction bound. If the
+$A_{r,p}(P_n)$ are bounded, this gives weak convergence of the
+densities in $L^p$ by testing first against indicators of rectangles,
+whose linear span is dense in $L^{p'}$. If the moments also converge
+to $A_{r,p}(P)$, uniform convexity gives strong $L^p$ convergence.
+This applies in particular to $P_n=E_nPE_n$ for $E_n\to I$
+strongly whenever moment convergence has been verified.
+
+\subsection{Second moments}
+
+If $f_r\in L^2$, then $P^r$ is Hilbert--Schmidt. Self-adjointness
+and spectral calculus give compactness of $P$ and
+\begin{equation}\label{eq:sch}
+       A_{r,2}(P)=\|P\|_{\Sch_{2r}}^{2r}.
+\end{equation}
+Here $\Sch_s$ is the Schatten class with norm the $\ell^s$ norm
+of the singular values. For a finite-rank operator $F$,
+$E_nFE_n\to F$ in this norm by strong convergence of the projections.
+Approximate $P$ in $\Sch_{2r}$ by its finite-rank spectral truncations
+and use contractivity under orthogonal compression. This proves
+moment convergence in the first test.
+
+For the second test let $T$ be a fixed finite-rank orthogonal
+projection and put $R=I-T$. Then
+\begin{equation}\label{eq:tailschatten}
+ \|TP_nT\|_{\Sch_{2r}}^{2r}+\|P_n R\|_{\Sch_{2r}}^{2r}
+ \le \|P_n\|_{\Sch_{2r}}^{2r}.
+\end{equation}
+Indeed we can replace the first term by the larger
+$\|P_nT\|_{\Sch_{2r}}^{2r}$. In the ranges of $T$ and $R$ use
+orthonormal eigenbases for the respective compressions of $P_n^2$.
+For each basis vector $u$ we have
+$\langle u,P_n^2 u\rangle^r\le\langle u,P_n^{2r}u\rangle$
+by scalar Jensen for its spectral measure. Summing proves
+\eqref{eq:tailschatten}. Weak operator convergence gives convergence
+of $TP_nT$ in every matrix norm. Choose $T$ from spectral truncations
+of $P$. By \eqref{eq:sch} and the assumed convergence, the upper limit
+of $\|P_nR\|_{\Sch_{2r}}$ can be made arbitrarily small. The same
+holds for $\|RP_n\|_{\Sch_{2r}}$ by self-adjointness. Decomposing
+$P_n-TP_nT=P_nR+RP_nT$ gives convergence in $\Sch_{2r}$ and hence
+in operator norm. The opening observation proves the density assertion.
+
+\subsection{Two steps and an integral exponent}
+
+Take $r=2$ and integer $p\ge2$. We use the following order comparison.
+If $U,V$ are nonnegative symmetric $L^p$ kernels and
+$U\succeq V\succeq0$ in the positive semidefinite operator order, then
+\begin{equation}\label{eq:schur}
+ \int V^{p-1}(U-V)\dd\mu^2\ge0,\qquad
+ \int U^p\dd\mu^2\ge\int V^p\dd\mu^2 .
+\end{equation}
+Equality in the second inequality forces $U=V$ almost everywhere.
+For finite step kernels, the matrices of cell values of $V$ and
+$U-V$ are positive semidefinite by testing on cells, with a
+positive diagonal change of basis. The entrywise $(p-1)$-st power
+of the first is positive semidefinite by the Schur product theorem.
+Its inner product with the second, weighted on both sides by cell
+masses, is nonnegative. Indeed diagonal congruence preserves
+positivity and the trace of the product of two positive semidefinite
+matrices is nonnegative. Averaging general kernels over successively
+finer finite partitions generating the sigma-field preserves the
+operator order and gives $L^p$ convergence of the kernels.
+Their pointwise $(p-1)$-st powers converge in $L^{p'}$ by H\"older
+and factorization. This proves the first inequality. The other claims
+follow by the tangent inequality for the strictly convex power $x^p$
+on $[0,\infty)$.
+
+For any finite partition projection $E$ one has
+\[
+                 EP^2 E\succeq (EPE)^2\succeq0
+\]
+since the difference is $EP(I-E)PE$. The left kernel is a
+conditional expectation of $f_2$. Applying \eqref{eq:schur} and
+Jensen gives $A_{2,p}(EPE)\le A_{2,p}(P)$. Along $E_n\to I$
+strongly the opening observation gives weak $L^p$ convergence of
+the two-step densities, hence lower semicontinuity supplies the
+reverse limit inequality. This proves the first test.
+
+For the second, take any weakly convergent $L^p$ subsequence of
+$f_{2,n}$ with limit $U$. Such a subsequence exists within every
+subsequence by the moment bound and reflexivity. The limit is
+nonnegative and symmetric. For $g\in L^2$, $g\otimes g\in L^{p'}$,
+so along this subsequence
+\[
+ \langle g,Ug\rangle=\lim_n\|P_n g\|_2^2
+       \ge\|Pg\|_2^2=\langle g,P^2g\rangle
+\]
+by weak operator convergence. Thus \eqref{eq:schur} applies to
+$V=f_2$. But $\|U\|_p\le\lim_n\|f_{2,n}\|_p=\|f_2\|_p$.
+Consequently $U=f_2$. This proves weak $L^p$ convergence of the
+whole sequence. The squared norms $\|P_ng\|_2^2$ converge to
+$\|Pg\|_2^2$ for every $g$, so $P_n\to P$ strongly. This completes
+the two positive cases of Theorem~\ref{th:limits}.
+
+\section{Divergence along a refining sequence}
+
+\subsection{A common arrangement of the blocks}
+
+For the rest of the argument assume $p>2$. Each construction gives
+a countable probability space divided into finite groups of atoms,
+indexed by $j\ge1$, and an extra atom of mass at least $1/2$.
+On the groups place a direct sum $V$ with no entries between groups,
+zero at the extra atom, and row sums at most $1/2$. Use
+\eqref{eq:correction} once on the entire space. For each group
+specify a partition of its atoms, called its coarse partition.
+
+The partition $\mathcal F_j$ separates all atoms of groups up to
+$j$ and keeps the remaining groups together with the extra atom.
+The partition $\mathcal G_j$ is the same except that group $j$
+uses its coarse partition. Thus
+$\mathcal G_j\preceq\mathcal F_j\preceq\mathcal G_{j+1}$ in order
+of refinement. Both sequences are exhausting because each individual atom is
+eventually separated, up to the possible singleton in the intersection
+of the tail cells. Write $V_{\mathcal P}$
+for the cell averages of $V$ on pairs of cells of $\mathcal P$,
+and likewise for $W$.
+
+If $V^{[r]}\in L^s$ for some finite $s\ge p$, then the $r$-step
+densities of $W_{\mathcal F_j}$ converge in $L^s$ to $f_r$.
+Indeed $(V_{\mathcal F_j})^{[r]}$ agrees with $V^{[r]}$ on the
+separated groups and is bounded on the last cell square by the
+reciprocal of its mass, hence by two. Other rectangles give zero.
+The terms containing the correction are uniformly bounded as in
+Section~3. Also $W_{\mathcal F_j}\to W$ in $L^1$ by conditional
+expectation. The same holds for their $r$-step densities by
+telescoping the difference and integrating the two stochastic
+segments on either side of its changed edge. The common $L^s$
+majorant and convergence in measure prove the claim.
+To force divergence along $\mathcal G_j$ it suffices to give a
+diverging lower bound using group $j$ alone, before the correction.
+
+\subsection{Preventing a path before averaging}
+
+Let $r\ge3$. Start with a group from Section~\ref{sec:path}.
+Split the atom of each path vertex into equal parts indexed by
+its incident edges. Use the old rectangle value only on the
+pair of parts corresponding to that edge, in both directions.
+The coarse partition reunites each vertex. It leaves at least
+a quarter of every original rectangle value after averaging.
+Thus the lower bound from \eqref{eq:profit} loses at most a
+constant factor. Before averaging, a walk using $V$ can only
+alternate across one rectangle and its transpose.
+
+Let the two masses of that rectangle be constant multiples of
+$N^{-A},N^{-B}$ with $A\ge B$, and its value a constant multiple
+of $N^\beta$. For moment order $s\ge p$, the largest exponent of
+$N$ in the contribution from this rectangle is
+\begin{equation}\label{eq:alternate}
+ \begin{cases}
+  sr\beta-(sl+1)(A+B) & r=2l+1,\\
+  sr\beta-(s(l-1)+2)A-slB & r=2l.
+ \end{cases}
+\end{equation}
+In the odd case each side has one endpoint and $l$ internal visits.
+In the even case both endpoints are on the same side. Putting
+them on the smaller mass gives the larger exponent since $s>2$.
+
+Temporarily take $q=q_*$, $t=q_*-1>1$, the original exponents
+before the slight decrease, and $s=p$. The applicable expressions
+in \eqref{eq:alternate} are strictly negative on every edge.
+In odd length use $A+B=q_*\beta$, $p=q_* t^l$. The required
+inequality is
+\[
+                 1-l(t-1)<t^{-l}.
+\]
+In even length $A=tB$, $\beta=B$, $p=2t^l$. The required
+inequality becomes
+\[
+                 1-(l-1)(t-1)<t^{-(l-1)} .
+\]
+Here $l\ge2$ in the even case. Both follow from strict convexity
+of the negative power and its tangent at one. By continuity over
+the finitely many edges, a single $\epsilon>0$ works with
+$s=p+\epsilon$ and all $q$ sufficiently close to $q_*$ from below.
+Decreasing the edge exponents can only help these upper estimates.
+
+Choose $q_j\uparrow q_*$ in that range, and in each group make the
+slight decreases from Section~\ref{sec:path}, retaining strict gain
+there. Choose $N_j$ large enough that the group mass, the $q_j$-th
+power integral of $V$ and the $s$-th power integral of $V^{[r]}$
+on this group are each at most $2^{-j-2}$, while after averaging
+the $p$-th power integral on this group is at least $j$.
+The strict exponents allow these choices simultaneously.
+For each $1\le q<q_*$ use $V^q\le1+V^{q_j}$ pointwise for all
+sufficiently late groups. The arrangement above gives all the
+partition assertions for $r\ge3$ with one example.
+
+\subsection{A strict increase in two steps}
+
+Now let $r=2$ and $p>2$ be nonintegral. Products of kernels in
+this and the next subsections use the stipulated probability
+measures, and a star on a kernel denotes its adjoint. We first
+need a rectangular nonnegative kernel $D$ on two finite probability
+spaces with both marginal integrals one. Averaging only its column
+variable will give $\bar D$ with
+\begin{equation}\label{eq:increase}
+         a=\|DD^*\|_p<b=\|\bar D\bar D^*\|_p .
+\end{equation}
+All norms of composed kernels here are norms of their densities.
+
+Put $m=\lfloor p\rfloor+1$. On $m+1$ equally likely points choose
+a real function $x$ with distinct values and mean zero.
+The Vandermonde determinant gives $y$ orthogonal to
+$1,x,\ldots,x^{m-1}$ with $\int y x^m\ne0$.
+For $K=1+\delta x\otimes x$ and small positive $\delta$,
+\[
+                 \int (y\otimes y) K^{p-1}<0 .
+\]
+Indeed the first nonzero term in the binomial expansion is
+$\binom{p-1}{m}\delta^m(\int y x^m)^2$, with one negative factor
+in the numerator of the coefficient. This is the entrywise power
+mechanism of \cite{FH,GKR}, here with centred functions.
+On the column space take independent fair signs $u,v$. Put
+\[
+             D(i,(u,v))=1+\sqrt{\delta}\,x(i)u+z y(i)v .
+\]
+Choose $\delta$ small enough for strict positivity at $z=0$ and
+then $z>0$ small. Both marginal integrals equal one.
+Average out $v$ to obtain $\bar D$. Now
+$DD^*=K+z^2 y\otimes y$ and $\bar D\bar D^*=K$.
+Differentiating the $p$-th power integral with respect to $z^2$
+at zero gives the strict decrease in \eqref{eq:increase}.
+
+\subsection{Two different block sizes}
+
+Choose $a<e^\lambda<b$ and $K_0\ge\max(1,\|D\|_\infty)$.
+Here $a\ge1$ by the unit integral. In group $j$ take the $j$-fold
+row and column spaces with their product measures multiplied by
+$u_j^{p/2}$ and $u_j$ respectively, $0<u_j<1$. Between these two
+parts and in reverse put
+\[
+               (z_j/u_j)D^{\otimes j},\qquad
+               z_j=e^{-\lambda j/2}/4,
+\]
+using the transpose in reverse, and zero elsewhere. The two row
+integrals are $z_j$ and $z_j u_j^{p/2-1}$. With both endpoints
+in the row part, the contribution to the $p$-th power integral
+of $V^{[2]}$ is
+\[
+ u_j^p (z_j^2/u_j)^p a^{jp}
+            =4^{-2p}(a/e^\lambda)^{jp}.
+\]
+In the column part it is
+$u_j^2(z_j^2u_j^{p/2-2})^p\|D^*D\|_p^{jp}$, with exponent
+$(p-2)^2/2>0$ on $u_j$. There is no mixed contribution.
+Choose $q_j\uparrow q_*=1+p/2$ from below, $q_j\ge1$.
+The one-step $q_j$-th power integral in the group is at most
+\[
+           2z_j^{q_j}K_0^{j q_j} u_j^{1+p/2-q_j}.
+\]
+Thus $u_j$ may be chosen small enough to make this quantity, the
+group mass and the column contribution each at most $2^{-j-2}$.
+The row contributions are already summable. On the coarse partition
+keep rows separate and use the product of the column partitions
+in \eqref{eq:increase}. This replaces $a$ by $b$ in the row
+contribution, causing divergence. We have the example in all
+subcritical one-step spaces.
+
+\subsection{An alternative with extra two-step integrability}
+
+To obtain $f_2\in L^{p+\epsilon}$ we give a separate construction.
+For a positive integer $N$ use uniform measures on the row space
+$\{1,2\}\times\{1,\ldots,N\}$ and column space $\{1,\ldots,N\}^2$.
+Set $A((i,a),w)=N\one_{\{w_i=a\}}$. Both marginal integrals are
+one. For two rows with different first indices $AA^*$ is one.
+With equal first indices it is $N$ on agreement of the second
+indices and zero otherwise. Conversely $A^*A$ is $N/2$ times the
+number of matching coordinates of two columns. Hence
+\[
+ \int(AA^*)^p\sim \tfrac12 N^{p-1},\qquad
+ \int(A^*A)^p\sim 2^{1-p}N^{p-1}.
+\]
+The first leading coefficient is larger. Fix $N$ with the first
+integral larger and put $D'=D\otimes A^{\otimes h}$, for a positive
+integer $h$. On the disjoint union of its row and column spaces
+of mass $1/2$ each, put $2D'$ across and its transpose in reverse,
+zero within each side. The resulting finite Markov density $P_0$
+has second-step $p$-th power integral
+\[
+ 2^{p-2}\left[
+ a^p\left(\int(AA^*)^p\right)^h+
+ \|D^*D\|_p^p\left(\int(A^*A)^p\right)^h
+ \right].
+\]
+Let $\overline P_0$ be the compression forgetting just $v$ in
+the column space of $D$. For sufficiently large fixed $h$, the
+increase from $a$ to $b$ in the first term dominates any loss in
+the second. By continuity in the exponent on this finite space,
+choose $s>p$ and $\lambda>0$ with
+\[
+        a'=\|P_0^{[2]}\|_s < e^\lambda
+                  < b'=\|\overline P_0^{[2]}\|_p .
+\]
+
+Use groups of masses $w_j=2^{-j-2}$, each with the product law
+of $n_j=j^2+j_0$ copies of this space. On its square put
+$V=e^{-\lambda n_j/2}P_0^{\otimes n_j}/w_j$. Choose $j_0$ large
+enough for row sums at most $1/2$. The $s$-th power integral
+of $V^{[2]}$ sums to
+$\sum_j w_j^{2-s}(a'e^{-\lambda})^{s n_j}<\infty$.
+At the coarse stage for group $j$, compress each copy as for
+$\overline P_0$. That group's $p$-th power integral is now
+$w_j^{2-p}(b'e^{-\lambda})^{p n_j}\to\infty$.
+The common arrangement gives the desired example. No simultaneous
+claim on all subcritical one-step exponents is needed for this
+second construction.
+
+\section{Equal moments without strong convergence}
+
+In every negative case of Theorem~\ref{th:limits}, take a sufficiently
+late pair of stages $\mathcal G_j\preceq\mathcal F_j$ from Section~5.
+On the finite space of cells of $\mathcal F_j$ we obtain a Markov
+density $V$ and a compression $U=EVE$ with
+\[
+                     A_{r,p}(V)<A_{r,p}(U).
+\]
+Here and below a density also denotes its transition. On $l$
+equally likely points take $B_\alpha=(1-\alpha)J+\alpha I$ as
+an operator, where $J$ is averaging, $0\le\alpha\le1$.
+Its $r$-step $p$-th moment varies continuously from $1$ to
+$l^{p-1}$. Choose $l$ large enough and then $\alpha>0$ so that
+\[
+       V'=V\otimes B_\alpha,\qquad A_{r,p}(V')=A_{r,p}(U).
+\]
+Indeed moments multiply. The $r$-step second moment satisfies
+\[
+ A_{r,2}(V')= A_{r,2}(V)(1+(l-1)\alpha^{2r})> A_{r,2}(U)
+\]
+by \eqref{eq:sch} and contractivity under compression.
+Compressing $V'$ to the old coarse partition and forgetting
+the second factor gives precisely $U$ lifted from the coarse space.
+
+Choose a coarse cell with probability equal to its reference mass
+and, conditionally on it, independent states $Z_1,Z_2,\ldots$ with the finite law of $V'$ conditioned on
+this cell. Use the joint probability law of these variables as
+the common space. For two labels from this space let $P_n$ have
+density $V'(Z_n,Z'_n)$ and let $P$ have density $U$ on the two
+cell labels. Each coordinate pullback preserves the Markov property
+and all the walk moments since the coordinate has the original
+marginal and the intermediate labels in compositions are independent.
+All densities are uniformly bounded. Testing against two functions
+of the coarse cell and finitely many coordinates gives the same
+bilinear form for $P_n$ and $P$ once $n$ is outside those coordinates,
+by conditional independence. Density of these functions and
+contractivity give weak operator convergence.
+
+The $p$-th moments agree, but the $r$-step second moments stay
+different. Strong $L^p$ convergence is therefore impossible.
+Strong operator convergence would imply it by Section~4.
+This completes Theorem~\ref{th:limits}.
+
+\section*{Scope and origin}
+
+The extremal bound concerns the usual edge product for a one-step
+density. The two approximation tests concern endpoint densities
+and do not require a family of measures for arbitrary induced
+subgraphs. The negative results for noninteger powers concern real
+moments. They do not contradict the integer complete bipartite
+counting argument.
+
+The weighted network estimate, sharp examples and approximation
+tests arose in the original AI investigation. Its internal verification
+corrected the order of integration in the mixed-norm proof.
+The present account uses one positive semidefinite order comparison
+for both positive two-step assertions. We have not established priority.
+References to KLS are to the specified preprint version.
+
+\begin{thebibliography}{9}
+\bibitem{DGH}
+M. Dole\v zal, J. Greb\'ik, J. Hladk\'y, I. Rocha and V. Rozho\v n,
+\emph{Cut distance identifying graphon parameters over weak* limits},
+\href{https://arxiv.org/abs/1809.03797v5}{arXiv:1809.03797v5}
+(2021), pp.~14 and~39.
+
+\bibitem{Duffin}
+R. J. Duffin, \emph{Topology of series-parallel networks},
+J. Math. Anal. Appl. \textbf{10} (1965), 303--318.
+\href{https://www.sciencedirect.com/science/article/pii/0022247X65901253}{Journal article}.
+
+\bibitem{FH}
+C. H. FitzGerald and R. A. Horn,
+\emph{On fractional Hadamard powers of positive definite matrices},
+J. Math. Anal. Appl. \textbf{61} (1977), 633--642.
+\href{https://www.sciencedirect.com/science/article/pii/0022247X77901676}{Journal abstract}.
+
+\bibitem{GKR}
+D. Guillot, A. Khare and B. Rajaratnam,
+\emph{Complete characterization of Hadamard powers preserving
+Loewner positivity, monotonicity, and convexity},
+\href{https://arxiv.org/abs/1311.1581v2}{arXiv:1311.1581v2}
+(2014), Theorem~2.1, p.~5.
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(2023), \S6.5, especially Lemma~6.12, p.~49.
+
+\end{thebibliography}
+\end{document}

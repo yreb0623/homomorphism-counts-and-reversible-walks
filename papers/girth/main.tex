@@ -1,0 +1,974 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shortest cycles and Sidorenko bounds for bipartite subdivisions},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cut}{\square}
+\title{Shortest cycles and Sidorenko bounds\\ for bipartite subdivisions}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Let the shortest cycle in \(H\) have even length \(g\).
+For a host of positive edge density, let \(T\) and \(1+S\)
+be the homomorphism densities of \(H\)
+and \(C_g\), each divided by its random-graph prediction. If \(H\)
+is bipartite and has no \(K_4\) minor, then \(T\ge1-C_H S\) with
+no lower bound on the edge density. This gives a characterization of
+graphs whose every fixed bipartite subdivision with a cycle has
+\(\liminf T\ge1\) whenever \(S\to0\). The converse uses Theorem B
+of the preprint by Li and Xu. The unrestricted Sidorenko lower bound for bipartite
+graphs without a \(K_4\) minor remains unresolved here.
+We also obtain the sharp first-order lower coefficient in \(S\)
+for every graph whose girth is even, under a uniform bound on one finite
+moment of the normalized kernel. We explain the role of uniformity
+in a local inequality of Lov\'asz.
+\end{abstract}
+
+\section{How much does one cycle count tell us?}\label{sec:main}
+
+Let \(t(F,G)\) denote the probability that a uniformly random map from
+\(V(F)\) to \(V(G)\) takes every edge to an edge. We use finite simple
+undirected graphs, nonempty hosts and maps that may identify vertices.
+Girth means the length of a shortest cycle of either parity.
+An even girth \(g\) means in particular that no odd cycle is shorter
+than \(g\). Write \(p=t(K_2,G)=2|E(G)|/|V(G)|^2\).
+For a pattern \(H\) with \(m\) edges and girth \(g\) even, put
+\[
+ T_H=\frac{t(H,G)}{p^m},\qquad 1+S_g=\frac{t(C_g,G)}{p^g}
+ \qquad(p>0).
+\]
+An even cycle always has \(S_g\ge0\).
+Sidorenko's inequality for \(H\) would give \(T_H\ge1\) for every
+host. A weaker question asks whether a persistent deficit is possible
+when the shortest cycle count is asymptotically minimal. For fixed
+edge density this looks like a counting problem in a quasirandom
+graph. Here \(p\) can go to zero arbitrarily fast relative to the
+accuracy of the cycle test. Dividing by \(p\) removes any fixed height
+bound on the adjacency kernel.
+
+A subdivision replaces every edge by a path of positive integral length
+with new internal vertices disjoint from all the others. For a
+subdivision \(H\) write \(H^{(r)}\) for the further replacement of
+each edge of \(H\) by a path of length \(r\).
+
+\begin{theorem}\label{th:subdiv}
+For a finite simple graph \(R\) the following are equivalent.
+\begin{enumerate}
+\item \(R\) has no \(K_4\) minor.
+\item For every bipartite subdivision \(H\) of \(R\) with a cycle
+there is a finite \(C_H\) such that, for every host of positive density,
+\begin{equation}\label{eq:linear}
+ T_H\ge1-C_H S_g,\qquad g=\operatorname{girth}(H).
+\end{equation}
+\item For every such fixed \(H\), along every sequence of hosts of
+positive density, \(S_g\to0\) implies \(\liminf T_H\ge1\).
+\end{enumerate}
+If \(R\) has a \(K_4\) minor, then for each prescribed minimum
+replacement length \(M\ge1\) there is a single bipartite subdivision
+\(H\) respecting that minimum such that, for each fixed integer \(r\ge1\),
+some sequence of simple hosts satisfies
+\[
+ S_{\operatorname{girth}(H^{(r)})}\longrightarrow0,\qquad
+ T_{H^{(r)}}\longrightarrow0 .
+\]
+The host sequence may depend on \(r\).
+\end{theorem}
+
+The negative direction is a short consequence of Li and Xu
+\cite[Theorems B and D]{LX}. Their Theorem D already gives the necessity
+of excluding a \(K_4\) minor for the ordinary inequality on all bipartite
+subdivisions. The main issue for the positive direction of
+Theorem~\ref{th:subdiv} is how to use successive paths on a host whose
+degrees can vary. We track the joint distributions of all endpoint
+pairs needed later. Only the expected shortfall of each normalizing
+factor has to be controlled. A reciprocal estimate of Li \cite{Li}
+converts a small cycle excess into an error bound for an entire
+endpoint distribution.
+
+The case of a forest is vacuous in the theorem and its ordinary
+inequality follows from a tree walk below. In general,
+\eqref{eq:linear} permits a deficit when \(S_g>0\).
+Every bipartite graph is its own subdivision. The sufficiency question
+for the ordinary inequality is therefore exactly the problem for all
+bipartite graphs without a \(K_4\) minor. Theorem~\ref{th:subdiv}
+does not settle it, and its converse does not concern every individual
+subdivision of a graph containing a \(K_4\) minor.
+
+\subsection{A second regime}\label{sec:second}
+
+We also use nonnegative symmetric measurable kernels \(W\) on a
+probability space \((X,\mu)\). The notation \(t(F,W)\) means the integral
+of the product of \(W(x_u,x_v)\) over all edges, with independent vertex
+variables of law \(\mu\). We normalize to \(\int W\,d\mu^2=1\) and write
+\(T_H=t(H,W)\), \(S_g=t(C_g,W)-1\), \(J=1\).
+This recovers the earlier normalization by using the adjacency matrix
+divided by \(p\) on the uniform vertex space. Regular means that the
+row integrals equal one almost everywhere. The cut norm is
+\(\|U\|_{\cut}=\sup_{A,B}|\int_{A\times B}U\,d\mu^2|\), over measurable
+sets \(A,B\).
+
+\begin{theorem}\label{th:moment}
+Let \(H\) be a finite simple graph whose girth \(g\) is even, with \(m\)
+edges and \(n\) non-isolated vertices. Let \(N_g\) be the number of
+shortest cycles as edge sets. Put
+\[
+ q=32gm+2,\qquad c_H=\min\{N_g,(2m-n)/g\}.
+\]
+For every fixed finite \(M\), uniformly over all mean-one kernels
+as above on arbitrary probability spaces with \(\int W^q\,d\mu^2\le M\),
+\begin{equation}\label{eq:positive}
+ T_H\ge 1+c_H S_g-O_{H,M}\big(S_g^{1+1/(8g)}\big)
+ \qquad(S_g\to0).
+\end{equation}
+For regular kernels \(c_H\) can be replaced by \(N_g\).
+Both first-order coefficients are best possible for \(M>1\).
+Under this moment bound, \(S_g\to0\) is equivalent to
+\(\|W-J\|_{\cut}\to0\). For sufficiently small cut norm difference,
+\(T_H\ge1\), with equality only for \(W=J\) almost everywhere.
+\end{theorem}
+
+The exponent \(q\) concerns pointwise powers of a single edge and is
+only sufficient. The second theorem allows nonbipartite graphs and
+\(K_4\) minors. For example, for three paths of length two with common
+ends, \(g=4\), \(m=6\), \(n=5\) and \(N_g=3\), so the two sharp
+coefficients are \(7/4\) and \(3\).
+
+Lov\'asz \cite[Theorem 4.1]{Lov} proved a local inequality for bipartite
+graphs and kernels bounded by two. Fox and Wei \cite{FW} give the
+qualitative classification by forests and graphs whose girth is even.
+Their abstract also reports a local forcing characterization for the
+latter class. We consulted the
+published abstract of \cite{FW} and the formulation in
+\cite[Theorem 8 and preceding definition]{Kral}, which imposes both
+a relative cut bound and a relative uniform bound. We have not verified
+the full quantitative scope of \cite{FW}. Our second theorem concerns
+a finite moment in place of a common height bound, with a sharp coefficient
+relative to the shortest cycle excess. We make no priority claim for the
+qualitative list of graphs. Section~\ref{sec:lov} discusses a separate
+approximate bound, Theorem 5.2 of \cite{Lov}.
+
+\section{Building the subdivision one path at a time}\label{sec:build}
+
+A minor model of \(K_4\) gives a subdivision of \(K_4\) as a subgraph,
+as used in \cite[\S10.2]{LX}.
+Choose one edge joining each pair of branch sets. In a tree within
+each branch set connecting its three contact points, take their median.
+The three paths to it have disjoint interiors, allowing zero lengths
+and taking the repeated point as median if necessary. This gives the
+six chains of a subdivision, and the converse follows by contraction.
+Subdividing edges cannot create such a subgraph where none existed, since its degree-three branch vertices must be original vertices and each
+used replacement path is traversed in full.
+
+\begin{lemma}\label{lem:paths}
+Each component of a graph without a \(K_4\) minor can be started at
+a prescribed vertex and built by the following two operations, recording
+each added path.
+\begin{enumerate}
+\item Extend from a single old vertex by a path of positive length, all
+its other vertices new.
+\item Choose a positive-length interval of one recorded path. Join its
+ends by a new path of at least the interval length, with fresh internal
+vertices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First consider a 2-connected block and designate an edge \(uv\) incident
+with the starting vertex. There is a degree-two vertex other than \(u,v\).
+For a triangle this is immediate. A 3-connected graph with at least
+four vertices has a \(K_4\) minor. Delete one vertex, find a cycle in the
+remaining graph of minimum degree at least two, then consider the
+component off that cycle containing the deleted vertex in the original
+graph. It has at least three neighbours on the cycle by 3-connectivity.
+Contract the component and shorten the cycle to a triangle at three
+such neighbours.
+
+In the remaining case take a two-vertex cut \(x,y\). Some component
+after deletion contains neither \(u\) nor \(v\), as the designated ends
+are adjacent. Restore \(x,y\) to this component with the incident edges
+and add \(xy\) if necessary. Each deleted-cut component touches both
+\(x,y\), so a path through another component realizes \(xy\) by
+contraction. The smaller graph is a minor. It remains 2-connected
+because after any one vertex deletion, excursions outside this piece can be
+replaced by \(xy\) or erased if they return to their starting point.
+Induction with designated edge \(xy\) gives a degree-two vertex away
+from \(x,y\), which retains its degree in the whole block.
+
+Suppress a degree-two vertex outside \(u,v\), joining its neighbours
+if necessary. This gives a minor, still 2-connected unless only one
+edge remains, by replacing the suppressed path in any detour.
+Continue to the designated edge. Reading backwards gives a two-terminal
+expression using series and parallel composition of edges, with disjoint
+interiors on the two sides of a parallel composition. Indeed, each
+restoration either subdivides an edge or puts a two-edge path in
+parallel with an existing edge.
+
+Choose a representative path in each expression, concatenating in series
+and taking a shorter representative in parallel. Build the top
+representative by operation 1. Whenever a representative is present as
+an interval of a recorded path, in series its two subintervals are
+already present. In parallel add the longer representative by operation 2
+and proceed into both branches. No repeated edge is needed since the
+final graph is simple. Bridges use operation 1, and at a cut vertex
+build the remaining blocks starting there. An isolated vertex needs
+no operation.
+\end{proof}
+
+For each nonempty interval of each recorded path keep a \emph{reference
+path} between its endpoints. Its length is at most the interval length.
+After operation 1 the interval itself serves. In operation 2 let \(h\)
+be the reference length for the chosen old interval, and \(\ell\) the
+new path length. The old reference and the new path form a simple cycle
+of length \(L=h+\ell\), since the interior is new. In a bipartite graph,
+\(L\) is even and \(L\ge g\). For an interval of length \(a\) of the
+new path, use the shorter of the two arcs of this cycle, of length
+\(\min(a,L-a)\). An old reference never needs updating. In particular
+\(h\le\ell\) even when the reference differs from its recorded interval.
+
+
+\section{Errors for paths with one or two fixed ends}\label{sec:errors}
+
+First work on a finite probability space with positive atom masses
+and a positive mean-one kernel \(W\). Identify it with its self-adjoint
+operator. Write \(f_j\) for the density kernel of its composition power
+\(W^j\), \(j\ge1\), \(d_j=W^j\one\), \(d_0=1\), \(d=d_1\) and
+\(F_j=\int d_j\,d\mu\). Assume \(H\) is bipartite, with girth \(g\)
+and \(m\) edges. Set
+\[
+ R_g=t(C_g,W),\qquad A=R_g^{2m/g},\qquad
+ D_*=\sqrt{8A(A-1)} .
+\]
+As \(g\) is even, \(R_g=\sum_i|\lambda_i(W)|^g\ge
+\|W\|_{\op}^g\ge1\), testing on constants. For even \(g\le u\le2m\),
+\(t(C_u,W)\le R_g^{u/g}\le A\) by monotonicity of sequence norms.
+For \(0\le j\le2m\) we also have \(F_j\le\|W\|_{\op}^j\le A\).
+
+\begin{lemma}\label{lem:comparison}
+For \(0\le j\le m\),
+\[
+ \|d_j-1\|_2^2\le A-1,\qquad \|d_j\|_2^2\le A.
+\]
+For \(1\le h\le\ell\) with \(h+\ell\) even and \(g\le h+\ell\le2m\),
+\begin{equation}\label{eq:error}
+ \int f_h\,|f_\ell-1|\,d\mu^2\le D_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With \(d\nu=d\,d\mu\) the kernel \(W(x,y)/(d(x)d(y))\) is Markov
+relative to \(\nu\). For a stationary walk \(X_0,X_1,\ldots\)
+with this kernel, cancellation of degrees gives
+\[
+ d_j(x)=d(x)\E\left[\prod_{a=1}^{j-1}d(X_a)\,\middle|\,X_0=x\right]
+ \quad(j\ge1).
+\]
+By Jensen and stationarity,
+\(\int\log d_j\,d\nu\ge j\int d\log d\,d\mu\ge0\), also for \(j=0\).
+Thus for \(h\ge1,\ r\ge0,\ \alpha\ge0\),
+\begin{equation}\label{eq:jensen}
+ \log\int d_h d_r^\alpha\,d\mu
+ =\log\int (d_h/d)d_r^\alpha\,d\nu
+ \ge(h-1+\alpha r)\int d\log d\,d\mu\ge0 .
+\end{equation}
+In particular \(F_j\ge1\). Since \(\|d_j\|_2^2=F_{2j}\), this proves
+both degree estimates.
+
+Let \(r=(\ell-h)/2\). The next inequality, before integrating in \(y\),
+is Li's reciprocal estimate \cite[Lemma 5.3, (10), p.~21]{Li},
+with \(s=h,\ k=r\). It reads
+\begin{equation}\label{eq:li}
+ \int f_h(x,y)\frac{d_r(x)^2}{f_\ell(x,y)}\,d\mu(x)\le1 .
+\end{equation}
+It does not need local density. For the cited graphon normalization one
+can represent atoms by intervals, then divide by the maximum. The
+positive minimum remains positive and the expression is homogeneous
+of degree zero. Directly, for \(r=0\) the integrand is one.
+For \(r>0\) apply \(W^r\) in the first variable. Cauchy--Schwarz gives
+\(d_r^2\le f_\ell W^r(1/f_{h+r})\).
+Multiply by \(f_h/f_\ell\) and integrate in \(x\), using
+\(W^r f_h=f_{h+r}\) and self-adjointness to obtain \eqref{eq:li}.
+
+Now \eqref{eq:jensen} with \(\alpha=2/3\) and H\"older give
+\[
+ 1\le\int f_h d_r(x)^{2/3}\,d\mu^2
+ \le\left(\int f_h\sqrt{f_\ell}\,d\mu^2\right)^{2/3}
+     \left(\int f_h d_r(x)^2/f_\ell\,d\mu^2\right)^{1/3}.
+\]
+Hence the first integral on the right is at least one.
+Since \(\int f_h f_\ell=t(C_{h+\ell},W)\), we obtain
+\[
+ \int f_h(\sqrt{f_\ell}-1)^2\le F_h+t(C_{h+\ell},W)-2\le 2(A-1),
+ \qquad
+ \int f_h(\sqrt{f_\ell}+1)^2\le4A .
+\]
+Cauchy--Schwarz on these two factors proves \eqref{eq:error}.
+\end{proof}
+
+The same walk proves the forest assertion. On each nontrivial tree,
+start at the root with law \(\nu\) and let children take independent
+steps conditional on their parents. Every vertex has law \(\nu\).
+The edge-product integral is the expectation of
+\(\prod_v d(X_v)^{\deg(v)-1}\) under this law. Its logarithm is at
+least \(\sum_v(\deg(v)-1)\int d\log d\,d\mu\ge0\).
+Isolated vertices contribute one. Approximation by positive kernels
+handles zeros.
+
+\subsection{Transporting the comparison along the construction}
+
+Label the starting vertex of each component independently with law \(\mu\).
+At each operation, conditional on the previously assigned endpoint or
+endpoints, choose the new variables with density proportional to the
+product of \(W\) along the path, relative to their independent \(\mu\)
+laws. The normalizing factor \(B_i\) at operation \(i\) is \(d_\ell(x)\)
+in the one-end case and \(f_\ell(x,y)\) for two ends. Each edge enters
+once. Thus with \(b\le m\) operations the joint density gives
+\begin{equation}\label{eq:product}
+  t(H,W)=\E\prod_{i=1}^b B_i .
+\end{equation}
+The factors may be dependent and arbitrarily large.
+
+\begin{lemma}\label{lem:transport}
+After operation \(i\), every vertex density differs from one by at most
+\(3iD_*\) in \(L^1\). Every nonempty interval of every recorded path
+has joint endpoint density within \(3iD_*\) in \(L^1\) of \(f_h\),
+where \(h\) is its reference length.
+\end{lemma}
+\begin{proof}
+The comparisons concern finite measures, which can have different total
+masses. Applying the same conditional probability kernel or projecting
+cannot increase the \(L^1\) norm of their difference.
+
+The initial claim is immediate. Write \(E=3(i-1)D_*\) for the previous
+bound. Old marginals do not change. In operation 1 compare the actual
+law on the new path, including its starting vertex, to the measure with
+density equal to the edge product. Their conditional laws given the
+start agree. The latter starting density is \(d_\ell\), so the distance
+on the whole path is at most \(E+D_*\) by Lemma~\ref{lem:comparison}.
+An interval of length \(a\) with \(s,t\) steps before and after it has
+endpoint density \(d_s(x) f_a(x,y)d_t(y)\) under this comparison.
+Its distance from \(f_a\) is at most
+\[
+  \int d_{a+t}|d_s-1|\,d\mu+\int d_a|d_t-1|\,d\mu
+   \le2\sqrt{A(A-1)}\le D_* .
+\]
+This gives \(E+2D_*\) on every new pair.
+
+In operation 2 multiply the new path's edge product by \(f_h\)
+on its two ends, using the old reference length. This comparison measure
+has endpoint density \(f_h f_\ell\), at distance at most \(D_*\) from
+\(f_h\) by \eqref{eq:error}. Again the conditional laws agree and the
+distance for the whole path is at most \(E+D_*\).
+An interval of length \(a\) has comparison density \(f_a f_{h+\ell-a}\),
+by integrating the complementary arc. The indices are positive with
+even sum in \([g,2m]\). Applying \eqref{eq:error} with the smaller
+index first gives distance at most \(D_*\) to the new reference density.
+Hence again the error is at most \(E+2D_*\). Endpoints of the whole path
+are allowed in this calculation.
+
+Each new vertex is the endpoint of such an interval. Its comparison
+marginal \(d_j\) is within \(D_*\) of one, by the first part of
+Lemma~\ref{lem:comparison}. This gives \(E+3D_*\) and closes the induction.
+\end{proof}
+
+\begin{proof}[Proof of \(1\Rightarrow2\Rightarrow3\) in Theorem~\ref{th:subdiv}]
+The graph \(H\) has no \(K_4\) minor, so Lemma~\ref{lem:paths} applies.
+Use Lemma~\ref{lem:transport} just before operation \(i\), testing
+the start or end pair against \((1-B_i)_+\), which is bounded by one.
+For operation 1 we replace the start density by one and for operation 2
+the pair density by \(f_h\). The error is at most \(3(i-1)D_*\), and
+the remaining integral is at most \(D_*\) by Lemma~\ref{lem:comparison}.
+For nonnegative numbers \(x_i\),
+\(\prod_i x_i\ge\prod_i\min(1,x_i)\ge1-\sum_i(1-x_i)_+\).
+Thus \eqref{eq:product} gives
+\[
+  t(H,W)\ge1-\frac{3b^2-b}{2}\sqrt{8A(A-1)} .
+\]
+Replace \(W\) by \((W+\epsilon J)/(1+\epsilon)\) and pass to the limit
+to include zero entries.
+
+Choose \(\delta_H>0\) so the last bound is at least \(1/2\) when
+\(\log R_g\le\delta_H\). It depends only on \(H\).
+At \(R_g=1\) the bound is already one.
+If \(0<\log R_g\le\delta_H\), apply the half bound to
+\(W^{\otimes k}\) with \(k=\lfloor\delta_H/\log R_g\rfloor\).
+The kernel still has mean one. All densities are raised to the \(k\)th
+power and \(k\ge\delta_H/(2\log R_g)\). Therefore
+\[
+  t(H,W)\ge2^{-1/k}
+   \ge1-\frac{2\log 2}{\delta_H}(R_g-1) .
+\]
+For larger \(R_g\) the right side is negative.
+This proves \eqref{eq:linear} on all finite probability spaces,
+including the normalized adjacency kernels. The limiting implication
+follows at once.
+\end{proof}
+
+The kernel inequality also passes to any mean-one nonnegative symmetric
+kernel with finite \(t(C_g,W)\). Bounded kernels can be approximated in
+\(L^1\) by common finite partition averages, preserving the bound and
+mean. To do this, approximate first by finite linear combinations of
+rectangle indicators and refine all sets in both variables. A telescoping
+sum shows convergence of each fixed density at a common height bound.
+Finally apply the bounded case to \((W\wedge L)/\int (W\wedge L)\)
+for large \(L\), and use monotone convergence before normalization.
+An infinite \(t(H,W)\) causes no difficulty.
+
+
+\section{The obstruction and the role of a height bound}\label{sec:negative}
+
+For clarity, we state the input used in the negative direction.
+In a tetrahedron, assign a common length to the two edges in each
+opposite pair, giving lengths \(a,b,c\). Denote the subdivision by
+\(F(a,b,c)\). When these are distinct positive integers and
+\(2\max(a,b,c)<g_0=a+b+c\), Li and Xu
+\cite[Theorem B, (1.2)--(1.5)]{LX} give finite nonnegative symmetric
+regular kernels \(P_j\) with, for some \(0<\eta<1\),
+\begin{align}
+ t(F(a,b,c),P_j)&\longrightarrow 1-\eta,\nonumber\\
+ t(F',P_j)&\longrightarrow1
+      \quad\text{for every proper edge subgraph }F',\label{eq:lx}\\
+ \|P_j^u-J\|_\infty&\longrightarrow0\quad
+              \text{for each fixed integer }u>g_0.\nonumber
+\end{align}
+Here \(F'\) is a subgraph of \(F(a,b,c)\) and the power is by composition.
+We cite this preprint theorem as an external input.
+
+\begin{proof}[Proof of the converse in Theorem~\ref{th:subdiv}]
+Follow the construction of \cite[Theorem D and \S10.2]{LX}.
+Take a subdivision of \(K_4\) inside \(R\). For a sufficiently large
+integer \(d\), assign to the six chains the total lengths \(3d,4d,5d\)
+on opposite pairs. This allows each original edge a length at least
+\(M\), by placing any surplus on one edge per chain.
+Triangle cycles now have length \(12d\) and quadrilateral cycles have
+length at least \(14d\) and are even. Two-colour this subgraph and
+assign arbitrary colours to the other original vertices. Give each
+remaining edge a length greater than \(12d\), at least \(M\), and of
+the parity required by the colours of its endpoints. Every cycle using
+one of these paths traverses it in full. The resulting bipartite \(H\)
+has girth \(12d\).
+
+Fix \(r\ge1\). The graph \(H^{(r)}\) is still bipartite and has girth
+\(g=12dr\). Its distinguished subdivision \(F(3dr,4dr,5dr)\) satisfies
+the strict inequalities above. A triangle cycle there is a proper
+edge subgraph, so \(t(C_g,P_j)\to1\). Integrate the internal vertices
+of all external replacement paths. Every resulting factor is uniformly
+\(1+o(1)\) by \eqref{eq:lx}, since the path lengths exceed \(g\).
+Their number is fixed. The remaining integrand is nonnegative and
+its integral is bounded, so \(t(H^{(r)},P_j)\to1-\eta_r\) for some
+\(\eta_r>0\).
+
+For each integer \(k\to\infty\), choose \(j\) with
+\(1\le t(C_g,P_j)\le1+k^{-2}\) and
+\(t(H^{(r)},P_j)\le1-\eta_r/2\). In the \(k\)-fold tensor product
+\(U_k\), the cycle density tends to one and the full density to zero.
+To return to simple graphs, fix \(k\) and scale \(U_k\) by its maximum
+to obtain a \([0,1]\)-valued kernel with positive mean \(p_k\).
+Give each of \(N\) vertices independent labels from its probability
+space. Join each unordered pair independently conditional on these
+labels, with probability the scaled kernel value. For each of
+\(K_2,C_g,H^{(r)}\), maps identifying vertices have proportion
+\(O_{H,r}(1/N)\). The expectations for injective maps are the desired
+integrals and disjoint maps use independent data, giving variance
+\(O_{H,r}(1/N)\). All three densities converge in probability as
+\(N\to\infty\). Normalization is continuous at \(p_k>0\).
+Choose \(N\ge k\) large enough to obtain both normalized densities
+within \(1/k\) of their targets at once and positive edge density.
+We have used no lower bound on \(p_k\) independent of \(k\).
+\end{proof}
+
+\subsection{An approximate local inequality}\label{sec:lov}
+
+There is a potential conflict with the statement of Lov\'asz
+\cite[Theorem 5.2, p.~20]{Lov}. We use the journal version.
+Its class \(\mathcal W\) in \S2.2 consists of bounded measurable kernels
+on the unit square, distinct from the class bounded in absolute value
+by one. In the symmetric case relevant here, the theorem would give
+\(t(F,W)\ge1-\epsilon\) for a bipartite \(F\) with \(m\) edges when
+\begin{gather*}
+ 0<\epsilon<2^{-1-8m},\quad W\ge0,\quad\int W=1,\quad
+ \|W-J\|_{\cut}\le 2^{-1-8m},\\
+ \int_{A\times B}W\le2\mu(A)\mu(B)
+ \quad\text{if }\ \mu(A),\mu(B)\ge 2^{-64/\epsilon^2}.
+\end{gather*}
+The bound on each kernel need not be common to a sequence.
+
+\begin{proposition}\label{prop:conflict}
+Under the input \eqref{eq:lx} for \(F=F(3,4,5)\), the preceding
+implication fails.
+\end{proposition}
+\begin{proof}
+Here \(m=24\). Represent the finite kernels by intervals of the
+corresponding atom masses in \([0,1]\). Each kernel is bounded and
+regular. Removing the constant eigenfunction gives
+\[
+ \|P_j-J\|_{\cut}
+ \le \|P_j-J\|_{\op}
+ \le \big(t(C_{12},P_j)-1\big)^{1/12}\longrightarrow0 .
+\]
+Indeed the twelfth trace on the orthogonal complement is the sum of
+nonnegative powers, and \(C_{12}\) is a proper edge subgraph.
+First fix \(0<\epsilon<\min(2^{-193},\eta/2)\), then set
+\(\delta=2^{-64/\epsilon^2}\). For large enough \(j\) the cut
+difference is at most \(\min(2^{-193},\delta^2)\). Thus on every
+required rectangle the integral is at most
+\(\mu(A)\mu(B)+\delta^2\le2\mu(A)\mu(B)\). Yet for those same sufficiently
+large \(j\), \(t(F,P_j)<1-\epsilon\) by \eqref{eq:lx}.
+\end{proof}
+
+\paragraph{Where the proof needs extra control.}
+The weak regularity estimate of \cite[Lemma 3.3 and Corollary 3.4]{BCLSV}
+has an \(L^2\) factor. Even the displayed upper bound
+\(2^{64m^2/\epsilon^2}\) on the number of equal cells in
+\cite[p.~20]{Lov} does not guarantee that each cell has mass at least
+\(2^{-64/\epsilon^2}\) for \(m>1\). The counting estimate in the
+published reference \cite[Theorem 3.7(a), (3.18)]{BCLSV} involves
+\(4m C^{m-1}\) with \(C\) at least the two kernel heights and one.
+Moreover the final displayed cut threshold \(2^{-8m}\) in the proof
+is larger than \(2^{-8m-2}\) in \cite[Theorem 4.1]{Lov}.
+
+To isolate the counting step without using \cite{LX}, take blocks
+of masses \(u,1-u\), put \(1/u,1/(1-u)\) on the respective diagonal
+blocks and zero elsewhere. The mean is one,
+\(\|W-J\|_1=4u(1-u)\to0\), and averaging on the trivial partition gives
+\(J\). All fixed positive cut and rectangle thresholds above hold for
+small enough \(u\), but \(t(C_4,W)=2\) and \(t(C_4,J)=1\).
+In fact no choice of equipartition with a bounded number of cells
+can recover this count as \(u\to0\). For the small block \(A\), write
+\(f=(\one_A-u)/\sqrt{u(1-u)}\), so \(W=J+f\otimes f\).
+If \(E\) averages on \(K\) equal cells \(B_i\) and
+\(a_i=\mu(A\cap B_i)\), then
+\[
+ \|Ef\|_2^2=\frac{K\sum_i a_i^2-u^2}{u(1-u)}
+    \le \frac{(K-1)u}{1-u}.
+\]
+Since \(Ef\) has mean zero, \(t(C_4,EWE)=1+\|Ef\|_2^8\to1\)
+uniformly for \(K\) below any fixed cap. Also
+\(\|W-EWE\|_{\cut}\le2\|W-J\|_1\to0\) by contraction.
+This disproves the purported small absolute counting error even if the
+partition can be selected subject to that cap.
+The lower bound holds in this example.
+Proposition~\ref{prop:conflict} uses a different argument to address the
+statement itself. Neither argument refutes the height-bounded
+Theorem 4.1 or establishes a failure of Corollary 5.3 of \cite{Lov}.
+Theorem~\ref{th:moment} provides a sufficient condition for a local
+lower bound with a different threshold depending on a moment bound.
+
+
+\section{A signed expansion with the height visible}\label{sec:signed}
+
+We turn to Theorem~\ref{th:moment}. We adapt the signed subgraph
+expansion and Cauchy--Schwarz arguments of
+\cite[Lemmas 3.19, 3.21, 3.22 and Theorem 4.1]{Lov}.
+We need estimates with explicit powers of the kernel height, including
+a bound for the negative contribution of complete bipartite subgraphs.
+Here \(H\) need only have even girth.
+
+On a finite probability space let \(U=W-J\) and set
+\[
+ D=\int(W\one-1)^2\,d\mu,\qquad E=t(C_g,U),\qquad
+ e=t(C_4,U),\qquad B=\max(1,\|U\|_\infty).
+\]
+Thus \(D\) is the degree variance and \(E,e\) are nonnegative even
+traces. In this section write \(V=U/B\), so \(|V|\le1\), \(\int V=0\),
+and use \(D_0=D/B^2,\ E_0=E/B^g,\ e_0=e/B^4\).
+Write \(\rho=\|V\|_{\op}\le e_0^{1/4}\le1\).
+For \(a\ge1\) define
+\[
+ R_a(x_1,\ldots,x_a)=\int\prod_{i=1}^a V(x_i,y)\,d\mu(y).
+\]
+We will repeatedly use
+\begin{equation}\label{eq:r}
+ \|R_1\|_2^2=D_0\le\rho^2,\qquad
+ \|R_a\|_2^2=\int (V^2(x,y))^a\,d\mu^2\le e_0\quad(a\ge2),
+\end{equation}
+where \(V^2(x,y)\) is the kernel of the composition square. Its absolute
+value is at most one, and its squared integral is \(e_0\).
+
+\begin{lemma}\label{lem:core}
+Let \(F\) be a nonempty simple graph of minimum degree at least two
+with no cycle shorter than \(g\). If \(F\) is neither a single \(g\)-cycle
+nor a complete bipartite graph, then
+\[
+           |t(F,V)|\le E_0 e_0^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Take a shortest cycle \(C\) of length \(h\ge g\). It is chordless.
+Fixing all outside variables leaves at each vertex of \(C\) a weight
+of absolute value at most one. For their multiplication operators
+\(D_i\), Schatten H\"older gives
+\[
+ |\Tr(D_1V\cdots D_h V)|\le\|V\|_{\Sc_h}^h\le\rho^{h-g} E_0.
+\]
+This suffices if \(h>g\). Suppose \(h=g\). If a vertex outside the
+cycle has no neighbour on \(C\), integrate it first. This gives a
+factor \(R_a\) on outside variables alone. Since \(a\ge2\), its
+\(L^1\) norm is at most \(\sqrt{e_0}\). The preceding trace estimate
+then suffices. Assume every outside vertex touches \(C\).
+
+If \(g\ge6\), each outside vertex has exactly one neighbour on \(C\),
+since two would give a cycle of length at most \(g/2+2<g\).
+Each has an outside neighbour. The ends of any outside edge cannot
+attach at the same vertex of \(C\), and if they attach at different
+vertices we obtain a cycle of length at most \(g/2+3\). The only
+possibility is \(g=6\) with antipodal attachments. Two outside
+neighbours of the same outside vertex would attach to the same antipode,
+forming a four-cycle. Thus the outside edges form a nonempty matching.
+Choose one of them, with its attachments making a third path between
+two antipodes. Its kernel \(V^3\) has absolute value at most \(\rho\),
+by the \(L^2\) norms of the two rows and the operator norm in the middle.
+Fix the other outside variables. Each of the two remaining three-step
+arcs has internal weights bounded by one in absolute value. Its kernel
+has Hilbert--Schmidt norm at most \(\|V\|_{\Sc_6}^3=\sqrt{E_0}\)
+by Schatten H\"older. Integrating their absolute product and using
+the bound for the third path proves the claim.
+
+If \(g=4\), the graph is triangle-free. There are nonadjacent vertices
+\(u,v\) and a vertex \(w\) adjacent to \(u\) but not \(v\).
+Otherwise nonadjacent vertices would always have equal open neighbourhoods.
+Equality or nonadjacency would be an equivalence relation, with all
+edges across classes and at most two classes, making \(F\) complete
+bipartite. Integrate at \(u\) and apply Cauchy--Schwarz on \(N(u)\).
+The first squared norm is at most \(e_0\) by \eqref{eq:r}. The other
+is \(t(F',V)\) for the graph obtained by gluing two copies of \(F-u\)
+on \(N(u)\). There is no duplicated edge since the neighbourhood is
+independent. In \(F'\) the two copies of \(v\) and the shared vertex
+\(w\) are independent, all of degree at least two. They have no common
+neighbour, since a common neighbour of the copies lies in \(N(u)\)
+and cannot be adjacent to \(w\).
+Integrate these three vertices. Each remaining variable appears in at
+most two of the three resulting \(R_a\) factors. Bound all other edges
+in absolute value by one. The integral of the absolute product is at
+most the product of the three \(L^2\) norms, by successive Cauchy--Schwarz
+in each variable, replacing each incident factor by its partial
+\(L^2\) norm. Thus
+\(|t(F,V)|^2\le e_0\, e_0^{3/2}\).
+Here \(E_0=e_0\), as required.
+\end{proof}
+
+\begin{lemma}\label{lem:leaves}
+Let \(F\) be simple with no isolated vertices and no cycle shorter than \(g\),
+and suppose it is not a single star. With at least two leaves,
+\(|t(F,V)|\le D_0 e_0^{1/4}\). With exactly one leaf,
+\[
+ |t(F,V)|\le \tfrac12(D_0+E_0)e_0^{1/8}.
+\]
+\end{lemma}
+\begin{proof}
+A component consisting of an edge makes the integral zero.
+Otherwise integrate any two leaves, getting \(h(x_a)h(x_b)\)
+at their neighbours \(a,b\), where \(h=V\one\).
+If \(a=b\), some edge misses that vertex. Fix all variables except its
+endpoints. The remaining bilinear form has absolute value at most
+\(\rho\) since the other incident factors separate and are bounded
+by one. Integrate \(h^2\) to get \(\rho D_0\).
+If \(a\ne b\) and another vertex besides them and the two leaves exists,
+integrate such a vertex. Its factor \(R_j\) has \(L^2\) norm at most
+\(e_0^{1/4}\) by \eqref{eq:r}. Use Cauchy--Schwarz against the product
+of the two \(h\)'s, of norm \(D_0\). With only four vertices we have
+a three-edge path and use \(|\langle h,Vh\rangle|\le\rho D_0\).
+
+With exactly one leaf, integrate it and apply Cauchy--Schwarz at its
+neighbour. The square is at most \(D_0t(F',V)\) where \(F'\) glues
+two copies of the leaf-deleted graph at that neighbour.
+The shared vertex has degree at least two and is a cut vertex of
+its component. No shorter cycle was created. All other degrees are
+at least two, so \(F'\) is neither a single cycle nor a complete bipartite
+graph. Lemma~\ref{lem:core} and \(2\sqrt{D_0E_0}\le D_0+E_0\) suffice.
+\end{proof}
+
+\subsection{Keeping the full four-cycle coefficient}
+
+Write \(\mathcal B_H(U)\) for the sum of \(t(F,U)\) over all edge
+subsets of \(H\) giving a complete bipartite graph with both classes
+of size at least two, excluding \(C_4\). We drop isolated vertices.
+The sum is zero if \(g>4\).
+
+\begin{lemma}\label{lem:biclique}
+For \(g=4\),
+\[
+ \mathcal B_H(U)\ge -O_H\big(B^m e^{1/8}(D+E)\big).
+\]
+\end{lemma}
+\begin{proof}
+For a vertex set \(I\) of size \(a\ge2\) with \(b\ge2\) common
+neighbours let
+\[
+ Z_I=\int\prod_{i\in I}U(x_i,y)\,d\mu(y),\qquad
+ G_b(z)=(1+z)^b-1-bz.
+\]
+For fixed \(I\) the contribution from choosing at least two common
+neighbours is \(\int G_b(Z_I)\). Varying \(I\) counts every complete
+bipartite edge set in question, now including four-cycles, exactly
+twice, once for each side. No global bipartition of \(H\) is needed.
+For \(a=2\), the kernel \(Z_I=U^2\) is positive semidefinite.
+So are all its pointwise positive integral powers by the tensor product
+representation of inner products. Their integrals are nonnegative and
+\(\int G_b(Z_I)\ge\binom b2 e\). These quadratic terms, after division
+by two, account for \(N_4e\). If \(b=2\), \(G_b(z)=z^2\) is nonnegative.
+
+For \(a,b\ge3\), convexity gives \(G_b(z)\ge0\) when \(z\ge-1\).
+For \(Z_I<-1\), use the original nonnegative kernel to write
+\[
+ 0\le\int\prod_{i\in I} W(x_i,y)\,d\mu(y)
+     = 1+\sum_{\varnothing\ne L\subseteq I} Z_L .
+\]
+Since \(|1+Z_I|\le |Z_I|\le B^a\) there, we have
+\[
+ (-G_b(Z_I))_+\le |1+Z_I|^b
+ \le B^{a(b-3)} Z_I^2
+      \sum_{\varnothing\ne L\subsetneq I}|Z_L|.
+\]
+For \(l=|L|\), equation \eqref{eq:r} gives \(\int Z_I^2\le B^{2a}e_0\).
+The integral of \(Z_I^2 Z_L^2\) uses two auxiliary vertices with
+neighbourhood \(I\) and two with neighbourhood \(L\), all four distinct.
+When \(l\ge2\) the auxiliary graph has minimum degree two, is bipartite
+and is neither a cycle nor complete bipartite. For \(l=1\) it has two
+leaves. Lemmas~\ref{lem:core} and \ref{lem:leaves} thus give
+\[
+ \int Z_I^2 Z_L^2\le B^{2a+2l}(D_0+e_0)e_0^{1/4}.
+\]
+By Cauchy--Schwarz, \(\int Z_I^2|Z_L|\le
+ B^{2a+l}(D_0+e_0)e_0^{1/8}\). Since \(a(b-3)+2a+l\le ab\le m\),
+summing proves the bound after subtracting the four-cycle contribution.
+\end{proof}
+
+\begin{proposition}\label{prop:expand}
+With \(d=W\one\),
+\begin{align}
+ t(H,W)={}&1+\sum_{v:\deg(v)>0}\left(\int d^{\deg(v)}\,d\mu-1\right)
+         +N_g E+\mathcal B_H(U)\nonumber\\
+         &\quad +O_H\big(B^m e^{1/8}(D+E)\big).\label{eq:expand}
+\end{align}
+Consequently
+\begin{align}
+ t(H,W)&\ge 1+(2m-n)D+N_g E-O_H\big(B^m e^{1/8}(D+E)\big),
+                      \label{eq:lower}\\
+ S_g&=gD+E+O_g\big(B^g e^{1/8}(D+E)\big).\label{eq:cycle}
+\end{align}
+\end{proposition}
+\begin{proof}
+Expand \(W=J+U\) over all edge subsets. Single edges integrate to zero.
+The terms from stars of at least two edges at \(v\) sum to the displayed
+degree moment minus one, since \(\int(d-1)=0\). A shortest cycle gives
+\(E\) each time. Lemmas~\ref{lem:core} and \ref{lem:leaves} bound the
+remaining terms outside \(\mathcal B_H\), after restoring the factor
+\(B^{e(F)}\) for each edge subgraph \(F\), where \(e(F)=|E(F)|\).
+Use \(e_0\le1,\ e_0\le e,\ D_0\le D,\ E_0\le E\).
+For \(z\ge0\) and an integer \(a\ge1\),
+\(z^a\ge z(1+(a-1)(z-1))\), so \(\int d^a-1\ge(a-1)D\).
+This and Lemma~\ref{lem:biclique} give \eqref{eq:lower}.
+Apply \eqref{eq:expand} to \(C_g\) itself for \eqref{eq:cycle}.
+\end{proof}
+
+
+\section{Truncation and sharpness}\label{sec:truncate}
+
+\begin{proof}[Proof of Theorem~\ref{th:moment}]
+We first establish uniform estimates on finite probability spaces.
+Put \(S=S_g\). Compress \(W\) to the orthogonal complement of constants,
+writing \(R=(I-J)W(I-J)\). Pinching and Jensen give
+\[
+ 1+\|R\|_{\Sc_g}^g\le1+S,\qquad
+ (1+D)^{g/2}\le1+S .
+\]
+For the first inequality take the average of \(W\) and its conjugate
+by \(2J-I\), and use the convexity of the Schatten norm. The constant
+block is one. For the second, \(\|W\one\|_2^2=1+D\), and Jensen
+for the spectral measure of \(W^2\) at \(\one\) gives an upper bound
+by \(\langle\one,W^g\one\rangle\le\Tr W^g\).
+The off-diagonal blocks of \(U=W-J\) combine to a rank-at-most-two
+operator with nonzero eigenvalues \(\pm\sqrt D\) if \(D>0\).
+It follows for \(0\le S\le1\) that
+\begin{equation}\label{eq:pinch}
+ \|U\|_{\op}\le S^{1/g}+\sqrt D,\qquad D+E=O_g(S),\qquad
+ e\le\|U\|_{\op}^2\int U^2\,d\mu^2=O_{H,M}(S^{2/g}).
+\end{equation}
+Here the integral is of the pointwise square, controlled by the moment
+hypothesis. The estimate on \(E\) uses the triangle inequality in
+\(\Sc_g\). If \(S=0\), the kernel is constant.
+
+For \(0<S<1\), put
+\(L=S^{-1/(8gm)}\), \(V_*=W\wedge L\), \(b=\int V_*\,d\mu^2\)
+and \(W_*=V_*/b\). Then
+\[
+ \|W-V_*\|_2\le \sqrt M L^{1-q/2}=\sqrt M S^2,\qquad
+ |1-b|+\|W-W_*\|_2=O_{H,M}(S^2).
+\]
+For small \(S\), \(b\ge1/2\), and \(W_*\) has uniformly bounded
+\(q\)th moment. Interchanging \(W,W_*\) changes \(t(H,\cdot)\) and
+the cycle density by \(O_{H,M}(S^2)\). Indeed telescope, using \(L^2\)
+on the difference edge and \(L^{2(m-1)}\) on each other edge on the
+full vertex product space. Every edge has distinct endpoints, so its
+norm there is its norm on \(X^2\). The same argument works for signed
+edge subsets after subtracting \(J\). Thus the corresponding quantities
+\(D',E',S'\) differ from \(D,E,S\) by \(O_{H,M}(S^2)\).
+
+Apply \eqref{eq:pinch} to \(W_*\), for which
+\(B'=\max(1,\|W_*-J\|_\infty)\le2L\).
+For the corresponding fourth trace \(e'\) we obtain
+\[
+ (B')^m(e')^{1/8}
+   =O_{H,M}\big(S^{-1/(8g)+1/(4g)}\big)
+   =O_{H,M}(S^{1/(8g)}).
+\]
+Apply \eqref{eq:lower} and \eqref{eq:cycle} to \(W_*\) and transfer back.
+Writing \(\alpha=1+1/(8g)\), this gives
+\[
+ T_H\ge1+(2m-n)D+N_g E-O_{H,M}(S^\alpha),
+ \qquad S=gD+E+O_{H,M}(S^\alpha).
+\]
+The nonnegativity of \(D,E\) proves \eqref{eq:positive}. For regular
+\(W\), \(D=0\) in the original kernel, which suffices even though
+truncation may destroy regularity. For \(g\ge6\) and regular \(W\)
+one in fact has \(T_H=1+N_g S+O_{H,M}(S^\alpha)\), by
+\eqref{eq:expand} and the same comparison for stars, since there is
+no complete bipartite remainder.
+
+For general probability spaces, approximate in \(L^q\) by finite
+partition averages, as at the end of Section~\ref{sec:errors} using
+rectangle simple functions in \(L^q\). They preserve mean and regularity
+when present and cannot increase the \(q\)th moment.
+H\"older and telescoping as above give convergence of all the integrals
+in the conclusion. The estimates have uniform constants, so pass to
+the limit, including \(\|W-J\|_{\cut}\le S^{1/g}+O_g(\sqrt S)\)
+for small \(S\), which follows from \eqref{eq:pinch}. Zero cut norm
+forces equality almost everywhere by testing rectangles.
+
+Conversely, if \(\|W-J\|_{\cut}\to0\) under the moment bound,
+telescope \(t(C_g,W)-t(C_g,J)\). In each term leave the difference
+edge intact and truncate every other \(W\) factor at a fixed height
+\(K\ge1\). The total truncation error tends uniformly to zero as
+\(K\to\infty\), by the same H\"older estimate on a truncated tail,
+whose \(L^2\) norm is at most \(\sqrt M K^{1-q/2}\).
+With other variables fixed, the remaining factors separate at the two
+endpoints of the difference edge by simplicity of the graph. After
+dividing each other factor by \(K\), the resulting one-variable functions
+lie in \([0,1]\). Layer integration bounds the truncated term by
+\(K^{g-1}\|W-J\|_{\cut}\). First choose \(K\) and then take the cut
+difference small. This proves the converse uniformly.
+Since \(2m-n\ge g\) (start with a cycle and add the remaining edges),
+the leading coefficient is positive. The asserted local inequality
+and equality case follow.
+
+For sharpness take two fair signs \(x,y\) and \(W=1+\theta xy\),
+\(0<\theta<1\). The density expansion retains exactly the edge sets
+with all degrees even, so
+\[
+ S=\theta^g,\qquad T_H=1+N_g\theta^g+O_H(\theta^{g+1}).
+\]
+For the other bound take \(W=u^{-2}\one_A\otimes\one_A\), \(\mu(A)=u\)
+tending to one from below. Then \(1+S=u^{-g}\), \(T_H=u^{n-2m}\).
+The two ratios \((T_H-1)/S\) tend respectively to \(N_g\) and
+\((2m-n)/g\). Both moment integrals tend to one and the first family
+is regular. This proves the claimed optimality.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+For a fixed finite simple graph and a sufficiently high fixed finite
+moment order, the local lower bound \(t(H,W)\ge1\) under each fixed
+moment bound \(M>1\), for all mean-one kernels sufficiently close to
+\(J\) in cut norm, holds precisely for forests and graphs of even girth.
+For even girth the local bound
+\(\|W-J\|_{\cut}=O_{H,M}((T_H-1)^{1/g})\) has optimal exponent.
+\end{corollary}
+\begin{proof}
+The forest proof of Section~\ref{sec:errors} passes to integrable
+kernels by truncation and normalization. For even girth use the
+two estimates in the preceding proof. In the sign example the cut
+norm difference is \(|\theta|/4\), showing optimality. If the shortest
+cycle has odd length \(h\), use the same sign example with
+\(\theta<0\) tending to zero. Its first nonconstant term is
+\(N_h\theta^h<0\), which rules out the local lower bound.
+\end{proof}
+
+\section*{Scope and origins}
+
+The endpoint estimates and the moment expansion arose in the original
+AI research. During AI review the reciprocal estimate was identified
+explicitly with Li's (10), and the comparison with the journal statement
+of Lov\'asz was worked out. During preparation we extended the
+two-block check to all equipartitions of bounded size. The cut
+convergence argument above uses direct truncation in this version. The results leave open both
+the full subdivision problem and the smallest useful moment order in
+Theorem~\ref{th:moment}. The two conclusions have different hypotheses.
+In particular a sequence violating the ordinary lower bound by a fixed
+amount while passing the cycle test must escape every fixed bound on
+the stated moment.
+
+\begin{thebibliography}{9}
+\bibitem{BCLSV}
+C. Borgs, J. T. Chayes, L. Lov\'asz, V. T. S\'os and K. Vesztergombi,
+\emph{Convergent sequences of dense graphs I. Subgraph frequencies,
+metric properties and testing}, Adv. Math. \textbf{219} (2008),
+1801--1851.
+\href{https://renyi.hu/~sos/2008_Convergent_sequences_of_dense_graphs_I.pdf}{Journal text},
+pp.~1814, 1816.
+
+\bibitem{FW}
+J. Fox and F. Wei, \emph{On the local approach to Sidorenko's conjecture},
+Electron. Notes Discrete Math. \textbf{61} (2017), 459--465.
+\href{https://doi.org/10.1016/j.endm.2017.06.074}{Journal record},
+\href{https://collaborate.princeton.edu/en/publications/on-the-local-approach-to-sidorenkos-conjecture/}{abstract}.
+
+\bibitem{Kral}
+D. Kr\'al', J. A. Noel, S. Norin, J. Volec and F. Wei,
+\emph{Non-bipartite \(k\)-common graphs},
+\href{https://arxiv.org/abs/2006.09422}{arXiv:2006.09422v7}
+(2024), p.~8.
+
+\bibitem{Li}
+R. Li, \emph{Some advances on the Kohayakawa--Nagle--R\"odl--Schacht
+conjecture}, \href{https://arxiv.org/abs/2612.09732v1}{arXiv:2612.09732v1}
+(2026), Lemma 5.3, (10), p.~21.
+
+\bibitem{LX}
+R. Li and C. Xu, \emph{Counterexamples to the KNRS conjecture from
+subdivisions of \(K_4\)}, \href{https://hexagonmath.org/2612.01621v1}{Hexagon
+2612.01621v1} (13 December 2026),
+\href{https://hexagonmath.org/pdf/2612.01621v1}{Theorems B and D},
+pp.~2--5, 25.
+
+\bibitem{Lov}
+L. Lov\'asz, \emph{Subgraph densities in signed graphons and the local
+Simonovits--Sidorenko conjecture},
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v18i1p127/pdf/}{Electron. J. Combin.}
+\textbf{18} (2011), P127, especially pp.~4--5, 13--18, 20.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,884 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Star densities and cycle measures for reversible Markov chains},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\title{Star densities and cycle measures\\ for reversible Markov chains}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+A random walk may have very regular endpoint laws even when a single
+step is singular. We give a negative answer to Problem 2 of
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy (arXiv:2206.04493v2)
+for every star with at least two leaves. One chain has star densities in
+every finite \(L^p\), admits norm approximation by every exhausting
+sequence of partitions, and still admits no almost everywhere
+approximation with a common relative upper bound. A rectangle property
+of Gram kernels gives the obstruction. We also correct the star calculation
+for a product of complete graphs. That product does admit dominated
+approximation. We give a separate example where two-leaf densities
+fail to converge in \(L^1\) along an exhausting partition sequence.
+For a cycle of length \(k\ge4\), membership of the transition operator
+\(P\) in the Schatten class \(\Sc_k\) gives a finite measure by limits
+on boxes, of mass \(\Tr(P^k)\). Under this assumption a compatible
+family on all induced subgraphs exists exactly when the two-step law
+is absolutely continuous with respect to the product of its marginals.
+For every \(k\ge5\) the Schatten condition alone can hold while the
+two-step law is singular. This contradicts the well-measured conclusion
+of Theorem 1.5 under the induced-subgraph definition in the cited
+preprint version. We compare the two measures when the family exists,
+leaving an equality question for odd cycles.
+\end{abstract}
+
+\section{Two questions about the ends of a walk}\label{sec:intro}
+
+Let \(P\) be a reversible Markov transition on a standard Borel probability
+space \((X,\mu)\). Write \(M_j(dx,dy)=\mu(dx)P^j(x,dy)\) for the endpoint
+law of a stationary walk of length \(j\). Start \(d\) independent steps
+at one random centre of law \(\mu\), independently conditional on that
+centre. Write \(\sigma_d\) for the joint law of the leaves. Reversibility
+gives the useful identity
+\[
+  \sigma_2(A\times B)=\int P(x,A)P(x,B)\,d\mu(x)=M_2(A\times B).
+\]
+Thus the same two-step law occurs in a question about approximating
+stars and in a necessary condition for assigning measures to cycles.
+
+We use the terminology and the printed page numbers of
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy \cite{KLS}, abbreviated KLS.
+The chain is \(d\)-loose if \(\sigma_d\ll\mu^d\), with density \(s_d^P\).
+For a nonnegative symmetric measurable function \(W\) of row integral one
+we write \(s_d^W\) for the density from \(W(x,y)\,d\mu(y)\). KLS call such
+a function a \(1\)-regular graphon (p.~16). There is no upper bound on its
+values. Changes on null sets to normalize exceptional rows are harmless,
+by setting the function to one whenever either argument is exceptional.
+
+\begin{definition}[KLS, \S6.1, p.~39]\label{def:limit}
+A \(d\)-loose chain is a \(d\)-limit of graphons if there are such
+\(W_n\) on this same space and \(C<\infty\), \(n_0\in\N\), such that
+\begin{equation}\label{eq:limit}
+ s_d^{W_n}\longrightarrow s_d^P\quad\mu^d\text{-a.e.},\qquad
+ s_d^{W_n}\le C s_d^P\quad\mu^d\text{-a.e. for all }n\ge n_0 .
+\end{equation}
+\end{definition}
+
+For a finite partition into sets of positive measure, let \(E\) denote
+conditional expectation onto the partition. The operator \(EPE\) has a
+bounded density, equal on a pair of cells \(A,B\) to
+\(M_1(A\times B)/(\mu(A)\mu(B))\). An exhausting sequence of partitions
+refines successively and generates the full sigma-field modulo null sets
+\cite[Definition 2.7]{KLS}. In particular \(E_n\to I\) strongly on \(L^2\).
+
+\begin{theorem}[Stars]\label{th:stars}
+For each \(0<c<1\) there is one reversible transition \(P\) with
+\(P(x,dy)\ge c\,d\mu(y)\) such that, for every integer \(d\ge1\),
+\(s_d^P\ge c^d\) almost everywhere and \(s_d^P\in L^p\) for all real
+\(1\le p<\infty\). Along every exhausting sequence,
+\(s_d^{E_nPE_n}\to s_d^P\) in each of these spaces. For every \(d\ge2\)
+there is no sequence satisfying \eqref{eq:limit}.
+\end{theorem}
+
+This answers KLS Problem 2 (p.~62) with the relative bound in the
+definition. At \(d=1\) the density is always one. In the example even
+almost everywhere convergence alone is possible, by taking a subsequence.
+Section~\ref{sec:complete} explains why the apparently similar example in
+KLS does admit the relative bound.
+
+For cycles let \(P\) also denote the contraction on \(L^2(\mu)\).
+It is self-adjoint. Write \(\Sc_q\) for the Schatten class of compact
+operators with \(q\)-summable singular values. A chain with a singular
+one-step law can belong to such a class. For a graph with labelled vertices,
+a box is a product of measurable sets, one per vertex. Given a bounded
+density \(W\), its cycle measure is
+\[
+ \prod_{i=1}^k W(x_i,x_{i+1})\,d\mu^k(x),\qquad x_{k+1}=x_1 .
+\]
+We ask what a box limit of these measures for the compressions \(EPE\)
+says about measures for all induced subgraphs of the cycle.
+The precise compatibility requirement, called \emph{well-measured}
+by KLS, is given in Section~\ref{sec:family}.
+
+\begin{theorem}[Cycles]\label{th:cycles}
+Let \(k\ge4\) be an integer and \(P\in\Sc_k\).
+\begin{enumerate}
+\item For any sequence of finite partition projections \(E_n\to I\)
+strongly, the cycle measures of \(E_nPE_n\) converge on every box to
+a common finite measure \(\nu_k\) of mass \(\Tr(P^k)\).
+\item The cycle is well-measured if and only if \(M_2\ll\mu^2\).
+We give a direct proof of the relevant cases of KLS Corollary 1.3 and Theorem 1.4. When the family
+exists its cycle measure \(\xi_k\) satisfies \(\xi_k\le\nu_k\).
+Equality holds for even \(k\), and for odd \(k\) if \(P\in\Sc_{k-1}\)
+or \(P\) is positive semidefinite.
+\item There is one positive semidefinite reversible transition in
+every \(\Sc_q\), \(q>4\), with \(M_2\perp\mu^2\).
+\end{enumerate}
+\end{theorem}
+
+Part 3 contradicts the well-measured assertion of \cite[Theorem 1.5]{KLS}
+for each \(k\ge5\). The journal preview \cite{journal} also states this conclusion.
+The same objection applies if the family conditions there are read, as
+in the preprint's (9), on all induced subgraphs. The introductory (3)
+illustrates a separation covering the graph. We have not verified the
+full journal definition corresponding to (9), or the entire journal text.
+Our discussion of the proof, the endpoint conventions, Example 6.20
+and Problem 2 refers throughout to the full preprint version.
+The two examples in the theorems are different. Their common starting
+point is the classical convolution on a product of two-point groups used by
+Schachermayer \cite[\S3]{Sch}. The choice of a square root in each
+coordinate will make a two-step law singular in the second example.
+
+\section{A restriction on dominated approximation}\label{sec:rect}
+
+The following observation is a one-sided use of the countable rectangle
+description of open sets in separable product spaces. Compare
+\cite[Definition 3 and Lemma 1]{VZP} on virtual continuity.
+
+\begin{lemma}\label{lem:rect}
+Let \(W\) be any \(1\)-regular graphon. If
+\(\mu^2\{s_2^W>a\}>0\), there are measurable \(A,B\) of positive measure
+with \(s_2^W>a\) almost everywhere on \(A\times B\).
+\end{lemma}
+\begin{proof}
+The functions \(g_n(x)=\min\{W(x,\cdot),n\}\) take values in the
+separable space \(L^2(\mu)\) and are measurable. Indeed, distances to a
+countable dense set are measurable by integration. The set of pairs of
+real functions with inner product greater than \(a\) is open, hence is a
+countable union of open rectangles. Pull back by \(g_n\) in both coordinates
+and take the union over \(n\). Monotone convergence identifies the result
+up to null sets with the strict upper level set in the statement, since
+\[
+ s_2^W(x,y)=\int W(x,z)W(y,z)\,d\mu(z).
+\]
+One of the rectangles must have positive measure. The truncation avoids
+any square-integrability assumption on the original rows.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+Suppose \(s_2^P\) is essentially unbounded and has the same finite
+essential infimum \(b\) on every positive-measure rectangle. Then
+\eqref{eq:limit} is impossible for all \(d\ge2\).
+If \(b=0\), even \(s_2^W\le C s_2^P\) for a single \(W\) and finite
+\(C\) is impossible.
+\end{proposition}
+\begin{proof}
+For any such bound, \(C\ge1\) by integration. Lemma~\ref{lem:rect} shows
+that \(s_2^W\le Cb\) almost everywhere. Indeed any threshold above \(Cb\)
+exceeded on a set of positive measure would give a rectangle on which
+the essential infimum of \(s_2^P\) is greater than \(b\). This proves
+the last assertion. If \eqref{eq:limit} holds, integrate out \(d-2\)
+coordinates. The star laws project to the smaller star laws, and
+\(C s_d^P\) is integrable on almost every such slice. Fubini and
+dominated convergence give both parts of \eqref{eq:limit} for \(d=2\).
+The bound \(Cb\) passes to the almost everywhere limit, a contradiction.
+\end{proof}
+
+\subsection{An example on the sign group}\label{sec:sign}
+
+Give \(X=\{-1,1\}^{\N}\) its fair product measure. For \(0<r_i<1\),
+write \(R_r\) for the transition sending \(x\) to \(xZ\) coordinatewise,
+where the independent random signs \(Z_i\) have means \(r_i\).
+The joint law of the two endpoints is symmetric. First choose
+\[
+ \sum_i r_i^2=\infty,\qquad \sum_i r_i^4<\infty ,
+ \qquad\text{for instance }r_i=(i+1)^{-1/3}.
+\]
+For a star with \(d\) leaves the density in coordinate \(i\) relative to
+independent fair signs \(z_1,\ldots,z_d\) is
+\[
+ u_{d,i}(z)=\frac12\prod_{\alpha=1}^d(1+r_i z_\alpha)
+           +\frac12\prod_{\alpha=1}^d(1-r_i z_\alpha).
+\]
+Its mean is one and it is \(1+O_d(r_i^2)\) uniformly. For any fixed
+real \(p>1\), Taylor's theorem at one gives
+\(\E u_{d,i}^p=1+O_{d,p}(r_i^4)\) for large \(i\).
+Thus the products over the first \(n\) coordinates are nonnegative
+martingales bounded in \(L^p\). They converge almost everywhere and in
+\(L^p\). Their limits are the required densities by testing on cylinders.
+In particular,
+\begin{equation}\label{eq:q}
+ Q(x,y)=s_2^{R_r}(x,y)=\prod_{i\ge1}(1+r_i^2 x_i y_i).
+\end{equation}
+
+\begin{lemma}\label{lem:osc}
+On every positive-measure rectangle \(A\times B\),
+\(\essinf Q=0\) and \(\esssup Q=\infty\).
+\end{lemma}
+\begin{proof}
+By martingale convergence to the two indicators, choose a prefix
+of length \(l\) for \(x\) and a prefix of the same length for \(y\)
+so that the conditional probabilities of \(A\) and \(B\), respectively,
+exceed \(9/10\). One can use any sufficiently large common length.
+The prefix product in \eqref{eq:q} is strictly positive.
+
+Fix the prefixes, draw the remaining \(x_i\) independently and fairly,
+put \(y_i=-x_i\) for \(l<i\le m\), and draw the \(y_i\) with \(i>m\)
+independently and fairly, independently of \(x\). Both tails beyond \(l\)
+retain their own fair product laws. Hence the pair lies in \(A\times B\)
+with probability greater than \(4/5\). Beyond \(m\) the product has
+mean one and second moment \(\prod_{i>m}(1+r_i^4)\to1\), so with
+probability tending to one that factor lies in \([1/2,2]\).
+Both events therefore hold with positive probability for all sufficiently
+large \(m\). Only a finite prefix was constrained, so this law is
+absolutely continuous with respect to \(\mu^2\) for each such \(m\).
+The middle product \(\prod_{l<i\le m}(1-r_i^2)\) tends to zero.
+Taking \(y_i=x_i\) on the same finite interval instead makes the middle
+product tend to infinity and proves the other bound.
+\end{proof}
+
+Let \(J(x,dy)=d\mu(y)\) and \(P=cJ+(1-c)R_r\).
+Expanding according to the leaves using \(R_r\) expresses each
+\(s_d^P\) as a convex combination of densities for smaller or equal
+stars, using the constant one for the empty star. This gives the lower
+bound \(c^d\) and all finite moments. In particular
+\[
+  s_2^P=b+(1-c)^2Q,\qquad b=1-(1-c)^2 .
+\]
+Proposition~\ref{prop:criterion} and Lemma~\ref{lem:osc} give the failure
+of dominated approximation. Taking \(c=0\) in this argument also gives
+the stronger single-graphon obstruction.
+
+\subsection{Norm approximation}\label{sec:norm}
+
+We give a proof for a single moment, using the one-sided averaging
+method of \cite[\S6.5, especially Lemma 6.12]{KLS}.
+Fix integers \(d,p\ge2\) and assume \(s_d^P\in L^p\).
+For any doubly stochastic density \(K\), with the centre on the
+row side, Tonelli's theorem gives
+\(\|s_d^K\|_p^p=\|s_p^{K^*}\|_d^d\) by exchanging the two vertex classes
+of the complete bipartite graph. Here \(K^*\) denotes the transpose.
+For a finite partition let \(V=PE\), \(W=EV=EPE\).
+The one-sided kernel has a bounded density, since all cells have positive
+mass, and \(s_d^V=E^{\otimes d}s_d^P\) by integration on cells.
+The second operation averages on the leaf side of the transpose,
+so \(s_p^{W^*}=E^{\otimes p}s_p^{V^*}\). Consequently
+\begin{equation}\label{eq:moment}
+ \|s_d^W\|_p^p=\|s_p^{W^*}\|_d^d
+ \le\|s_p^{V^*}\|_d^d=\|s_d^V\|_p^p
+ \le\|s_d^P\|_p^p .
+\end{equation}
+For \(E=E_n\) the compressed star laws converge on boxes. Indeed apply
+\(E_nPE_n\) to each of the \(d\) indicator functions. The results
+converge in \(L^2\) and are bounded by one, so the integrals of their
+products converge. By \eqref{eq:moment} and density of linear combinations
+of box indicators in the dual space, this gives weak \(L^p\) convergence.
+Lower semicontinuity and \eqref{eq:moment} give norm convergence.
+Uniform convexity now gives strong convergence. For the chain in
+Theorem~\ref{th:stars}, every finite real exponent follows from an
+integer above it. The case \(d=1\) is constant. This completes the proof
+of Theorem~\ref{th:stars}.
+
+\begin{corollary}\label{cor:profile}
+The failure can be imposed without changing which star densities have
+which finite moments. For any reversible \(U\) on another standard Borel
+probability space and any \(0<c<1\), set
+\(T=cJ+(1-c)(U\otimes R_r)\) on the product space, where \(J\) now
+resets both coordinates. For every \(d\ge1\) and finite \(p\ge1\), the
+\(d\)-leaf law of \(T\) has an \(L^p\) density if and only if that of
+\(U\) does. If \(U\) is \(2\)-loose, \(T\) cannot satisfy
+\eqref{eq:limit} for any \(d\ge2\).
+\end{corollary}
+\begin{proof}
+The all-product choice of the steps has positive coefficient, so the
+density condition for \(T\) passes by domination and projection to \(U\).
+Conversely, densities for all smaller stars follow by projection and
+Jensen's inequality. Each term of the finite expansion for \(T\) then has
+the required moment by independence. The two-leaf density is
+\(b+(1-c)^2s_2^U(x,y)Q(z,w)\). It is essentially unbounded by independence
+and the unit integral of \(s_2^U\). On a positive-measure rectangle in
+the product space, the sections in \(z,w\) form a positive-measure
+rectangle for a positive-measure set of pairs \(x,y\). The factor
+\(s_2^U(x,y)\) is finite almost everywhere. Lemma~\ref{lem:osc} and
+Fubini therefore give essential infimum \(b\) there. Apply
+Proposition~\ref{prop:criterion}.
+\end{proof}
+
+\begin{remark}[An endpoint in the norm argument]\label{rem:end}
+There is a reason to pass through exponents greater than one.
+The general implication of \cite[Lemma 6.11, pp.~48--49]{KLS} at
+\(p=1\) fails even for nonnegative functions. On the fair sign space
+with partitions by the first \(j\) coordinates, take \(f_i(x)=1+x_i\)
+and \(f=1\). For \(i>j\) the conditional means agree exactly, and
+\(\|f_i\|_1=\|f\|_1=1\), but \(\|f_i-f\|_1=1\).
+In the step leading to (61) there is no common choice of \(j\) giving
+both approximations for these \(f_i\). For \(j<i\) the error of
+approximating \(f_i\) by its average is one everywhere, and for
+\(j\ge i\) the error between the two averages is one everywhere.
+For \(1<p<\infty\) the hypotheses in that lemma give weak convergence
+by testing first on the finite partitions and then using the norm bound
+and density in \(L^{p/(p-1)}\). Norm convergence then follows by uniform
+convexity. For the full-moment example we obtain \(L^1\) from \(L^2\).
+\end{remark}
+
+
+\subsection{What happens to the star at the endpoint?}\label{sec:incidence}
+
+The preceding remark concerns functions. The same endpoint issue can
+arise for actual stars. In \cite[\S6.5, pp.~45--50]{KLS}, the numerical
+quantity for \(p=1\) is one, even under an extension when no leaf density
+exists. Lemma 6.12 there states a norm convergence assertion without
+repeating the range of the indices. The following example rules out
+including \(p=1\), even if the density exists.
+
+\begin{proposition}\label{prop:badpartition}
+There is a reversible \(2\)-loose transition and an exhausting sequence
+of partitions with
+\[
+ \liminf_i\|s_2^{E_iPE_i}-s_2^P\|_1\ge1/4 .
+\]
+Another exhausting sequence for the same transition does give
+\(L^1\) convergence.
+\end{proposition}
+\begin{proof}
+For \(q=3^i\), \(i\ge1\), take the points \((a,b)\) and nonvertical
+lines \((m,c)\) of the affine plane over \(\mathbb F_q\). Both sets
+have \(q^2\) elements with uniform measure. Incidence means \(b=ma+c\).
+A step from a point chooses uniformly one of the \(q\) incident lines,
+and a reverse step chooses uniformly one of its \(q\) points.
+
+Form one product of all the point spaces and a separate product of all
+the line spaces. On their disjoint union give each side mass \(1/2\).
+Move to the opposite side by the coordinatewise independent transitions
+just specified. Reversibility follows by symmetry of the joint incidence
+law under reversal with the two sides exchanged.
+
+Given the point side for the centre, the two line leaves have in one
+coordinate density \(F_q\) equal to the number of common points of
+the two lines. It is one for distinct slopes, \(q\) for identical lines
+and zero for distinct parallel lines. The opposite direction has
+the same formula, replacing slope by abscissa and identical lines by
+identical points. In both cases the expectation is one and
+\(\int |F_q-1|\le 2/q\). Since \(\sum_i 3^{-i}<\infty\), the prefix
+products converge in \(L^1\), by telescoping and independence.
+Cylinder tests identify the limits with the conditional leaf densities.
+The full density vanishes on opposite sides and equals twice the
+appropriate product on each same-side pair. Retaining both sides and
+all coordinates through \(i\) gives exactly the prefix densities,
+proving the last assertion. More precisely, \(\int F_q^p=1-1/q+q^{p-2}\)
+for \(p\ge1\). For every fixed \(1<p<2\) the prefix products are
+therefore bounded in \(L^p\), giving \(s_2^P\in L^p\) by Fatou along an
+almost everywhere convergent subsequence. At \(p=2\) the prefix second
+moments diverge, so the true density cannot belong to \(L^2\), by
+contractivity of conditional averages.
+
+Instead, at stage \(i\), retain the side, all earlier coordinates,
+and the entire current line coordinate. On the point side retain only
+the orbit of the current point under the involution
+\(\phi(a,b)=(a,a^2-b)\). Ignore later coordinates on both sides.
+These finite positive-mass partitions refine, since every coordinate
+is fully revealed at the next stage. They generate the product
+sigma-fields. For two line leaves the current factor now equals
+\[
+ \widetilde F_q(\ell,\ell')
+ =\tfrac12\big(F_q(\ell,\ell')+
+    \#\{a\in\mathbb F_q:a^2-(m+m')a-(c+c')=0\}\big).
+\]
+Indeed the one-step density between the uniform sides is \(q\) times
+the incidence indicator. On the point side average this density
+at \(x\) and \(\phi(x)\), which is correct also for a singleton orbit.
+Integrating the product for two lines gives the two ordinary terms and
+the two cross terms with coefficient \(1/4\) each. The latter count
+points on \(\ell\) whose images lie on \(\ell'\). This yields the formula.
+
+On distinct slopes, except for exactly one value of \(c'\) at fixed
+\(m,m',c\), the quadratic has zero or two roots since the characteristic
+is odd. Thus \(\int|\widetilde F_q-F_q|\ge(1-1/q)^2/2\).
+For a lower bound on the full \(L^1\) error, restrict to line pairs and
+average both densities over coordinates after \(i\). This leaves the
+same prefix of mean one, followed by \(\widetilde F_q\) or \(F_q\).
+The line pair region has reference mass \(1/4\), with density multiplier
+two. The error is therefore at least \((1-1/q)^2/4\).
+\end{proof}
+
+This failure concerns a prescribed sequence and the first moment.
+It does not disprove the existence of a sequence as in Problem 2.
+It also leaves the convergence of integrals over fixed boxes intact.
+For a star, convergence on a box even with a centre restriction follows
+by multiplying the corresponding bounded functions of the centre as
+in Section~\ref{sec:norm}, and including the centre indicator.
+
+\section{The product of complete graphs}\label{sec:complete}
+
+Consider the independent product of simple random walks on the loopless
+complete graphs \(K_n\), one for each \(n\ge2\), with uniform stationary
+measure on each coordinate. The one-step law is singular. Under this law
+the endpoints differ in every coordinate, while under the independent
+reference measure the probability of differing through coordinate \(M\)
+is \(1/M\).
+
+\begin{proposition}\label{prop:complete}
+For this product the star densities have every finite moment. For
+\(d\ge2\) they are essentially unbounded. For every \(d\ge1\) the same
+sequence of bounded graphons satisfies \eqref{eq:limit}, with
+\(C=d^d/d!\) and \(n_0=\max(2,d)\) if the index is the last retained coordinate
+\(M\ge2\).
+\end{proposition}
+\begin{proof}
+If a specified tuple of \(d\) leaves in coordinate \(n\) has \(a\)
+distinct entries, the common centre can be any of the other \(n-a\)
+vertices. Its joint probability and density relative to the independent
+uniform law are respectively
+\[
+ \frac{n-a}{n(n-1)^d},\qquad F_{d,n}=\frac{1-a/n}{(1-1/n)^d}.
+\]
+For instance, the probability that two leaves agree is \(1/(n-1)\),
+whereas under independence it is \(1/n\).
+For \(n>2d\) the deviation of \(F_{d,n}\) from one is \(O_d(n^{-1})\)
+uniformly and \(O_d(n^{-2})\) for distinct entries. Under the reference
+law a repetition has probability \(O_d(n^{-1})\). The variance is thus
+\(O_d(n^{-3})\). The mean is one, so Taylor's theorem gives
+\(\E F_{d,n}^p=1+O_{d,p}(n^{-3})\) for every fixed real \(p>1\).
+As in Section~\ref{sec:sign}, the martingale limit
+\(s_d=\prod_{n\ge2}F_{d,n}\) gives the density and its finite moments.
+
+Take the first finitely many transitions and refresh the remaining
+coordinates. These graphons have densities
+\[
+  W_M(x,y)=\prod_{n=2}^M \frac{n}{n-1}\one_{\{x_n\ne y_n\}},
+  \qquad s_d^{W_M}=\prod_{n=2}^M F_{d,n}.
+\]
+For \(N>M\ge d\), cancellation gives
+\[
+ \prod_{n=M+1}^N\frac{1-d/n}{(1-1/n)^d}
+ =\frac{M!}{(M-d)!\,M^d}\,
+   \frac{(N-d)!\,N^d}{N!}
+ \ \longrightarrow\ \prod_{j=0}^{d-1}(1-j/M)\ge \frac{d!}{d^d}.
+\]
+These factors are lower bounds on the remaining densities. The inequality
+persists where the prefix is zero and proves the common domination.
+On the positive-probability cylinder where all leaves agree in each
+coordinate through \(M\), the prefix density is \(M^{d-1}\).
+The tail lower bound proves essential unboundedness for \(d\ge2\).
+\end{proof}
+
+In KLS Example 6.20 (p.~59), joint uniformity for \(n>d\) is the
+incorrect step. Conditional on the centre, the leaves are independent.
+After averaging over the shared centre, each leaf is uniform and
+any two leaves are dependent. The finite-prefix formula and
+boundedness assertion fail. The finite-moment conclusion survives, as
+does the application of \cite[Theorem 6.13, p.~50]{KLS} to densities of
+all finite bipartite graphs, since the two moment indices can be chosen
+to cover both maximum degrees. Indeed, for a bipartition \(U,V\), the density is the integral
+over the \(U\)-variables of the product over \(v\in V\) of the star
+densities on the neighbours of \(v\), with the empty star equal to one
+\cite[proof of Theorem 6.4]{KLS}. For \(V\ne\varnothing\) each factor
+converges in \(L^{|V|}\) by Section~\ref{sec:norm}. Telescoping and
+H\"older give the scalar limit directly, and an empty product is constant.
+In particular this product by itself
+does not answer Problem 2 negatively.
+
+\section{The cycle measure obtained on boxes}\label{sec:trace}
+
+We prove part 1 of Theorem~\ref{th:cycles}. For a bounded measurable
+function \(g\), let \(D_g\) be multiplication by \(g\). We claim
+\begin{equation}\label{eq:trace}
+ \int_{X^k}\prod_{i=1}^k g_i(x_i)\,d\nu_k(x)
+     =\Tr(D_{g_1}P\cdots D_{g_k}P).
+\end{equation}
+Indeed \(\|E_nPE_n-P\|_{\Sc_k}\to0\). First check this for rank-one
+operators by strong convergence of the projections, then use finite-rank
+approximation and the ideal inequality. For a compression the trace
+formula holds by summing over the cyclic sequence of cells, using the cell
+averages of the \(g_i\). By the Schatten H\"older inequality, the product
+of \(k\) factors in \(\Sc_k\) is trace class with trace norm bounded by
+the product of the norms. Telescoping thus gives convergence to the
+right side of \eqref{eq:trace}. In particular the limits on boxes are
+nonnegative and give a finitely additive function on the algebra of
+finite unions of boxes. This follows also by taking limits on disjoint
+refinements.
+
+To check that this defines a measure, first restrict a single coordinate
+to \(A\). Cyclicity and the spectral theorem give the value
+\[
+ \int_A\sum_j \lambda_j^k |\phi_j(x)|^2\,d\mu(x),
+\]
+where the \(\phi_j\) are orthonormal eigenfunctions for the nonzero
+eigenvalues \(\lambda_j\), with multiplicity. Absolute integrability
+of the series follows from \(\sum_j|\lambda_j|^k<\infty\). Thus each
+coordinate marginal is a finite measure. Give \(X\) a Polish topology
+realizing its Borel structure. By inner regularity of the marginals, every
+set in the algebra has an inner approximation by a finite union of compact
+boxes. Indeed take one compact subset in each factor of each box and
+bound the loss by the sum of the corresponding marginal errors.
+If algebra sets \(B_j\) decrease to the empty set, choose these compact
+approximants \(K_j\subset B_j\) with loss at most \(\epsilon 2^{-j}\).
+Some finite initial intersection of the \(K_j\) is empty, so the
+corresponding \(B_j\) has value at most \(\epsilon\).
+This proves continuity at the empty set, hence unique extension to a
+finite measure. Uniform simple function approximation gives
+\eqref{eq:trace} in general. Taking all functions equal to one recovers
+the scalar trace limit in \cite[Theorem 7.5]{KLS} in this setting.
+
+\section{What compatibility requires}\label{sec:family}
+
+For a finite simple graph with vertex set \(V\), assign a measure
+\(\xi_S\) on \(X^S\) to each induced graph on \(S\subseteq V\).
+We spell out the KLS convention \cite[pp.~8--10 and \S2.3, (6)--(9)]{KLS}.
+For \(S=\varnothing\), the space \(X^S\) consists of the single
+empty labelling, to which we assign mass one. Each vertex has law
+\(\mu\) and each edge has law \(M_1\).
+A family is \emph{decreasing} if every
+projection from \(T\) to \(S\subseteq T\) is absolutely continuous
+with respect to \(\xi_S\). Write
+\[
+  \xi_T(dx_S,dy)=\xi_S(dx_S)\,N_{S,T}(x_S,dy).
+\]
+The measures in this disintegration need not have mass one.
+The \emph{Markov} condition is that, for any \(U,W\subseteq V\) and
+\(S=U\cap W\) with no edge between \(U\setminus S\) and \(W\setminus S\),
+\begin{equation}\label{eq:glue}
+ N_{S,U\cup W}(x_S)=N_{S,U}(x_S)\otimes N_{S,W}(x_S)
+ \quad\text{for }\xi_S\text{-a.e. }x_S .
+\end{equation}
+In particular disjoint components have product measure. Existence
+of a normalized decreasing Markov family is the well-measured property.
+The disintegration formalism allows sigma-finite measures. All members
+in the cycle comparison below are finite, as follows from the proof.
+
+In \(C_k\), \(k\ge4\), three consecutive vertices induce a path.
+Apply \eqref{eq:glue} with its two edges and their central vertex.
+The two kernels are the ordinary transitions from that vertex.
+The two endpoints therefore have law \(M_2\), while the graph on them
+alone has measure \(\mu^2\). The decreasing property requires \(M_2\ll\mu^2\).
+Crucially, equation (9) of KLS on p.~14 allows \(U\cup W\) to be a
+proper subset of the cycle. Compare also Remark 5.13 on p.~36 concerning
+the distinction between a tree law and a decreasing family.
+
+For \(k\ge5\) sufficiency is a case of
+\cite[Corollary 1.3]{KLS}, since the girth is at least five and the maximum
+degree is two. At \(k=4\), \(P\in\Sc_4\) makes \(P^2\) Hilbert--Schmidt,
+so its kernel gives an \(L^2\) density for \(M_2\) by testing on
+rectangles. Both bipartition classes have maximum degree two, the
+\((2,2)\) case of \cite[Theorem 1.4]{KLS}.
+We give a direct verification in Section~\ref{sec:comparison} to make
+the assumptions for these special cases explicit.
+
+\begin{remark}[The orientation of a star]\label{rem:orientation}
+For indices \(a,b\), \((a,b)\)-looseness means that \(s_a\) exists and
+belongs to \(L^b\). If one includes \(a=1,b=2\) in the well-measured
+claim of \cite[Theorem 1.4, Corollaries 6.17--6.18]{KLS}, a qualification
+is necessary. The identity transition on the atomless unit interval has
+\(s_1=1\). A star with two leaves has degrees at most one on the leaf
+side and two at its centre, and is \(K_{1,2}\). Its forced leaf law
+is supported on the diagonal and cannot be absolutely continuous.
+In this orientation the numerical convention for a first moment in
+\S6.5 of KLS cannot supply the missing density needed to reverse the
+two colour classes in the proof of Corollary 6.17. Requiring
+\((2,1)\)-looseness instead gives exactly the missing absolute
+continuity for this star. Indeed, assign the two ordinary steps from
+a common centre, and the independent product on the isolated leaves.
+The only nontrivial gluing of the whole star is at its centre. The
+only projection still to check after the vertex and edge marginals
+is the one onto the leaves. The observation does not concern the
+\((2,2)\) assertion used for a four-cycle.
+\end{remark}
+
+\subsection{One transition for all lengths above four}\label{sec:example}
+
+Schachermayer's example \cite[Proposition 3.1 and the construction
+following it]{Sch} uses convolution by independent signs with positive
+biases \(a_i\) such that \(\sum a_i^2=\infty\) and
+\(\sum a_i^p<\infty\) for all \(p>2\). Here bias is the mean of a sign.
+Take \(a_i=(i+1)^{-1/2}\), and use \(P=R_r\) with
+\(r_i=\sqrt{a_i}\). Two independent steps multiply their signs and
+hence their means, giving exactly the old convolution as \(P^2\).
+This constructs a Markov square root coordinate by coordinate.
+
+The Walsh functions \(x\mapsto\prod_{i\in F}x_i\), for finite
+\(F\subset\N\), form an orthonormal basis by density of cylinder
+functions. They have eigenvalues \(\prod_{i\in F}r_i\), so \(P\)
+is positive semidefinite, and
+\[
+ \sum_F\Big(\prod_{i\in F}r_i\Big)^q
+   =\prod_i(1+r_i^q)<\infty\qquad(q>4).
+\]
+For a direct singularity test, the variables \(Z_i=x_i y_i\) under
+\(M_2\) are independent of one another, with means \(a_i\).
+Under \(\mu^2\) they are independent with means zero. Put
+\[
+ B_n=\sum_{i\le n}a_i^2,\qquad T_n=B_n^{-1}\sum_{i\le n}a_i Z_i .
+\]
+Then \(B_n\to\infty\), and \(T_n\) has means one and zero, respectively,
+and variance at most \(1/B_n\) under either law. On a subsequence with
+\(B_{n_j}\ge j^2\), Chebyshev's inequality and Borel--Cantelli yield
+distinct almost sure limits. This proves mutual singularity and part 3
+of Theorem~\ref{th:cycles}.
+
+For each \(k\ge5\) one can see the mismatch on the limiting cycle itself.
+Take the finite-coordinate partitions. In one sign coordinate of bias
+\(r\), the cycle has mass \(1+r^k\) by its two eigenvalues. Integrating
+the two arcs of lengths \(2,k-2\) gives the pair density
+\((1+r^2xy)(1+r^{k-2}xy)\) relative to independent signs.
+Hence under the probability \(\nu_k/\Tr(P^k)\), the products of the two
+signs at distance two are independent across coordinates, with means
+\[
+ \frac{r_i^2+r_i^{k-2}}{1+r_i^k}\ge r_i^2 .
+\]
+Indeed each assertion on finitely many coordinates holds for all
+sufficiently long normalized compressions, so it passes to the box
+limit. The squares of these means have divergent sum. The same
+singularity test, with these means in place of \(a_i\), shows that
+the marginal of this cycle measure on the two nonadjacent vertices
+is singular with respect to \(\mu^2\).
+
+The inference immediately after \cite[Theorem 7.5, p.~62]{KLS} from
+scalar convergence to \((2,2)\)-looseness fails. This looseness is
+equivalent to \(P^2\) being Hilbert--Schmidt, or \(P\in\Sc_4\).
+Membership in \(\Sc_k\) for \(k>4\) does not give that inclusion.
+Moreover Theorem 6.15 there has a bipartition hypothesis, so it cannot
+be invoked directly on odd cycles. The box statement of Theorem 7.1
+there (p.~60) survives in the sense of the measure \(\nu_k\) constructed
+above. Identifying that measure as a member of the family is a separate
+step.
+
+\section{Comparing the two cycle measures}\label{sec:comparison}
+
+Assume \(M_2\ll\mu^2\). We first show that any of the candidate
+measures obtained by cutting into two arcs has finite mass. Then we
+check the compatibility of all these cuts. For \(j\ge2\), \(M_j\)
+has a density \(f_j\) since applying a step on the second coordinate
+preserves the reference law. Proper induced subgraphs are disjoint
+unions of paths and isolated vertices. Assign to them independent
+stationary walks, as forced by \eqref{eq:glue} at a vertex and on
+disjoint components.
+
+Cut the cycle at two nonadjacent vertices into arcs of lengths
+\(r,k-r\), \(2\le r\le k-2\). Disintegrate each path law over the
+independent endpoint measure \(\mu^2\), which is possible by the
+density assertion above. Integrate the product of these kernels
+against \(\mu^2\) to obtain the candidate cycle measure for this cut.
+For a box \(B\), impose the restrictions on the internal vertices of
+each arc, and impose both endpoint restrictions on the first arc.
+Let \(A(x,y)\) and \(D(y,x)\) be the resulting endpoint densities
+following the cycle orientation. They are dominated by the unrestricted
+densities. The value of the candidate measure on \(B\) is
+\begin{equation}\label{eq:arcs}
+ \int A(x,y)D(y,x)\,d\mu(x)\,d\mu(y).
+\end{equation}
+Any compatible family must give precisely this value by
+\eqref{eq:glue}. The operators \(A,D\) are products of \(r,k-r\)
+transitions, respectively, interspersed with indicator multipliers.
+This follows by testing their kernels on two-coordinate boxes.
+Thus \(A\in\Sc_{k/r}\), \(D\in\Sc_{k/(k-r)}\), with conjugate exponents.
+
+Take any exhausting sequence of finite partitions. The kernels of
+\(E_n A E_n,E_n D E_n\) are conditional averages of these \(L^1\)
+kernels on the product partitions and converge almost everywhere.
+Finite-rank approximation gives convergence also in the indicated
+Schatten norms. Fatou's lemma and trace duality give
+\[
+ \int A(x,y)D(y,x)\,d\mu^2
+ \le \lim_n\Tr((E_n A E_n)(E_n D E_n))
+ =\Tr(AD)=\nu_k(B).
+\]
+In particular each candidate is finite. The inequality extends to
+all measurable sets by finite disjoint unions and the monotone class
+theorem. Whenever both arc kernels are Hilbert--Schmidt the trace
+formula for their product gives equality on boxes.
+
+\begin{lemma}\label{lem:cut}
+All these cuts yield the same cycle measure, and together with the path
+laws this gives a normalized decreasing Markov family.
+\end{lemma}
+
+\begin{proof}
+For \(k=4\) both cuts give \(\nu_k\), since each arc has two transitions
+in \(\Sc_4\). For \(k\ge5\), keep one cut vertex \(i\) fixed and move
+the other from \(j\) to the next vertex \(j'\), with both cuts allowed.
+Let \(N_{ij}\) and \(N_{j'i}\) be the disintegrations of the paths
+from \(i\) to \(j\) and from \(j'\) back to \(i\), each relative to
+the reference measure \(\mu^2\). Both paths have length at least two.
+Both cuts give the same measure
+\[
+  \mu(dx_i)\,M_1(dx_j,dx_{j'})
+  \,N_{ij}(x_i,x_j)\,N_{j'i}(x_{j'},x_i)
+\]
+on the cycle, with the kernels acting on separate sets of internal
+vertices. Indeed adjoining the edge \(jj'\) to either path amounts
+to a transition at its end. Disintegrating the resulting longer path
+over \(\mu^2\) on its endpoints uses that transition
+in reverse from the new endpoint, by reversibility. The displayed
+base measure projects to \(\mu^2\) on both pairs used by the kernels,
+so versions agree. For each fixed \(i\) the allowed other vertices
+form a consecutive interval. To see that these moves link all cuts, observe that
+the graph of nonadjacent pairs of the cycle is connected for \(k\ge5\),
+since consecutive cycle vertices have a common non-neighbour.
+Thus cuts can be linked through pairs sharing a vertex.
+
+For a path, disintegration given a subset of its vertices can be
+written explicitly. Between consecutive retained vertices separated
+by at least two steps, use the path kernel over \(\mu^2\) on its ends
+as above. At a free end use ordinary transitions outwards. If no vertex
+is retained, use the whole stationary walk. To see the formula, start
+with a stationary walk and keep the vertices in path order. Across a
+gap of length \(s\ge2\), replacing the transition by integration
+against \(\mu\) and the path kernel retains the mass \(f_s\) from that
+gap. Consecutive retained vertices still use one step, so the reference
+measure is precisely the product of walks on the induced components.
+This also shows decrease. The omitted intervals have separate kernels,
+which proves \eqref{eq:glue} for path forests, since each omitted
+component in the union must belong to one of the two differences.
+
+For the cycle, project first onto the path left after deleting a single
+vertex. Cutting at its two neighbours gives the path law multiplied by
+\(f_2\) at those endpoints. This proves absolute continuity onto such paths and,
+by composition, onto all proper subsets. For \eqref{eq:glue} with
+\(U\cup W\) the full cycle and both differences nonempty, the
+intersection \(S\) must have at least two induced components. Cut at
+one vertex of each of two different components. Apply the path formula
+to the retained vertices of \(S\) on both arcs. The reference laws on
+the two arcs, glued at the two cut vertices, give exactly the walk
+law on \(S\). At each cut vertex the two incident retained path pieces
+are independent outwards conditional on that vertex. The two cut
+vertices are in different components, so their base law is \(\mu^2\).
+Every omitted interval contributes its own gap kernel. Its endpoints
+are in distinct components of \(S\), so evaluation is independent of
+versions. No omitted interval can meet both differences, by the absence
+of crossing edges. The product therefore splits into the two required
+path-forest disintegrations. Cases of an empty difference are immediate.
+\end{proof}
+
+Write \(\xi_k\) for this common cycle measure. We have proved
+\(\xi_k\le\nu_k\). With \(r=\lfloor k/2\rfloor\) both arc kernels are
+Hilbert--Schmidt when \(k\) is even, or when \(k\) is odd and
+\(P\in\Sc_{k-1}\). This proves equality in those cases.
+
+\begin{proposition}\label{prop:negative}
+Let \(k=2m+1\ge5\). Under the same assumptions \(P\in\Sc_k\) and
+\(M_2\ll\mu^2\), let \(P_-\) denote the negative spectral part, with
+eigenvalues \(\max(0,-\lambda_j)\). If there are integers
+\(2\le a\le m\), \(l\ge2\) with \(2la\ge k\) such that
+\[
+       P_-\in\Sc_{(k-2a)l/(l-1)},
+\]
+then \(\xi_k=\nu_k\). In particular this holds when \(P\) is positive
+semidefinite, or when \(P_-\) is Hilbert--Schmidt.
+\end{proposition}
+\begin{proof}
+Put \(b=k-2a\), a positive odd integer, and \(A=P^a\).
+Let \(A_L\) have bounded symmetric kernel \(f_a\wedge L\). Using arcs
+of lengths \(a,a+b\) in \eqref{eq:arcs} and then reversibility gives
+\begin{align}
+ \xi_k(X^k)
+ &=\int f_a(x,z)f_a(x,w)\,d\mu(x)\,M_b(dz,dw)\nonumber\\
+ &=\lim_{L\to\infty}\Tr(P^b A_L^2).\label{eq:trunc}
+\end{align}
+For the second line first use bounded kernels and the Hilbert--Schmidt
+product formula, then monotone convergence. Even for \(b=1\), both
+marginals of \(M_b\) are \(\mu\), so versions of the two densities
+cause no problem.
+
+We have \(A_L\to A\) in \(\Sc_{2l}\).
+Indeed \(A^l=P^{al}\) is Hilbert--Schmidt. Its kernel is the \(l\)-fold
+convolution of \(f_a\), by Tonelli and testing on rectangles. The
+product of \(l\) copies of \(f_a\) is therefore integrable in
+the internal variables for almost every pair of endpoints. It dominates
+the product for \(f_a-(f_a\wedge L)\), which decreases to zero.
+Thus the kernel of \((A-A_L)^l\) converges to zero almost everywhere
+and is bounded by the kernel of \(A^l\). Dominated convergence in \(L^2\) and self-adjointness give
+\[
+  \|A-A_L\|_{\Sc_{2l}}^{2l}
+     =\|(A-A_L)^l\|_{\Sc_2}^2\longrightarrow0 .
+\]
+In particular \(A_L^2\to A^2\) in \(\Sc_l\).
+By hypothesis \(P_-^b\in\Sc_{l/(l-1)}\), so
+\(\Tr(P_-^b A_L^2)\to\sum_{\lambda_j<0}|\lambda_j|^k\).
+For the positive spectral part, the trace of \(P_+^b A_L^2\)
+dominates any finite subsum of
+\(\sum_{\lambda_j>0}\lambda_j^b\|A_L\phi_j\|_2^2\).
+The terms converge to \(\lambda_j^k\), by operator norm convergence.
+Taking a lower limit and increasing the finite set gives a lower bound
+of \(\sum_{\lambda_j>0}\lambda_j^k\). Since \(P^b=P_+^b-P_-^b\),
+\eqref{eq:trunc} yields \(\xi_k(X^k)\ge\Tr(P^k)\). The measure
+inequality already proved forces equality on all sets. For the last
+assertion take \(a=m,l=2\).
+\end{proof}
+
+This proves all the stated cycle conclusions. For general odd \(k\ge5\)
+we leave open here whether the two hypotheses \(P\in\Sc_k\) and
+\(M_2\ll\mu^2\) alone imply \(\xi_k=\nu_k\). The comparison by Fatou
+gives only one direction. The counterexample in Section~\ref{sec:example}
+violates the second hypothesis.
+
+\section*{Origin and scope}
+
+The star obstruction and the comparison of cycle measures arose in
+the original AI research. The revised product calculation in
+Section~\ref{sec:complete}, the comparison with Schachermayer's
+construction and the direct check of the limiting two-coordinate
+marginal arose during AI review. The first-moment examples concerning Lemmas 6.11 and 6.12, the
+qualification on the orientation of a star, and the direct verification
+of cycle compatibility were added while preparing this version. The arguments concern
+the specified texts and make no claim of priority or of the absence of
+other corrections.
+
+\begin{thebibliography}{9}
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(10 November 2023).
+
+\bibitem{journal}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+Adv. Math. \textbf{437} (2024), 109414.
+\href{https://doi.org/10.1016/j.aim.2023.109414}{Journal record}.
+The
+\href{https://www.sciencedirect.com/science/article/abs/pii/S0001870823005571}{public preview}
+was used for the introductory definitions and Theorem 1.5.
+
+\bibitem{Sch}
+W. Schachermayer, \emph{Some remarks on integral operators and
+equimeasurable sets}, Lecture Notes in Math. \textbf{1206} (1986),
+242--258. \href{https://www.mat.univie.ac.at/~schachermayer/pubs/preprnts/30.pdf}{Author's copy},
+\S3, pp.~254--256.
+
+\bibitem{VZP}
+A. M. Vershik, P. B. Zatitskiy and F. V. Petrov,
+\emph{Virtual continuity of measurable functions and its applications},
+\href{https://arxiv.org/abs/1410.0898v2}{arXiv:1410.0898v2}
+(2014), pp.~7--8.
+
+\end{thebibliography}
+\end{document}

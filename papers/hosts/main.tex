@@ -1,0 +1,1292 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hypercontractivity on joint types and regular host graphs},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Hypercontractivity on joint types\\ and regular host graphs}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+For a strictly positive rational symmetric pair law on a finite
+alphabet we prove that its least symmetric hypercontractive exponent
+is the limit of those for uniform pairs of words of the prescribed
+joint empirical distribution. For a fixed exponent strictly
+between the limit and two, the norm is exactly one for every
+sufficiently large admissible word length. This gives regular hosts for
+testing Sidorenko's inequality. Any finite violation for a bipartite
+pattern with a cycle can be amplified on regular graphs while the
+centred walk operators tend to zero from $L^p$ to $L^{p'}$ for an
+explicit range of $p<2$. For connected cyclic bipartite patterns
+admitting a violation we also obtain regular graphs without
+injective copies at every sufficiently large
+order, with a power gain over the deletion bound, no short cycles
+in a specified range and a vanishing centred norm. The last assertion
+refines the graph case of the extremal implication of Conlon, Lee
+and Sidorenko.
+\end{abstract}
+
+\section{Main results}
+
+Fixing the empirical distribution of a word pair is useful in
+homomorphism counting. Coordinate permutations act transitively
+on all pairs of the given type, and the number of assignments
+can be estimated by entropy. Conditioning a product distribution
+on its exact type, however, can cost a polynomial factor in
+probability. Such a factor does not give an operator norm of one.
+We first bound the cost uniformly at a slightly larger exponent,
+then analyse functions close to constants to remove it altogether.
+This yields a transitive graph with a strict density deficit and an
+exact norm bound. A second construction preserves that deficit on
+a larger graph while reducing the nonconstant part of the operator.
+
+\subsection{Empirical distributions}
+
+All probability spaces in this paper are finite. For a law $Q$ of
+$(X,Y)$ with marginals $\mu,\nu$, put
+\[
+ \kappa(Q)=\min\{p\in[1,2]:
+     \E_Q f(X)g(Y)\le\|f\|_{L^p(\mu)}\|g\|_{L^p(\nu)}
+                \text{ for every }f,g\ge0\}.
+\]
+The set is closed, contains two and is closed upwards.
+For $p>1$, $p'=p/(p-1)$, this condition is equivalent to
+the norm of $g\mapsto\E[g(Y)\mid X]$ from $L^p$ to $L^{p'}$
+being one, since the kernel is nonnegative and constants attain
+one. Write $\rho(Q)$ for maximal correlation, the operator norm
+between the mean-zero $L^2$ spaces. Set it to zero if a marginal
+is concentrated at one point.
+
+For rational $Q$ let $N$ vary through multiples of a common
+denominator. Write $Q_N$ for the uniform law of pairs of words
+of length $N$ having exactly $NQ(x,y)$ occurrences of the ordered
+pair $(x,y)$. This is the joint type $Q$. Each marginal is
+uniform on its type class by coordinate permutations.
+
+\begin{theorem}\label{th:types}
+Let $Q$ be a fixed rational symmetric pair law, strictly positive
+on the square of its alphabet. Then
+\[
+                \kappa(Q_N)\longrightarrow\kappa(Q),
+         \qquad \rho(Q_N)\longrightarrow\rho(Q).
+\]
+For each fixed $\kappa(Q)<p<2$ the $L^p$ to $L^{p'}$ norm on the
+joint type is exactly one for all sufficiently large admissible $N$.
+\end{theorem}
+
+We make no claim of eventual equality at $\kappa(Q)$.
+The correlation assertion also follows from the two-function
+invariance principle of Braverman, Khot, Lifshitz and Minzer
+\cite[Theorem~3.10]{BKLM}. We explain the hypotheses below and
+include a direct proof for this setting. Yu, Anantharam and Chen
+\cite[Theorem~3, (25), and \S IV]{YAC} study probability exponents
+for sets on type graphs and functional inequalities on product
+spaces. Here the exact norm bound must hold on the type itself
+and for all functions, including ones arbitrarily close to constants.
+
+\subsection{Counting and avoidance}
+
+Let $H$ be a finite simple bipartite graph with $v$ vertices and
+$m$ edges. Hosts are finite simple undirected graphs $G$ of order
+$n>0$. Write
+\[
+         t(H,G)=\frac{\hom(H,G)}{n^v},\qquad
+         d(G)=\frac{2|E(G)|}{n^2}.
+\]
+Homomorphisms preserve adjacency and may identify vertices.
+A violation means $t(H,G)<d(G)^m$. Call $H$ Sidorenko if there
+is no violation. For a regular host of positive degree let
+$P_G$ be simple random walk, also regarded as the kernel density
+given by adjacency divided by $d(G)$ with respect to uniform
+probability. Write $J$ for averaging, with density one, and
+\[
+                       T_H(G)=t(H,G)/d(G)^m .
+\]
+For a symmetric nonnegative kernel $W$ with unit row integrals,
+write $t(H,W)$ for the integral of the edge product under independent
+vertex labels. Thus $T_H(G)=t(H,P_G)$. Norms on a graph use uniform
+probability. The bilinear inequalities and level integrals use
+real functions. We also use complex coordinates in the finite
+Fourier argument for the $L^2$ norm. An arc is an ordered edge. All regular and arc-transitive
+hosts we construct have positive degree and no isolated vertices.
+
+\begin{theorem}[Transitive tests]\label{th:trans}
+If $H$ has no isolates, $m\ge v>0$ and a violation exists, there
+are a fixed exponent
+\begin{equation}\label{eq:strongp}
+                1<p<\frac{2(m-1)}{2m-v}
+\end{equation}
+and a sequence of vertex- and arc-transitive simple graphs
+$G_j$ on which $\|P_{G_j}\|_{p\to p'}=1$ for all $j$ but
+$T_H(G_j)\to0$.
+\end{theorem}
+
+Take a spanning tree in each connected component of $H$. With a
+non-tree edge, the path in this forest between its ends gives a
+fundamental cycle. Write $\ell$ for the maximum length of these
+cycles when there is at least one.
+
+\begin{theorem}[Centred norms]\label{th:vanish}
+Let $H$ contain a cycle and admit a violation.
+Fix a spanning forest as above and $2-1/\ell<p<2$.
+\begin{enumerate}
+\item There are $c>0$ and regular simple graphs $G_j$ of orders
+$n_j\to\infty$ with $n_{j+1}/n_j$ bounded, for which
+\[
+          T_H(G_j)\le n_j^{-c},\qquad
+          \|P_{G_j}-J\|_{p\to p'}\le n_j^{-c}.
+\]
+\item On a possibly different sequence of vertex- and arc-transitive
+simple graphs, $T_H(G_j)\to0$ and $\|P_{G_j}-J\|_{p\to p'}\to0$.
+\end{enumerate}
+On either sequence the uncentred norm at these exponents is one
+for all sufficiently large $j$.
+\end{theorem}
+
+\begin{theorem}[Regular graphs with forbidden subgraphs]\label{th:free}
+Let $H$ be connected, contain a cycle and admit a violation.
+Put $\beta=1-(v-2)/(m-1)$ and use $\ell$ from any fixed spanning
+tree. Fix
+\begin{equation}\label{eq:freeparams}
+      \max\{2-1/\ell,2-\beta\}<p<2,
+      \qquad s\ge2\text{ an integer},\qquad (s-1)\beta<1 .
+\end{equation}
+There exist constants $\eps,c>0$ such that for every sufficiently
+large integer $N$ there is a regular simple graph $Z_N$ with
+\begin{enumerate}
+\item exactly $N$ vertices, no injective copy of $H$ and girth
+greater than $s$,
+\item degree $(1+o(1))N^{\beta+\eps}$, and
+\item $\|P_{Z_N}-J\|_{p\to p'}\le N^{-c}$.
+\end{enumerate}
+\end{theorem}
+
+Here $0<\beta<1$ since $m\ge v\ge4$. The norm bound controls
+the absolute values of the nonconstant eigenvalues of the walk
+operator by inclusion of probability-space norms.
+The edge exponent $1+\beta+\eps$ exceeds the elementary deletion
+exponent. The power improvement alone is known, by
+Conlon, Lee and Sidorenko \cite[Theorem~1.1]{CLS} with uniformity
+two. We require exact regularity, a girth condition and a norm
+bound at the same time. Absence of an injective copy does not
+force the homomorphism count to vanish.
+
+The method of types in graph inequalities goes back in particular
+to Szegedy \cite[proof of Theorem~1 and Theorem~4]{Sz}.
+In Section~\ref{sec:minimum} we minimize an entropy surplus on
+edge laws to select an exponent strictly below the right endpoint
+in \eqref{eq:strongp}. For comparison, the operator-norm
+certificate in \cite[Definition~2.2]{LLLZ} uses the exponent
+$2m/(2m-v)$ when $v\le m$. The aim here is to restrict which
+hosts must be tested in a universal lower bound.
+
+\section{Pair laws and entropy}
+
+Use natural logarithms. Write $\HH$ for Shannon entropy and
+$D(R\Vert Q)=\sum R\log(R/Q)$, ignoring zero numerators and
+taking the value $+\infty$ outside the support of $Q$.
+Null states of marginals can be removed. For background on the
+relation between hypercontractivity, maximal correlation and
+relative entropy see \cite{AGKN}. The functional and entropy
+formulations in the next lemma are the equal-exponent case of
+\cite[(110)--(111)]{LCCV}, with $c_1=c_2=1/p$.
+We include the facts needed here.
+
+\begin{lemma}\label{lem:duality}
+For $1\le p\le2$, $p\ge\kappa(Q)$ if and only if every $R\ll Q$
+satisfies
+\begin{equation}\label{eq:dual}
+      D(R_X\Vert\mu)+D(R_Y\Vert\nu)\le pD(R\Vert Q).
+\end{equation}
+Moreover $1+\rho(Q)\le\kappa(Q)$. At a strictly positive law on
+a fixed alphabet, $\kappa$ is upper semicontinuous.
+\end{lemma}
+\begin{proof}
+For positive $f,g$ use
+\[
+  \log\E_Q fg=\max_{R\ll Q}
+        \big\{\E_{R_X}\log f+\E_{R_Y}\log g-D(R\Vert Q)\big\}.
+\]
+This follows by relative entropy from the law proportional to
+$fg\,Q$. Inserting \eqref{eq:dual} bounds the right side by
+$\log\|f\|_p+\log\|g\|_p$ by the same formula on each marginal.
+Take limits for zeros. Conversely use
+$f=(R_X/\mu)^{1/p}$ and $g=(R_Y/\nu)^{1/p}$, of norm one, and
+test the maximum at $R$, again by approximation.
+
+For a mean-zero unit vector $h$ in $L^2(Q)$ and
+$R=(1+\xi h)Q$, one has $D(R\Vert Q)=\xi^2/2+O_Q(|\xi|^3)$.
+The same expansion on the marginals gives the local divergence
+ratio
+\begin{equation}\label{eq:local}
+ \frac{D(R_X\Vert\mu)+D(R_Y\Vert\nu)}{D(R\Vert Q)}
+     =\|\E[h\mid X]\|_2^2+\|\E[h\mid Y]\|_2^2+O_Q(|\xi|).
+\end{equation}
+The maximum of the main term is $1+\rho(Q)$ if a marginal is
+nontrivial. The map in the main term is the adjoint of
+$(a,b)\mapsto a(X)+b(Y)$ on mean-zero functions. The squared norm
+of that sum map is $1+\rho(Q)$ by the definition of correlation
+and the choice of maximizing equal-norm functions when both spaces
+are nontrivial. With just one nontrivial space it is one.
+For a single atom the claimed bound is immediate.
+
+At a strictly positive law the expansion is uniform for nearby
+laws and all unit directions by the positive lower bound on atom
+masses. The correlation varies continuously, being the norm of
+the matrix with entries $Q(x,y)/\sqrt{\mu(x)\nu(y)}$ after removing
+the rank-one constant part. For laws tending to $Q$, take comparison
+laws nearly maximizing the divergence ratio and pass to a subsequence.
+If their limit differs from $Q$ use continuity of the ratio.
+If it equals $Q$ use \eqref{eq:local}. This proves upper
+semicontinuity, with the one-atom case immediate.
+\end{proof}
+
+The inequality defining $\kappa$ tensorizes at fixed $p$.
+For two independent pairs apply the bilinear inequality on one
+pair first, taking the two partial $L^p$ norms as functions of
+the remaining variables, then apply it again. The same proof
+works for any finite product. Also, the correlation of a product
+of copies is that of one copy, by the tensor decomposition into
+constant and mean-zero subspaces.
+
+\section{An exact exponent from a joint type}\label{sec:type}
+
+Fix $Q$ as in Theorem~\ref{th:types}, with alphabet $\Omega$,
+common marginal $\pi$, and word class $\TT_N$ for $\pi$.
+Write $\pi_N$ for the uniform law on $\TT_N$. We can assume
+$|\Omega|\ge2$. A single coordinate of $Q_N$ has law $Q$,
+so both parameters in Theorem~\ref{th:types} are at least their
+one-coordinate values.
+
+\subsection{An additive constant independent of length}
+
+\begin{lemma}\label{lem:constant}
+For every fixed $\kappa(Q)<r<2$ there is a finite $C=C(Q,r)$
+such that for all admissible $N$ and $R\ll Q_N$,
+\begin{equation}\label{eq:additive}
+ D(R_X\Vert\pi_N)+D(R_Y\Vert\pi_N)
+                    \le rD(R\Vert Q_N)+C .
+\end{equation}
+In particular
+$\E_{Q_N}|fg|\le e^{C/r}\|f\|_r\|g\|_r$.
+\end{lemma}
+\begin{proof}
+Reveal the coordinates of the two words together in an independent
+uniform random order. First fix the order and use the relative
+entropy chain rule, then average in the order. With $k$ positions
+remaining, the reference conditional law $S_k$ of the next pair
+under $Q_N$ is the remaining empirical distribution. Its marginals
+are the reference conditional laws given just the past of each word,
+since remaining marginal counts depend only on that past.
+
+Let $U_k$ be the conditional law under $R$ given the joint past.
+The joint relative entropy is the sum of the expectations of
+$D(U_k\Vert S_k)$. For each marginal, replacing the past of just
+that word by the joint past can only increase the expected
+conditional divergence by convexity, since the reference marginal
+does not change. We can thus use the sum of both marginal divergences
+of $U_k$ from those of $S_k$ as an upper bound at each step.
+
+By Lemma~\ref{lem:duality}, in a fixed neighbourhood of $Q$ that
+sum is at most $rD(U_k\Vert S_k)$. Otherwise it is at most
+$2\log k$, since each possible next pair has reference probability
+at least $1/k$. The chance of leaving the neighbourhood, averaged
+over reveal order, is at most $C_0 e^{-c_0 k}$ uniformly in $R$.
+Indeed condition on the entire word pair, which always has exactly
+the given type. Each remaining count $Z$ is a sample without
+replacement of size $k$ from a population with a fixed fraction
+$q$ of marked entries. For $a\ge0$,
+$\E(1+a)^Z\le(1+aq)^k$ by expanding in subsets of the draws,
+since any particular $j$ draws are all marked with probability
+at most $q^j$. For any fixed positive deviation use Markov's
+inequality with $a>0$ sufficiently small. The linear coefficient
+in $\log(1+aq)-(q+\delta)\log(1+a)$ is $-\delta$.
+Use the complement for the other tail and sum over the fixed
+alphabet. Hence $2C_0\sum_{k\ge1}e^{-c_0 k}\log k$ suffices
+for the error in \eqref{eq:additive}. Insert this inequality into
+the variational argument of Lemma~\ref{lem:duality} to obtain the
+bilinear bound.
+\end{proof}
+
+\subsection{Transferring two functions}
+
+Draw a word pair $(X,Y)$ from $Q^{\otimes N}$. For each letter
+pair with excess count over $NQ$, choose exactly the excess
+positions uniformly from its occurrences. Fill all the selected
+positions with the missing letter pairs in uniform random order.
+The result $(X',Y')$ has law $Q_N$ by permutation invariance.
+The expected number changed is $O_Q(\sqrt N)$, by summing the
+mean absolute deviations of finitely many binomial counts.
+Define contractions in every $L^s$, $1\le s\le\infty$, by
+\[
+             Af(X)=\E[f(X')\mid X],\qquad
+             Bg(Y)=\E[g(Y')\mid Y].
+\]
+
+\begin{lemma}\label{lem:couple}
+For all real functions on the marginal type classes,
+\begin{equation}\label{eq:couple}
+  \big|\E f(X')g(Y')-\E Af(X)Bg(Y)\big|
+                          \le o_Q(1)\|f\|_2\|g\|_2 ,
+\end{equation}
+where the error coefficient is uniform in the functions.
+In particular $\rho(Q_N)\to\rho(Q)$.
+\end{lemma}
+
+Here \eqref{eq:couple} is also a case of
+\cite[Theorem~3.10, p.~21]{BKLM}.
+To check the hypotheses in Definitions~1.5 and~1.8--1.10 there,
+all the positive one-coordinate frequencies have a fixed lower
+bound and the law is invariant under common coordinate permutations.
+Its bipartite support on the two type classes is connected.
+Indeed if two different letters in a left word are exchanged,
+use the same right letter in those positions. This is possible
+since all $NQ(x,y)$ are positive integers. Complete the right
+word from the remaining pair counts. It is a common neighbour
+before and after the exchange. Transpositions connect the left
+words, and every right word has a neighbour.
+The coupling above and its two projections have mismatch probability
+$O_Q(1/\sqrt N)$ at a coordinate and tail at most
+$C_Q e^{-c_Q\epsilon^2N}$ for at least $\epsilon N$ changes.
+To see the latter, the number of pair changes is half the sum of
+absolute count errors. For each binomial count, applying the
+exponential moment bound to its centred summands gives this tail.
+Indeed for a centred variable $Z$ bounded in absolute value by one,
+$\E e^{uZ}\le e^{2u^2}$ for $|u|\le1$ by Taylor expansion.
+Use independence and $u$ a suitable constant times the deviation
+in frequency, then take a union bound. This verifies all three
+coupling requirements with a sufficiently small fixed balance
+parameter and vanishing mismatch parameter. We include an
+alternative proof for this exact type to make the dependence
+on strict positivity explicit.
+
+\begin{proof}
+Let $V_k$ be the span on $\TT_N$ of functions depending on at most
+$k$ coordinates, where $k=\lceil C_Q\log N\rceil$ for a sufficiently
+large fixed $C_Q$. A function depending on a prescribed set of
+coordinates is equivalently one fixed by permutations of its
+complement. The conditional expectation operator for $Q_N$
+commutes with coordinate permutations, so $V_k$ and its orthogonal
+complement are invariant. This is true also for the self-adjoint
+operators $A^*A,B^*B$.
+
+If $f\in V_k$ then
+\begin{equation}\label{eq:low}
+ \E|f(X')-Af(X)|^2
+     =\langle f,(I-A^*A)f\rangle
+                \le O_Q(k/\sqrt N)\|f\|_2^2 .
+\end{equation}
+First take $f$ depending on a fixed $k$-set. Draw $X'_1,X'_2$
+independently conditional on $X$ by the coupling. The left side
+is half the expected squared difference at these two words.
+At each position the two words disagree with probability
+$O_Q(1/\sqrt N)$ by comparison with $X$. Conditional on the
+entire first word this probability depends only on its letter
+at that position. This follows by permuting the other positions,
+which is transitive on words of that marginal type with the
+given letter there. Since the letter has probability bounded below,
+the conditional probability is still $O_Q(1/\sqrt N)$.
+The same holds conditional on the other word. Use the union bound
+on the chosen positions and
+$|a-b|^2\le2|a|^2+2|b|^2$ on a mismatch. This proves the estimate
+for such a function. To pass to the span, take an eigenvector
+of the largest eigenvalue of $I-A^*A$ on $V_k$. It has nonzero
+inner product with some function of at most $k$ coordinates.
+Averaging over permutations of the other positions leaves a nonzero
+eigenvector with the same eigenvalue depending only on that set.
+This proves \eqref{eq:low} for the whole span. The argument for
+$B$ is the same.
+
+For the orthogonal complement consider the matrix on the alphabet
+\[
+      C(\theta)_{xy}=\frac{Q(x,y)}{\sqrt{\pi(x)\pi(y)}}
+                                  e^{\mathrm i\theta_{xy}},
+\]
+with an independent phase parameter for each ordered pair.
+Its operator norm is at most one by taking absolute values.
+Its second singular value is at most a fixed $\gamma<1$ uniformly
+in the phases. Indeed a norm-preserving vector would have absolute
+values proportional to $\sqrt\pi$, since equality is needed for
+the positive conditional expectation operator at phase zero.
+This is the equality case of conditional Jensen with full support.
+A two-dimensional norm-preserving subspace would contain a nonzero
+vector with a zero component. Compactness of the phase space now
+gives the uniform bound.
+
+Restrict the rows and columns of $C(\theta)^{\otimes N}$ to the
+marginal type class. In the tensor singular value decomposition fix
+one leading pair of singular vectors. Every term with at most $k$
+nonleading choices has both restricted vectors in $V_k$.
+The product of the common leading coordinates outside the exceptional
+positions is determined by the counts left after specifying these
+positions, even when the leading vector has zero entries.
+The sum of the other terms has norm at most $\gamma^{k+1}$ before
+restriction, by orthogonality of the singular systems. Restriction
+and projection onto $V_k^\perp$ cannot increase this bound.
+
+Take the Fourier coefficient at counts $NQ(x,y)$ by integration
+in all phases with the inverse phase factor. Exactly the entries
+of joint type $Q$ survive, each of magnitude
+$\exp[-N(\HH(Q)-\HH(\pi))]$ and positive.
+The projected coefficient is therefore the projection of $c_N$
+times the conditional expectation operator for $Q_N$, with
+\[
+    c_N=e^{-N(\HH(Q)-\HH(\pi))}
+            \frac{\prod_x (N\pi(x))!}{\prod_{xy}(NQ(x,y))!}.
+\]
+The factorial ratio counts the neighbours of one word. Uniform
+probability on a fixed type class changes both inner products by
+the same normalization. Stirling gives $|\log c_N|=O_Q(\log N)$.
+The projection is independent of the phases. Thus the norm of the
+type operator on $V_k^\perp$ is at most
+$N^{O_Q(1)}\gamma^{k+1}=o_Q(1)$ for the stated choice of $k$.
+
+If $f\perp V_k$, then $Af$ is orthogonal to all functions of at most
+$k$ coordinates on the product space. In fact $A^*$ carries each
+such function into $V_k$ by permutation invariance. The same holds
+for $B$. On this product-space complement the correlation operator
+has norm at most $\rho(Q)^{k+1}$ by the orthogonal splitting of
+each coordinate into constants and mean-zero functions. Here
+$\rho(Q)<1$ by strict positivity.
+Split each function into the two orthogonal parts. The preceding
+bounds handle terms with at least one high part. For the two low
+parts apply \eqref{eq:low} and Cauchy--Schwarz in the coupling.
+This proves \eqref{eq:couple}. For mean-zero functions their images
+also have mean zero, so the product-space correlation bound gives
+$\rho(Q_N)\le\rho(Q)+o_Q(1)$. Projection onto one coordinate gives
+the opposite inequality.
+\end{proof}
+
+\subsection{Eliminating the remaining norm error}
+
+\begin{proof}[Proof of Theorem~\ref{th:types}]
+It remains to show that each fixed $\kappa(Q)<p<2$ is eventually
+admissible. If $\kappa(Q)=2$ there is nothing to check.
+Choose $\kappa(Q)<r<p$.
+For nonnegative functions with $\|f\|_p=\|g\|_p=1$ we have uniformly
+\begin{equation}\label{eq:near}
+                  \E_{Q_N} fg\le\|f\|_r\|g\|_r+o(1).
+\end{equation}
+Truncate both functions at height $L>1$. For fixed $L$, use
+Lemma~\ref{lem:couple} on the truncated functions. The product
+law satisfies the bilinear contraction at $r$ by tensorization
+and $A,B$ are contractions there. For the tails use
+Lemma~\ref{lem:constant} and the $L^r$ bound $L^{1-p/r}$ on
+each removed part. The error is at most $2e^{C/r}L^{1-p/r}$ plus
+the term tending to zero at fixed $L$. This gives \eqref{eq:near}.
+
+Suppose the expectation exceeds one along a subsequence. Then
+both $r$ norms tend to one, hence both means tend to one by
+interpolation between $L^1$ and $L^p$.
+Write $d_f=1-\E f$, $d_g=1-\E g$. Both are positive, since equality
+in either mean would force a constant function. By
+Lemma~\ref{lem:duality} choose $\rho(Q)<\gamma<p-1$.
+For a sufficiently small fixed $a>0$ split $h=f-1=h_0+h_1$ at
+$|h|=a$, keeping the small values in $h_0$. Since
+$p d_f=\E[(1+h)^p-1-ph]$, we have
+\[
+       \|h_0\|_2^2\le 2d_f/\gamma,\qquad
+       \|h_1\|_r=O_{a,p,r}(d_f^{1/r})=o(\sqrt{d_f}).
+\]
+Indeed the bracket is at least $p\gamma h^2/2$ on $|h|\le a$ by
+Taylor's formula, and at least a positive constant times $|h|^p$
+on $h\ge-1, |h|>a$ by strict convexity and the limit at infinity.
+On that latter range $|h|^r\le a^{r-p}|h|^p$.
+Use the corresponding split of $g-1$.
+
+By Lemma~\ref{lem:constant} and these estimates, all covariance
+terms with at least one large part are $o(\sqrt{d_f d_g})$.
+The two small parts are controlled by maximal correlation, yielding
+\[
+         \Cov_{Q_N}(f,g)\le
+          \big(2\rho(Q_N)/\gamma+o(1)\big)\sqrt{d_f d_g}.
+\]
+By Lemma~\ref{lem:couple} the coefficient is eventually bounded
+strictly below two. But
+$d_f+d_g-d_f d_g\ge(2-\sqrt{d_f d_g})\sqrt{d_f d_g}$,
+so $\E_{Q_N}fg\le1$ for large $N$, a contradiction.
+This proves the exact contraction and the limiting exponent.
+\end{proof}
+
+\section{From a density violation to an edge law}\label{sec:minimum}
+
+Fix $H$ as in Theorem~\ref{th:trans} with bipartition sizes $a,b$,
+so $v=a+b$. For a pair law $q$ on two alphabets with marginals
+$\mu,\nu$, let $h_H(q)$ be the maximum entropy of a law on all
+vertex labels that has pair marginal $q$ from left to right on
+every edge. A feasible law always exists, by assigning just one
+common label to each side according to $q$.
+Put
+\begin{align*}
+ S_H(q)&=h_H(q)-m\HH(q)+(m-a)\HH(\mu)+(m-b)\HH(\nu),\\
+ \FF(q)&=\tfrac12\big(S_H(q)+S_H(q^\top)\big).
+\end{align*}
+Transposing interchanges the alphabets, with the sides of $H$
+kept fixed. The value $S_H(q)$ is $m$ times the edge mutual
+information less the least joint relative entropy from the
+independent marginal labels. This follows by expanding both
+quantities, using absence of isolates.
+
+The entropy maximum is continuous in the pair law.
+Upper semicontinuity follows by compactness of the feasible laws
+along converging sequences. For the lower bound write a nearby law
+as $q'=(1-\tau)q+\tau q''$ with $\tau\to0$. Indeed the ratios
+$q'/q$ tend to one on the support of $q$. Mix a maximizing law
+for $q$ with any feasible law for $q''$. By strict concavity the
+maximum is attained at a unique law $L_q$, which therefore also
+depends continuously on $q$ by compactness.
+
+If $G$ is a violation, use its uniform law $q_0$ on ordered edges.
+Then $h_H(q_0)\le\log\hom(H,G)$ since such a labelling is supported
+on homomorphisms. Both marginal entropies are at most $\log n$ and
+$\HH(q_0)=\log(n^2 d(G))$. The coefficients $m-a,m-b$ are
+nonnegative. Thus
+\[
+ \FF(q_0)=S_H(q_0)\le\log\left(t(H,G)/d(G)^m\right)<0 .
+\]
+The count is positive since $H$ is bipartite and the host has an
+edge. Minimize $\FF$ on the entire pair simplex of these fixed
+alphabets, without requiring symmetry. Denote a minimizer by $q$.
+Discard states of zero marginal probability, which preserves
+minimality on the restricted alphabets. A product law has surplus
+zero by independence, so $q$ is not a product and both marginal
+spaces are nontrivial.
+
+\begin{lemma}\label{lem:min}
+For this minimizer
+\begin{equation}\label{eq:strict}
+             \kappa(q)<p_0=\frac{2(m-1)}{2m-v}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r\ll q$ and small $\tau>0$ write
+$q=(1-\tau)q'+\tau r$. The entropy of the mixture of
+$L_{q'}$ and $L_r$ is the weighted sum of the entropies plus
+the mutual information of the selector and the labelling.
+The latter is at least its information from just one edge, namely
+\[
+          J_q=(1-\tau)D(q'\Vert q)+\tau D(r\Vert q).
+\]
+Indeed projecting cannot increase relative entropy by the log-sum
+inequality. Write $J_\mu,J_\nu$ for the corresponding marginal
+expressions. The same edge bound holds for the transposed mixture.
+Expanding the entropy of each mixture gives
+\[
+ \FF(q)\ge(1-\tau)\FF(q')+\tau\FF(r)
+                 -(m-1)J_q+(m-v/2)(J_\mu+J_\nu).
+\]
+Use minimality, divide by $\tau$ and let $\tau$ tend to zero.
+The discarded terms $D(q'\Vert q)$ and their marginal counterparts
+are $O(\tau^2)$ by the finite support condition. With
+$D_1=D(r_X\Vert\mu)+D(r_Y\Vert\nu)$ this gives
+\begin{equation}\label{eq:min}
+ (m-1)D(r\Vert q)-(m-v/2)D_1
+                        \ge\FF(r)-\FF(q)\ge0 .
+\end{equation}
+
+We also need the information before projection onto an edge.
+For the mixture $\bar L=(1-\tau)L_{q'}+\tau L_r$ the selector
+information is at least $\tau D(L_r\Vert\bar L)$.
+Retaining it in the two orientations, using continuity of the
+maximizers and lower semicontinuity of relative entropy, gives
+\begin{align}
+ m D(r\Vert q)-(m-v/2)D_1
+   &\ge \FF(r)-\FF(q)\nonumber\\
+   &\quad+\tfrac12\big(D(L_r\Vert L_q)
+        +D(L_{r^\top}\Vert L_{q^\top})\big).\label{eq:info}
+\end{align}
+
+Equation~\eqref{eq:min} and Lemma~\ref{lem:duality} give
+$\kappa(q)\le p_0$ and $\rho(q)\le p_0-1=(v-2)/(2m-v)<1$.
+Consequently the bipartite support of $q$ is connected, since
+otherwise a nonconstant component indicator would be read from
+either coordinate. We record a second support fact. The support of
+$L_q$ contains that of any feasible law for $q$. If a feasible law
+gave mass outside it, mixing in a small amount would increase
+entropy by a positive term of order $\tau\log(1/\tau)$ against an
+$O(\tau)$ loss on the original support.
+In particular the law using one common left label and conditionally
+independent right labels is supported there, and so is the
+analogous law interchanging sides. Thus if a real function $u$
+on the support of $q$ gives equal values on all the edges almost
+surely under $L_q$, it is constant. In fact there is a vertex of
+degree at least two on each side since $m\ge v$. The first
+conditional construction forces constancy within every row,
+the second within every column. Use connectedness.
+
+Both full-law divergences in \eqref{eq:info} are at least
+$D(r\Vert q)$ by projection to any one edge. If the left side of
+\eqref{eq:min} vanishes, equality of the full and projected
+divergences forces $L_r/L_q$ to be $r/q$ on the labels of
+each edge, by the conditional divergence chain rule. Thus $r/q$
+is constant on the support and $r=q$.
+
+We must exclude equality in the local bound as well.
+Suppose $\rho(q)=p_0-1$. Choose unit mean-zero functions $f,g$
+achieving this correlation, so the conditional means of $g(Y)$
+and $f(X)$ are $\rho(q) f(X)$ and $\rho(q) g(Y)$ respectively.
+Set $u(x,y)=f(x)+g(y)$ and $r_\xi=(1+\xi u)q$ for small $\xi$.
+Here $\E_q u^2=2(1+\rho(q))$, and the two marginal perturbations
+are $(1+\rho(q))f$ and $(1+\rho(q))g$. The quadratic term on
+the left of \eqref{eq:min} thus vanishes. By \eqref{eq:info} and
+nonnegativity of each projected difference,
+\[
+        D(L_{r_\xi}\Vert L_q)-D(r_\xi\Vert q)=o(\xi^2).
+\]
+For any edge $e=ij$ this is exactly the divergence from
+$L_{r_\xi}$ to $(1+\xi u(X_i,Y_j))L_q$, by the edge marginal.
+All these tilted laws therefore have pairwise total variation
+distance $o(|\xi|)$. For instance the bound
+$\|\alpha-\beta\|_{\rm TV}\le\sqrt{D(\alpha\Vert\beta)}$
+follows by Cauchy--Schwarz on the square roots and
+$D(\alpha\Vert\beta)\ge-2\log\sum\sqrt{\alpha\beta}$
+by Jensen. Subtracting two tilt densities shows that $u$ has the
+same value on each edge under $L_q$. This contradicts the support
+fact since $u$ has positive variance. Thus $1+\rho(q)<p_0$.
+Use \eqref{eq:local} on the fixed support near $q$ and strictness
+of \eqref{eq:min} on the compact remainder to obtain
+\eqref{eq:strict}.
+\end{proof}
+
+\subsection{Symmetry and a transitive host}
+
+On the product alphabet take the symmetric law
+\[
+            Q((x,y),(x',y'))=q(x,y')q(x',y).
+\]
+Its marginal is $\pi=\mu\otimes\nu$. The two coordinate pairs are
+independent, one distributed as $q$ and the other as $q^\top$,
+so $\kappa(Q)\le\kappa(q)$ by tensorization and exchange of
+coordinates. In a labelling of $H$ group the first coordinate on the
+left with the second on the right, and the complementary coordinates
+in a second group. Their label entropies add for independent optimal
+laws and give an upper bound for every joint law. Thus
+$h_H(Q)=h_H(q)+h_H(q^\top)$ and $S_H(Q)=2\FF(q)<0$.
+Mix in a small positive amount of $\pi\otimes\pi$. The marginal is
+unchanged and the bound on $\kappa$ persists by linearity, while
+the strict deficit persists by continuity. Then approximate by a
+strictly positive rational symmetric law keeping $S_H(Q)<0$ and
+$\kappa(Q)<p_0$, possible by Lemma~\ref{lem:duality}. Use the
+new marginal throughout.
+
+\begin{lemma}\label{lem:wordcount}
+Let $H$ be bipartite without isolated vertices, with no restriction
+on $m$ versus $v$. For any strictly positive rational symmetric
+law $Q$ on an
+alphabet of size at least two, join words of marginal type $\pi$
+precisely when their joint empirical law is $Q$. The resulting
+simple graph $G_N$ is vertex- and arc-transitive, its uniform
+ordered edge law is $Q_N$, and
+\begin{equation}\label{eq:wordcount}
+                \log T_H(G_N)\le N S_H(Q)+O_{H,Q}(\log N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Joint type is symmetric, and the use of off-diagonal pairs forbids
+loops. Words of the given joint type exist and coordinate permutations
+are transitive on each type. Reading a uniformly chosen coordinate
+of a uniform homomorphism gives a labelling of $H$ with every edge
+law $Q$. The full entropy is at most the sum of the coordinate
+entropies, which by concavity is at most $N h_H(Q)$.
+The logs of the vertex and ordered edge counts equal
+$N\HH(\pi)+O(\log N)$ and $N\HH(Q)+O(\log N)$ respectively
+by the multinomial formula. Inserting these into the log of the
+normalized density proves \eqref{eq:wordcount}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:trans}]
+Take the last $Q$ from the minimizer and choose
+$\max(1,\kappa(Q))<p<p_0$. Theorem~\ref{th:types} gives the
+exact norm one for sufficiently large admissible $N$, while
+Lemma~\ref{lem:wordcount} gives exponential decay of $T_H(G_N)$.
+\end{proof}
+
+\section{Simultaneous decay of the density and the centred norm}
+
+\subsection{The first transitive example}
+
+We give two details about the use of Section~\ref{sec:minimum}
+without the size hypothesis there. First, remove isolated vertices
+from $H$, which has no effect on normalized densities.
+With no isolates, $m\ge a,b$ in bipartition notation even if
+$m<v$. The negative surplus argument using the ordered edge
+law of a violating graph therefore still holds. Mix the pair law
+with a small amount of uniform product on the host and approximate
+by a positive rational symmetric law. By continuity the deficit
+persists. Lemma~\ref{lem:wordcount}, whose counting proof requires
+no size condition, gives a vertex- and arc-transitive violation.
+
+Second, if a symmetric finite Markov density $W$ with reference
+probability $\pi$ has $t(H,W)<1$, its pair law $Q=W\pi^2$
+satisfies $S_H(Q)<0$. Indeed, change the independent vertex law to
+a maximizing labelling in $h_H(Q)$. All its edge marginals avoid
+zero entries. Jensen bounds the log integral from below by
+$mD(Q\Vert\pi^2)$ minus the relative entropy of that labelling
+from $\pi^v$, exactly $S_H(Q)$.
+
+Now delete bridges of $H$ and discard resulting isolates. Join the
+remaining components at a single vertex, choosing one vertex in
+each and identifying the chosen vertices. Call the result $H_0$.
+It is simple and bipartite after exchanging sides where needed.
+For every vertex-transitive regular host,
+\[
+                         T_H(G)=T_{H_0}(G) .
+\]
+Holding the image of one vertex fixed leaves the normalized integral
+on a component constant by transitivity, and a bridge between such
+pieces contributes one. The identification of vertices in different
+components therefore does not change the value either.
+It follows that $H_0$ admits a violation.
+
+Write $m_0,v_0$ for its numbers of edges and vertices, and $r$ for the number of non-tree edges relative to
+the original spanning forest. Then $v_0=m_0-r+1$ and
+$m_0\le r\ell$. In fact every edge left after bridge deletion is on
+some fundamental cycle. A surviving tree edge separates its tree into
+two parts joined by a non-tree edge. Since $r\ge1$,
+Theorem~\ref{th:trans} applied to $H_0$ supplies one fixed
+vertex- and arc-transitive graph $B$ on $n$ vertices with
+\begin{equation}\label{eq:seed}
+ 0<T_H(B)=T_{H_0}(B)=b<1,\quad
+ \|P_B\|_{p_B\to p_B'}=1,\quad
+ 1<p_B<2-\frac{2r}{m_0+r-1}<2-\frac1\ell .
+\end{equation}
+Positivity follows from bipartiteness. The last strict comparison
+uses $m_0\le r\ell$ and $\ell\ge4$.
+
+\subsection{An auxiliary high-girth graph}
+
+\begin{lemma}\label{lem:aux}
+For fixed $\ell\ge3$, real $k>\ell$ and every sufficiently large
+integer $d$, there is a simple $2d$-regular graph $T$ on
+$M=\lceil d^k\rceil$ vertices of girth greater than $\ell$ with
+\[
+                    \|P_T-J\|_{\op}=O_{k,\ell}((\log M)/\sqrt d).
+\]
+Here and below $\op$ denotes the $L^2$ operator norm.
+\end{lemma}
+\begin{proof}
+Start with $A=\sum_{i=1}^d(\Pi_i+\Pi_i^\top)$ for independent
+uniform permutation matrices of order $M$. Each directed assignment
+of a permutation gives an undirected edge, loops counted twice
+towards degree. Write $J_M$ for the matrix with entries $1/M$.
+The summands $\Pi_i+\Pi_i^\top-2J_M$ are independent centred
+symmetric matrices of norm at most four. For $h=\lceil\log M\rceil$,
+expand the expected trace of the $2h$-th power. Any singleton
+index gives zero. At most $h$ indices are used in the remaining
+terms, so listing indices with padding and assigning positions gives
+\[
+          \E\|A-2dJ_M\|_{\op}^{2h}\le M4^{2h}d^h h^{2h}.
+\]
+The probability that the norm exceeds $16h\sqrt d$ tends to zero.
+
+Call loops, pairs of parallel edges and simple cycles of lengths
+three through $\ell$ short cycles. For a fixed multigraph of
+$v'$ vertices and $e'$ edges with no isolates, the expected number
+of embeddings distinguishing edge occurrences is
+\begin{equation}\label{eq:embed}
+                       O_{e'}(M^{v'-e'}d^{e'}).
+\end{equation}
+Choose vertices and a permutation index and orientation for each
+edge. In each permutation the prescribed directed assignments
+must be distinct, with no conflict in images or preimages. Exposing
+without replacement gives probability at most $(M-e'+1)^{-e'}$
+for consistent choices. This includes transpositions creating
+parallel edges.
+
+The expected number of short cycles is $O_\ell(d^\ell)=o(M)$.
+Thus with probability tending to one their number is $o(M)$,
+for instance at most $\sqrt{M d^\ell}$ times a fixed constant.
+We can also bound the number through any vertex by a constant.
+From a fixed vertex keep choosing short cycles through it adding
+at least one new edge each time. A union of $R$ such cycles is
+connected with at most $\ell R$ edges and cycle rank at least $R$
+by independence of the cycle vectors over the field of order two.
+For each fixed $R$ there are finitely many possible multigraph
+types, and \eqref{eq:embed} bounds the probability of any such
+union anywhere by $O_{\ell,R}(M^{1-R}d^{\ell R})$.
+Choose $R>k/(k-\ell)$. This probability tends to zero.
+If the selection stops sooner, every short cycle through that
+vertex lies in the union of fewer than $\ell R$ edges, giving the
+claimed bound. Fix a realization satisfying all these estimates.
+
+While there is a short cycle, take an edge $uv$ on it, possibly a
+loop. Exclude the current balls of radius $\ell$ around $u,v$,
+all vertices on original short cycles and all previously used
+auxiliary endpoints. There are $O_\ell(d^\ell)+o(M)=o(M)$ such
+vertices since each step below destroys a short cycle without creating
+one. By regularity some edge $xy$ has both endpoints outside.
+It is not on any short cycle. Replace $uv,xy$ by $ux,vy$.
+A short cycle using one new edge alone contradicts the distances.
+If both are used, removing them leaves a short connection between
+the two groups or a path from $x$ to $y$ of length at most
+$\ell-2$ avoiding $xy$, again impossible. This also treats $u=v$.
+The degrees are preserved. A vertex from an original cycle is
+used a bounded number of times by the incidence bound, and each
+auxiliary endpoint at most once. Thus the absolute row sums of
+the total symmetric change are bounded, as is its operator norm.
+After normalization by $2d$ the conclusion follows.
+\end{proof}
+
+\subsection{Norm estimates}
+
+Use the following elementary bound for a matrix operator $K$
+on $M$ equally likely points. If the operator norm is at most
+$\rho$ and its kernel density, equal to $M$ times its matrix of
+transition coefficients, has modulus at most $L$, then for
+$1<u<2$, $\theta=2/u-1$,
+\begin{equation}\label{eq:layer}
+ \|K\|_{u\to u'}\le4(1+(\log M)/u)^2\rho^{1-\theta}L^\theta .
+\end{equation}
+On indicators of masses $a,b$ the absolute bilinear form is at
+most both $\rho\sqrt{ab}$ and $Lab$. Take the geometric mean with
+weights $1-\theta,\theta$. For $\|f\|_u\le1$,
+\[
+   \int_0^\infty\Pr(|f|>t)^{1/u}\,dt\le1+(\log M)/u
+\]
+by Markov's inequality up to the maximum possible value $M^{1/u}$.
+Integrating levels of positive and negative parts gives
+\eqref{eq:layer}. In particular for $T$ of Lemma~\ref{lem:aux}
+and $u>2-1/k$ the centred norm tends to zero. Indeed take
+$L=1+M/(2d)$, giving exponent
+$-(1-\theta)/2+(k-1)\theta<0$ on $d$ apart from logarithms.
+
+For a nonnegative function and $1<u<2$ one has
+\begin{equation}\label{eq:nearone}
+        \|f\|_u^2\ge(\E f)^2+(u-1)\|f-\E f\|_u^2 .
+\end{equation}
+If $f$ is nonzero put $h=f-\E f$ and $f_t=\E f+t h$.
+For $0\le t<1$ the second derivative of $\|f_t\|_u^2$ is at least
+\[
+        2(u-1)\|f_t\|_u^{2-u}\E f_t^{u-2}h^2
+              \ge 2(u-1)\|h\|_u^2 .
+\]
+The last step is H\"older applied to
+$|h|^u=(f_t^{u-2}h^2)^{u/2} f_t^{(2-u)u/2}$.
+The first derivative at zero vanishes. Integrating and passing to
+one proves \eqref{eq:nearone}.
+Consequently for a Markov operator with invariant uniform law
+and $\|P-J\|_{u\to u'}\le u-1$, one has $\|P\|_{u\to u'}=1$.
+Indeed split the bilinear form into its constant and centred
+parts, and use \eqref{eq:nearone} and two-dimensional Cauchy--Schwarz.
+The kernel is nonnegative so it suffices to use nonnegative inputs.
+
+Finally, if $\|K\|_{\op}\le\rho$, $\|K\|_{u\to u'}\le C$ and
+$u<p<2$, then for $A\ge1$
+\begin{equation}\label{eq:split}
+       \|K\|_{p\to p'}\le\rho A^{2-p}+2C A^{1-p/u}.
+\end{equation}
+Split each $L^p$ unit vector at height $A$. The smaller part has
+squared $L^2$ norm at most $A^{2-p}$ and the larger part has $L^u$
+norm at most $A^{1-p/u}$. Apply the first bound to the two smaller
+parts and telescope the rest using the second norm.
+
+\subsection{A change of coordinates over every base edge}
+
+Fix $p$ as in Theorem~\ref{th:vanish}. Choose $k>\ell$ sufficiently
+close to $\ell$ and then $u$ with $2-1/k<u<p$. Use the graph $B$
+from \eqref{eq:seed}. Fix $\alpha>0$ so small that
+\[
+                     m(k-1)\alpha<-\log b .
+\]
+For a large integer $j$ take $d=\lceil e^{\alpha j}\rceil$ and
+$T$ from Lemma~\ref{lem:aux}. Over every vertex of $T$ place a
+copy of $V(B)^j$. For each base edge $xy$ independently choose
+a uniform coordinatewise automorphism $\sigma_{xy}$ of the
+categorical power of $B$, using $\sigma_{yx}=\sigma_{xy}^{-1}$.
+The coordinatewise group acts transitively. Set
+\[
+   P_G((x,i),(y,l))=P_T(x,y)P_B^{\otimes j}(i,\sigma_{xy}l)
+\]
+on a base edge and zero elsewhere, using densities throughout.
+The resulting simple graph has order $L=M n^j$ and degree
+$2d\,\deg(B)^j$.
+
+For a fixed homomorphism from $H$ to the base, assign transformations
+to its pattern vertices along the chosen spanning forest, starting
+at one root per component. Across an edge choose the transformation
+at the second vertex so that after the base permutation it agrees
+with the first. This is consistent also on every non-tree edge.
+Its fundamental cycle maps to a closed walk of length at most
+$\ell$, with tree image in the base, so successive cancellations
+of immediate reversals leave the identity product of permutations.
+The entire image of $H$ need not be a tree.
+Now change each fibre label by its transformation. All twists
+cancel, and for every choice of permutations
+\begin{equation}\label{eq:fact}
+       T_H(G)=T_H(T)b^j\le (M/(2d))^m b^j .
+\end{equation}
+This tends to zero exponentially in $j$.
+
+The subspace of functions constant on each fibre carries the base
+walk. Its orthogonal complement is invariant. On that complement
+write $S$ for the symmetric matrix in orthonormal coordinates.
+Each nonzero block has norm at most $1/(2d)$ and mean zero, since
+the average of the transitive permutation group projects onto
+constants. Expand the expected trace of $S^{2j}$.
+A base edge used only once gives zero. At most $j$ distinct edges
+remain, so there are at most $M(2j)^{2j}(2d)^j$ base walks,
+by recording the first occurrence or an earlier occurrence at
+each step. Each product trace has absolute value at most
+$n^j(2d)^{-2j}$. Hence
+\[
+        \E\|S\|_{\op}^{2j}\le M n^j (2j)^{2j}(2d)^{-j}.
+\]
+Choose a realization no larger than this bound. Taking $2j$-th
+roots and using the base estimate proves exponential decay of
+$\|P_G-J\|_{\op}$ in $j$.
+
+On each base edge the fibre operator contracts $L^u$ to $L^{u'}$
+by \eqref{eq:seed}, tensorization and permutation invariance of
+the norms. Bound the absolute bilinear form first on these fibres
+and then apply the norm-one estimate for $P_T$ from
+\eqref{eq:layer} and \eqref{eq:nearone} to the two fibre norms.
+This proves $\|P_G\|_{u\to u'}=1$ for large $j$. In \eqref{eq:split}
+take $K=P_G-J$, $C=2$ and $A$ growing exponentially in $j$ at a
+sufficiently small rate. Thus $\|P_G-J\|_{p\to p'}$ decays
+exponentially as well. Since $\log L=O(j)$ and the ratios of
+successive orders are bounded, this proves part 1 of
+Theorem~\ref{th:vanish}, including the uncentred norm assertion.
+
+\subsection{Returning to transitive graphs}
+
+For each $j$ sufficiently large, mix $P_G$ with a sufficiently small
+positive rational amount of $J$. Keep the normalized density below
+one. The resulting strictly positive rational symmetric pair law
+on the uniform space has $\kappa\le u$ by linearity and its maximal
+correlation is at most $\|P_G-J\|_{\op}$. Its surplus for $H$
+is negative by the observation at the start of this section.
+Choose $u<u_1<p$. With $j$ fixed, take the word length in
+Theorem~\ref{th:types} and Lemma~\ref{lem:wordcount} sufficiently
+large for the transitive graph to have norm one at $u_1$,
+maximal correlation at most $\|P_G-J\|_{\op}+1/j$ and normalized
+count at most $1/j$. Use \eqref{eq:split} again, first taking
+the limit at fixed $A$ and then increasing $A$. This proves part 2
+and completes Theorem~\ref{th:vanish}. The word lengths can be
+taken arbitrarily large at each stage. No rate in the resulting
+transitive graph orders is asserted.
+
+\section{Removing copies while retaining a regular graph}
+
+We prove Theorem~\ref{th:free}. Fix $p,s$ as in
+\eqref{eq:freeparams} and choose
+\[
+                \max(2-1/\ell,2-\beta)<u<p.
+\]
+Use the first sequence of Theorem~\ref{th:vanish} at $u$, with
+common decay exponent $b>0$. Choose a real $K>2$ so large that
+$\beta<1-1/K$ and $(s-1)\beta+s/K<1$. Put $a=b/(2K)$.
+Choose $\eps>0$ with $\Delta=\beta+\eps$ satisfying
+\begin{equation}\label{eq:margin}
+      \Delta<1-1/K,\quad (s-1)\Delta+s/K<1,\quad
+                         (m-1)\eps<a/2 .
+\end{equation}
+Finally choose $\eta>0$ so small that
+\[
+  10\eta<\min\{a/2,\ 1-(s-1)\Delta-s/K,\ \Delta/2,\ 1-1/K\}.
+\]
+All are fixed before taking the desired order $N$ large.
+
+\subsection{Blowing up and thinning}
+
+Take a graph of the first sequence with order
+$L\le N^{1/K}$ and $L$ at least a fixed positive multiple of
+$N^{1/K}$. This is possible by the bounded ratios.
+Let $M$ be the least multiple of $L$ at least $N+N^{1-2\eta}$,
+so $M=N(1+O(N^{-2\eta}))$.
+Replace each vertex by $M/L$ independent copies and each edge
+by all edges between its two sets of copies. The resulting
+regular graph $G$ has degree $d_0$ with $d_0/M\ge1/L$.
+Normalized homomorphism densities are unchanged.
+The operator factors through averaging on the copies, and lifting
+functions from the original graph is isometric. Thus for large $N$
+\begin{equation}\label{eq:blow}
+         T_H(G)\le M^{-a},\qquad
+                      \|P_G-J\|_{u\to u'}\le M^{-a}.
+\end{equation}
+
+Put $D=M^\Delta/2$. Keep each edge independently with probability
+$2D/d_0\le1$, and independently orient each kept edge uniformly
+in just one direction. In the underlying undirected graph the expected
+number of injective copies of $H$ is at most
+\begin{equation}\label{eq:delete}
+ \hom(H,G)(2D/d_0)^m\le M^v(2D/M)^m M^{-a}
+          = 2MD\,M^{(m-1)\eps-a}.
+\end{equation}
+Distinct edges of an injective copy are retained independently.
+For each $3\le i\le s$ the expected number of simple $i$-cycles
+is at most $M^i(2D/d_0)^i\le M^{i(\Delta+1/K)}$.
+By \eqref{eq:margin}, the definition of $\eta$ and Markov's
+inequality the sum of all these counts is at most
+$MD M^{-8\eta}$ with probability tending to one.
+
+Let $A$ be the oriented adjacency matrix. Each row and column
+sum is binomial of mean $D$, hence all are
+$D(1+O(M^{-3\eta}))$ with probability tending to one.
+Indeed a sum $X$ of independent indicators of mean total $D$
+satisfies $\E e^{t(X-D)}\le\exp(D(e^t-1-t))$.
+Use $t$ of either sign of size a small constant times $M^{-3\eta}$
+and take a union bound, since $D M^{-6\eta}$ grows as a power.
+
+We claim that with probability tending to one
+\begin{equation}\label{eq:rand}
+                    \|A-\E A\|_{\op}=O(\sqrt D\log M).
+\end{equation}
+Put the centred matrix and its transpose in the two off-diagonal
+blocks of a symmetric matrix with zero diagonal blocks.
+In the expected trace at power $2h$, $h=\lceil\log M\rceil$,
+a walk using an original undirected edge just once contributes
+zero. Otherwise there are at most $k\le h$ distinct original edges.
+For a given one of these edges its factors have product of expected
+absolute value at most $D/d_0$, since the factors are bounded by
+one and any two have second moments at most $D/d_0$.
+This does not require independence between the two orientations.
+Different underlying edges are independent.
+Fix a pattern of equal underlying vertices in the walk.
+The first vertex and initial side have at most $2M$ choices.
+There are at most $k$ subsequent new vertices, each with at most
+$d_0$ choices. The number of patterns is at most $(2h)^{2h}$.
+Thus the expected trace is at most $2M(2h)^{2h}D^h$.
+The even trace controls the corresponding norm power and the
+block norm is the singular operator norm of $A-\E A$.
+Markov's inequality at a sufficiently large constant gives
+\eqref{eq:rand}.
+
+We have $\E A/D=P_G$ in matrix representation. Consequently
+\begin{equation}\label{eq:A}
+      \|A-DJ_M\|_{\op}=O(D M^{-3\eta}),\qquad
+                         \|A/D\|_{u\to u'}=O(1).
+\end{equation}
+For the first use \eqref{eq:blow}, inclusion of probability-space
+norms and \eqref{eq:rand}. For the second, the kernel density
+of $(A-\E A)/D$ is bounded by $M/D$ in absolute value.
+Apply \eqref{eq:layer} with $\rho=O(D^{-1/2}\log M)$.
+The power of $M$ apart from logarithms is
+$(1-\Delta)\theta-\Delta(1-\theta)/2<0$ for
+$\theta=2/u-1$, since $u>2-\Delta$.
+Fix one choice satisfying all the preceding bounds.
+
+\subsection{Controlling the vertices that lose many edges}
+
+Delete one edge from each forbidden copy and each forbidden short
+cycle, counting a repeated deletion only once. Put vertices losing
+more than $DM^{-\eta}$ incident edges in an initial exceptional
+set of size at most $2M^{1-7\eta}$. Repeatedly add a vertex with
+more than $DM^{-\eta}$ neighbours in the set, using the graph
+immediately after sampling and before any deletions.
+
+The set cannot reach size $\lceil M^{1-4\eta}\rceil$.
+At the first such step let the set be $S$. Each added vertex
+contributes more than $DM^{-\eta}$ edges to earlier vertices,
+so $S$ originally contained at least $|S|DM^{-\eta}/2$ sampled
+edges. Each edge has one orientation, and \eqref{eq:A} bounds
+this number by
+\[
+                      |S|D\big(|S|/M+O(M^{-3\eta})\big),
+\]
+a contradiction. Remove the whole exceptional set. More than
+$N$ vertices remain, and every remaining vertex has lost at
+most $2DM^{-\eta}$ neighbours so far.
+
+Choose uniformly exactly $N$ of those remaining vertices.
+The extra fraction removed is $O(M^{-2\eta})$. Every vertex has
+at most $3D$ initial neighbours. For $t=\lceil D M^{-\eta}\rceil$
+the probability that any specified $t$ neighbours still present
+are all removed is at most $(C M^{-2\eta})^t$ by sampling without
+replacement. Summing over vertices and choices of $t$ neighbours
+gives at most $M(C' M^{-\eta})^t=o(1)$ using
+$\binom{\lfloor3D\rfloor}{t}\le(3eD/t)^t$.
+Fix a choice with the additional loss at most $D M^{-\eta}$
+at every retained vertex.
+
+The resulting oriented adjacency matrix $A'$ has all row and column
+sums in $[(1-\delta)D,(1+\delta)D]$ and
+\begin{equation}\label{eq:beforeflow}
+                   \|A'-D J_N\|_{\op}\le\delta D
+\end{equation}
+for $\delta=C_1M^{-\eta}$ with a large fixed $C_1$.
+Restriction of \eqref{eq:A} does not increase the norm, and
+$J_M$ restricted to the new vertices differs from $J_N$ in
+norm by $O(M^{-2\eta})$. The deleted edge matrix on them has
+both row and column sums $O(DM^{-\eta})$, giving the same
+operator bound by Cauchy--Schwarz.
+
+\subsection{Making all degrees equal}
+
+Set $k=\lfloor(1-6\delta)D\rfloor$. For all row and column
+subsets $X,Y$ let $e(X,Y)$ be the sum in the corresponding
+rectangle of $A'$. We claim
+\begin{equation}\label{eq:hall}
+                     e(X,Y)\ge k(|X|+|Y|-N).
+\end{equation}
+Transpose if necessary so that $x=|X|\le |Y|$ and put
+$z=N-|Y|$. Only $z<x$ matters. For $z\le x/2$,
+\[
+  e(X,Y)\ge D((1-\delta)x-(1+\delta)z)
+                      \ge (1-3\delta)D(x-z).
+\]
+For $x/2<z<x$ we have $z\le N/2$. By \eqref{eq:beforeflow},
+\[
+ e(X,Y^c)\le Dxz/N+\delta D\sqrt{xz}\le(1/2+\delta)Dx.
+\]
+Thus $e(X,Y)\ge(1/2-2\delta)Dx\ge k(x-z)$.
+
+Use a flow from a source to all rows with capacity $k$ each,
+along matrix edges with capacity one, then to a sink from all
+columns with capacity $k$ each. For a cut with row set $X$ on
+the source side and column set $Y$ on the sink side, the capacity
+is $k(N-|X|)+e(X,Y)+k(N-|Y|)\ge Nk$.
+Starting at zero, augment integral units on residual paths,
+allowing reverse cancellation. If no such path remains, the
+reachable vertices give a cut of capacity equal to the flow,
+since all forward arcs across it are saturated and no backward
+arc carries flow. Thus all row and column capacities can be filled.
+This gives a zero-one matrix $C\le A'$ with all row and column
+sums $k$.
+
+There is only one orientation of any edge, so $C+C^\top$ is a
+simple $2k$-regular graph $Z_N$ with no forbidden copies or cycles.
+Here $2k\sim N^\Delta$. The deleted matrix $A'-C$ has row and
+column sums $O(\delta D)$ since $D\delta\to\infty$. Thus
+$\|P_{Z_N}-J\|_{\op}=O(\delta)$.
+By positivity $C$ is dominated by the restriction of $A$.
+Zero extension from $N$ to $M$ vertices in the bilinear bound
+\eqref{eq:A} costs at most a bounded factor, since $M/N\to1$
+and $D/k\to1$. The transpose obeys the same bound by duality.
+It follows that $\|P_{Z_N}-J\|_{u\to u'}=O(1)$.
+Take $A$ in \eqref{eq:split}, now a truncation height, equal
+to $M^{\eta/(2(2-p))}$. Both terms decay as fixed negative powers
+since $u<p$. This proves Theorem~\ref{th:free}.
+
+\section{Two applications and the limits of the result}
+
+Take the $K_4$ subdivision assigning lengths $3,4,5$ respectively
+to its three pairs of opposite edges. It is bipartite, since all
+triangles lift to length twelve and all quadrilaterals lift to even
+lengths. Li and Xu \cite[Theorem~A and Corollary~1.1]{LX} give a
+violation for this graph. Using this preprint input, $v=22,m=24$
+give $\beta=3/23$, so we may take $s=8$. For instance every
+$p$ with $2-1/22<p<2$ is admissible since a fundamental cycle
+has at most $22$ vertices. We obtain regular graphs with no
+injective copy of this subdivision, girth at least nine and degree
+asymptotic to $N^{3/23+\eps}$ for some $\eps>0$, together with
+the centred norm bound. The use of the cited violation is confined
+to this application.
+
+For a conditional example, partition a ten-cycle into arcs of
+lengths $3,3,3,1$ and add a fresh path of length nine across each
+three-edge arc. This simple bipartite graph has $v=34,m=37$.
+Removing the single gap edge and one edge of each new path gives
+a spanning tree with fundamental cycle lengths ten and twelve.
+If a violation exists for this graph, then $\beta=1/9$, $\ell=12$
+and $s=9$ are possible. Theorem~\ref{th:free} gives, for any fixed
+$23/12<p<2$, regular graphs of girth at least ten avoiding this
+pattern, with degree asymptotic to $N^{1/9+\eps}$ and the stated
+norm bound. We have not established the hypothesis in this example.
+
+\paragraph{Origin and scope.}
+The entropy minimization, exact norm argument, construction over
+a high-girth base and regular subgraph argument arose in the original
+AI investigation. Its internal review identified the overlap of the
+two-function comparison with \cite[Theorem~3.10]{BKLM}. We use a
+direct proof here. The auxiliary graph argument is also used, with
+different order requirements, in the companion drafts on prescribed
+walk marginals. All the inputs needed for the general implications
+are proved above. We do not claim optimal exponents or priority.
+In particular no implication from the extremal construction back
+to a violation is established.
+
+\begin{thebibliography}{9}
+\bibitem{AGKN}
+V. Anantharam, A. Gohari, S. Kamath and C. Nair,
+\emph{On maximal correlation, hypercontractivity, and the data
+processing inequality studied by Erkip and Cover},
+\href{https://arxiv.org/abs/1304.6133}{arXiv:1304.6133v1} (2013),
+especially Theorem~4, p.~7.
+
+\bibitem{BKLM}
+M. Braverman, S. Khot, N. Lifshitz and D. Minzer,
+\emph{An invariance principle for the multi-slice, with applications},
+\href{https://arxiv.org/abs/2110.10725}{arXiv:2110.10725v2} (2025),
+Definitions~1.5 and~1.8--1.10, pp.~3--4, and Theorem~3.10, p.~21.
+
+\bibitem{CLS}
+D. Conlon, J. Lee and A. Sidorenko,
+\emph{Extremal numbers and Sidorenko's conjecture},
+\href{https://doi.org/10.1093/imrn/rnae071}{Int. Math. Res. Not.}
+(2024), \href{https://www.its.caltech.edu/~dconlon/ExtremalSidorenko.pdf}{author's
+version}, Theorem~1.1, p.~2, and
+\href{https://doi.org/10.1093/imrn/rnae131}{correction}, p.~11513.
+The correction concerns the initial definition and references.
+
+\bibitem{LLLZ}
+Y. Li, W. Lin, H. Liu and S. Zhang,
+\emph{Spectral Sidorenko inequalities and edge-spectral supersaturation},
+\href{https://arxiv.org/abs/2605.26614v2}{arXiv:2605.26614v2}
+(2026), Definition~2.2, p.~6.
+
+\bibitem{LCCV}
+J. Liu, T. A. Courtade, P. Cuff and S. Verd\'u,
+\emph{Information-theoretic perspectives on Brascamp--Lieb inequality
+and its reverse}, \href{https://arxiv.org/abs/1702.06260}{arXiv:1702.06260v3}
+(2017), equations~(110)--(111), p.~22.
+
+\bibitem{LX}
+R. Li and C. Xu,
+\emph{Counterexamples to the KNRS conjecture from subdivisions of $K_4$},
+\href{https://hexagonmath.org/pdf/2612.01621v1}{Hexagon 2612.01621v1}
+(2026), pp.~2--4.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858v1}
+(2015), pp.~14--15 and~23.
+
+\bibitem{YAC}
+L. Yu, V. Anantharam and J. Chen,
+\emph{Graphs of joint types, noninteractive simulation, and stronger
+hypercontractivity},
+\href{https://arxiv.org/abs/2102.00668}{arXiv:2102.00668v5} (2024),
+Theorem~3, (25), p.~7, and \S IV, p.~12.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1085 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting graphs without a K4 minor for singular Markov transitions},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,d}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\cut}{\square}
+\newcommand{\WT}{\mathsf W}
+\newcommand{\eps}{\varepsilon}
+\title{Counting graphs without a $K_4$ minor\\ for singular Markov transitions}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+We construct labelled graph measures for a reversible transition
+that may have no one-step density. Suppose the $r$-step law has a
+density in $L^{h+1}$, where $r\ge2$ is an integer and $h\ge1$ is finite.
+For graphs without a $K_4$ minor, of girth at least $2r$ and cycle
+rank at most $h$, the construction by long ears is independent of
+all choices. We give a weighted upper bound and identify when the
+measures form a compatible family on induced subgraphs. On a fixed
+probability space and for integral $h$, convergence on all fixed boxes
+for this class is equivalent to convergence on fixed boxes for an
+edge and a two-edge path together with convergence of the total
+mass of a single theta graph. For each fixed graph it implies
+convergence uniform over products of vertex tests bounded by one.
+\end{abstract}
+
+\section{Graph measures when a single step can be singular}
+
+In a graph integral one usually puts a kernel density on every
+edge. A reversible Markov chain can have a singular one-step law
+while a longer walk has a density with many finite moments.
+One can then try adding a long path at a time. There is a version
+problem. A function of its two endpoints specified almost everywhere
+for two independent labels might be evaluated on a singular pair
+already present in the graph. We construct the path kernel relative
+to the length of a route already joining the endpoints. A comparison
+with cycle measures then shows that different orders of adding
+paths give the same result.
+
+Use a standard Borel probability space $(\Om,\mu)$ and a reversible
+Markov transition $P$, so $M_1(dx,dy)=\mu(dx)P(x,dy)$ is symmetric.
+The corresponding operator $P$ is a self-adjoint contraction on
+$L^2(\mu)$. Let $\WT_j$ be the law of the whole stationary walk of
+$j$ steps and $M_j$ the joint law of its two endpoints.
+Fix an integer $r\ge2$ and a finite real $h\ge1$. Assume
+\begin{equation}\label{eq:setup}
+ M_r=f_r\mu^2,\qquad p=h+1,\qquad
+ \mathfrak m(P)=\int f_r^p\dd\mu^2<\infty,\qquad C=\mathfrak m(P)^{1/h}.
+\end{equation}
+Then $M_j=f_j\mu^2$ for $j\ge r$, with $\|f_j\|_p\le\|f_r\|_p$,
+by averaging in one variable. Powers of functions in integrals
+are pointwise. Write $M_\infty=\mu^2$, $f_\infty=1$.
+
+Graphs are finite, simple and undirected. Let $\mathcal G_{r,h}$
+consist of graphs $H$ with no $K_4$ minor, with every cycle of
+length at least $2r$, and with cycle rank
+\[
+              b(H)=|E(H)|-|V(H)|+c(H)\le h ,
+\]
+where $c(H)$ is the number of connected components. This class
+includes forests, and is closed under taking subgraphs.
+Bipartiteness is not needed. For a graph in this class call a
+simple path an \emph{ear} here if its endpoints are distinct, it
+has length at least $r$, all internal vertices have degree two
+in the graph and its endpoints remain connected after deleting
+its edges and internal vertices. For this deletion write $H'$ for
+the remaining graph and $d$ for the distance of the endpoints in it.
+
+A disintegration relative to a reference measure $\lambda$
+on specified coordinates means a kernel of measures on the other
+coordinates whose product with $\lambda$ gives the original
+measure. Its total mass is the marginal density relative to
+$\lambda$. The kernel need not be a probability. We use finite
+measures on standard Borel spaces, admitting disintegration when
+the marginal is absolutely continuous with respect to the reference
+law, by multiplying conditional probabilities by that density.
+Uniqueness is always almost everywhere relative to the reference law.
+See \cite[\S2.2]{KLS} for related conventions.
+
+\begin{theorem}\label{th:construction}
+Under \eqref{eq:setup} the following rules define finite measures
+$\eta_H$ on $\Om^{V(H)}$ for all $H\in\mathcal G_{r,h}$,
+independently of the decomposition, order and choices of versions.
+\begin{enumerate}
+\item Use $\mu$ for a vertex, $M_1$ for an edge, mass one on the
+empty graph, and products for distinct components.
+\item At a cut vertex join the two parts by multiplying their
+disintegration kernels relative to $\mu$ at that vertex and using
+$\mu$ there once.
+\item For any ear of length $j$ with endpoints $x,y$, use
+\begin{equation}\label{eq:attach}
+             \eta_H=\eta_{H'}\,\Lambda_{j,d}(X_x,X_y).
+\end{equation}
+The kernel $\Lambda_{j,d}$, defined in Section~\ref{sec:ear},
+adds all interior labels. It follows the chain for $j-r$ steps
+and uses the density-weighted bridge for the last $r$.
+\end{enumerate}
+Every one-point marginal is absolutely continuous with respect
+to $\mu$. For nonnegative measurable vertex weights $g_v$ with
+the indicated finite norms and real $w_v\ge0$,
+\begin{equation}\label{eq:weight}
+ \int\prod_v g_v(X_v)\dd\eta_H
+       \le C^{b(H)}\prod_v\|g_v\|_{h/w_v}
+       \qquad\text{if } b(H)+\sum_v w_v\le h ,
+\end{equation}
+where $h/0=\infty$. If $M_1$ has a density $W$ then $\eta_H$
+is the usual measure of density $\prod_{uv\in E(H)}W(X_u,X_v)$
+relative to independent labels. For integer $h$ the graph
+$\Theta_{r,h+1}$ of $h+1$ internally disjoint paths of length
+$r$ sharing their two endpoints belongs to the class and has
+mass $\mathfrak m(P)$, attaining the bound with weights one.
+\end{theorem}
+
+\subsection{Induced subgraphs}
+
+We use the induced-subgraph condition of Kunszenti-Kov\'acs,
+Lov\'asz and Szegedy \cite[\S2.3, in particular (9)]{KLS},
+abbreviated KLS. To fix the exact question, call a family of
+\emph{finite} measures on all induced subgraphs compatible if
+it gives mass one on the empty graph, $\mu$ at each vertex and
+$M_1$ on each edge, and satisfies both rules below.
+\begin{itemize}
+\item The projection of the measure for a vertex set onto any
+subset is absolutely continuous with respect to the measure
+assigned to that subset.
+\item For any two vertex sets with no edges between their
+differences, the measure on the union is obtained by multiplying
+the disintegrations of the two measures relative to the assigned
+measure on the intersection, using that reference once.
+\end{itemize}
+In particular independent vertex sets have product law.
+For $k\ge1$, the $k$-leaf law is the joint law of $k$ independent
+one-step outputs conditional on a common centre, averaged over a
+stationary centre. For $k=0$ the absolute continuity condition below
+is automatic.
+
+\begin{theorem}\label{th:family}
+For a graph $H\in\mathcal G_{r,h}$ of maximum degree $\Delta$,
+a compatible family exists if and only if the $\Delta$-leaf law
+is absolutely continuous with respect to $\mu^\Delta$.
+When it exists it consists precisely of the measures from
+Theorem~\ref{th:construction} on the induced subgraphs.
+\end{theorem}
+
+For the empty graph take $\Delta=0$. This is an extra consistency
+condition. The construction of a measure for one graph is meaningful
+even if compatibility fails. In Section~\ref{sec:family} we use
+the sequential argument of \cite[Lemma~5.11 and Theorem~1.2]{KLS}
+and give a direct check for all the complete bipartite subgraphs
+that can occur. For triangle-free graphs uniqueness already
+appears in \cite[Theorem~1.1]{KLS}. For girth at least five
+compare Corollary~1.3 and Remark~5.13 there on the maximum-degree
+leaf condition. For complete bipartite graphs $K_{2,a}$ with
+integer $a\ge2$, Corollaries~6.16--6.17 there address agreement
+of the constructions and well-measurability when $f_2\in L^a$.
+Our proof checks this case directly and identifies the entire
+finite family, under \eqref{eq:setup}, with the measures constructed
+by the ear rules. All KLS references here are to the stated preprint.
+
+\subsection{Convergence on a fixed probability space}
+
+For a sequence $P_n$ and a limit $P$ on the same space, assume
+\eqref{eq:setup} for each, using the same $r,h$ and adding subscripts
+$n$ to the corresponding quantities. A box is a product of measurable
+vertex sets. Use the labelled cut norm
+\[
+      \|P_n-P\|_{\cut}
+         =\sup_{A,B}|\langle\one_A,(P_n-P)\one_B\rangle|
+\]
+over measurable sets.
+
+\begin{theorem}\label{th:limit}
+For integral $h$ the following conditions are equivalent.
+\begin{enumerate}
+\item $P_n\to P$ strongly on $L^2$ and $\mathfrak m(P_n)\to\mathfrak m(P)$.
+\item $\|P_n-P\|_{\cut}\to0$ and $\mathfrak m(P_n)\to\mathfrak m(P)$.
+\item There is convergence on every fixed box for the measures of
+one edge and a two-edge path, and convergence of the total mass of
+$\Theta_{r,h+1}$.
+\item For every $H\in\mathcal G_{r,h}$ the measures $\eta_{H,n}$
+converge to $\eta_H$ on every fixed box.
+\item For every fixed $H\in\mathcal G_{r,h}$,
+\begin{equation}\label{eq:uniform}
+ \sup_{|g_v|\le1}
+ \left|\int\prod_v g_v(X_v)\dd(\eta_{H,n}-\eta_H)\right|\longrightarrow0 ,
+\end{equation}
+where the functions are real and measurable.
+\end{enumerate}
+For real $h\ge1$, condition 1 still implies condition 5.
+\end{theorem}
+
+\section{Disintegrating a long path}\label{sec:ear}
+
+\subsection{Cycle measures}
+
+Since $P^r$ has square-integrable density, it is Hilbert--Schmidt.
+Spectral calculus gives compactness of $P$ and
+$\|P\|_{\Sch_{2r}}^{2r}=\|f_r\|_2^2$. Here $\Sch_s$ denotes
+the Schatten class, with norm the $\ell^s$ norm of the singular values.
+A product of at least $r$ such $\Sch_{2r}$ factors, with
+bounded operators inserted anywhere, is Hilbert--Schmidt.
+We recall an elementary estimate sufficient for continuity here.
+The singular values obey
+$s_{i+j-1}(AB)\le s_i(A)s_j(B)$ in decreasing order.
+Intersect a subspace of codimension $j-1$ controlling $B$ with the
+inverse image under $B$ of a subspace of codimension $i-1$ controlling
+$A$, then use the min--max principle. Bounded factors cost just their
+operator norms. Thus for $r$ compact factors the singular value at
+$r(i-1)+1$ is bounded by the product of the $i$-th singular values.
+Sum in blocks of $r$ and apply H\"older to obtain the
+Hilbert--Schmidt norm bound $\sqrt r\prod_{i=1}^r\|A_i\|_{\Sch_{2r}}$,
+times the norms of any bounded factors.
+
+For $L\ge2r$ take two arcs of a cycle of lengths at least $r$
+covering the cycle and sharing just their two endpoints.
+Disintegrate each stationary walk relative to $\mu^2$ at
+those endpoints and multiply the two kernels with $\mu^2$ there.
+This gives a finite measure $\nu_L$ independent of the cut.
+Indeed if $g_1,\ldots,g_L$ are bounded real vertex tests, its
+integral against their product is
+\begin{equation}\label{eq:trace}
+            \Tr(D_{g_1}P D_{g_2}P\cdots D_{g_L}P),
+\end{equation}
+where $D_g$ denotes multiplication by $g$. Along either arc the
+endpoint kernel after testing internal vertices is the kernel of
+the corresponding product of operators, as is seen by testing its
+endpoints. It is Hilbert--Schmidt, and integrating the two arc
+kernels with endpoints in opposite orders gives their trace
+pairing. End tests may be placed on the adjoining factors.
+The trace of a product of two Hilbert--Schmidt operators is
+continuous in their norms by Cauchy--Schwarz. Cyclic invariance
+here also follows by approximating each $P$ in $\Sch_{2r}$
+by finite-rank spectral truncations and grouping into two products
+as above. Thus the cut does not matter, and reversal follows by
+taking adjoints. Products of indicators determine the finite
+measure. In particular its mass is $\Tr P^L$.
+
+\subsection{Choosing the reference for the added path}
+
+For $d\in\{1,2,\ldots\}\cup\{\infty\}$ set
+\[
+       \lambda_d=
+       \begin{cases}
+          M_d & d<r,\\
+          \mu^2 & d\ge r .
+       \end{cases}
+\]
+Take $j\ge r$, $j+d\ge2r$. Given endpoints $x,y$, take $j-r$
+steps from $x$ to a label $z$. If $j=r$ take $z=x$.
+Use the stationary $r$-step bridge from $z$ to $y$, multiplied
+by $f_r(z,y)$, with the zero measure where that density is zero.
+This defines a kernel $\Lambda_{j,d}(x,y)$ of measures on the $j-1$
+interior labels. Denote its mass by $F_{j,d}$.
+The argument below proves that the construction is defined
+$\lambda_d$-almost everywhere and that the kernels for $d\ge r$
+can all use the same version.
+
+\begin{lemma}\label{lem:lambda}
+The kernel $\Lambda_{j,d}$ is finite and independent of all versions
+$\lambda_d$-almost everywhere. Swapping the endpoints and reversing
+the interiors gives the same kernel in this sense.
+For $d\ge r$ it is the disintegration of $\WT_j$ relative to
+$\mu^2$ at its endpoints. For finite $d$, adjoining it to $\WT_d$
+at the endpoints gives the cycle measure $\nu_{j+d}$. In all cases
+\begin{equation}\label{eq:mass}
+                \|F_{j,d}\|_{L^h(M_d)}\le C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting with $(x,y)$ of law $\lambda_d$, the pair $(z,y)$ has law
+$M_{d+j-r}$ if $d<r$, and $\mu^2$ otherwise. Both are absolutely
+continuous with respect to $\mu^2$. This justifies the versions
+of the last bridge and density. When $d\ge r$ integrate over
+$\mu^2$ at $x,y$ to recover exactly $\WT_j$ and finiteness of
+the disintegration. This also gives reversal by reversibility.
+
+For finite $d$ take the $d$-step walk backwards from $y$ to $x$
+and continue it for $j-r$ steps to $z$. This is a stationary
+walk of length $d+j-r\ge r$. The last bridge closes it by an
+arc of length $r$, giving $\nu_{j+d}$ by the preceding construction.
+For $d<r$ disintegration at the endpoints of the exterior walk
+relative to $M_d$ now gives reversal of the added kernel, by
+integrating out the exterior interior labels and using the
+symmetry of the cycle.
+
+In \eqref{eq:mass} start instead with $M_d$. The pair $(z,y)$
+now has law $M_{d+j-r}$ in all cases, with $\infty+i=\infty$.
+Jensen and H\"older give
+\[
+ \int F_{j,d}^h\dd M_d
+      \le\int f_r^h f_{d+j-r}\dd\mu^2
+      \le\|f_r\|_p^h\|f_{d+j-r}\|_p\le\mathfrak m(P).
+\]
+This includes finiteness for $d<r$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Take integers $u,v\ge0$ with $j'=j-u-v\ge r$. Equivalently,
+$\Lambda_{j,d}$ can be formed by taking independent walks of
+lengths $u,v$ from the two endpoints, given those endpoints,
+then using $\Lambda_{j',d+u+v}$ between the new labels and reversing
+the final segment. Equality holds $\lambda_d$-almost everywhere.
+\end{lemma}
+\begin{proof}
+For $d\ge r$ integrate over the independent endpoint labels.
+The two walks and the middle kernel then give $\WT_j$ by ordinary
+composition and reversibility. For $d<r$ add a stationary exterior
+walk of length $d$. The first two walks together with it form a
+stationary walk of length $d+u+v$. By Lemma~\ref{lem:lambda}
+both procedures give the same cycle measure. Project away the
+exterior interior labels and use uniqueness of disintegration.
+\end{proof}
+
+\section{Estimates for a network between two endpoints}\label{sec:network}
+
+A series-parallel network has two distinct ordered terminals.
+It is made from edges by concatenation in series, identifying just
+the joining terminal, or parallel composition, identifying just
+the corresponding terminals. Use a fixed binary expression and
+require the graph to be simple. We give local estimates before
+defining a measure on the entire graph.
+
+\begin{lemma}\label{lem:cycle}
+On $\nu_L$, $L\ge2r$, consider a vertex with reference law $\mu$
+or an ordered pair on an arc of length $e$ with $L-e\ge r$,
+$1\le e<L$, with reference law $M_e$. For any finite list of
+such positions, repetitions and overlaps allowed, denote their
+reference laws by $\sigma_i$. For $u_i\ge0$, $\sum_i u_i\le h-1$,
+and nonnegative tests $B_i$ there with finite indicated norms,
+\[
+               \int\prod_i B_i\dd\nu_L
+                     \le C\prod_i\|B_i\|_{L^{h/u_i}(\sigma_i)} .
+\]
+\end{lemma}
+\begin{proof}
+The pair marginal is $F_{L-e,e} M_e$ by Lemma~\ref{lem:lambda}.
+Its density has $L^h$ norm at most $C$. The same bound holds
+for the density at a vertex by projection of an adjacent pair.
+The total mass is thus at most $C$. Use essential suprema at
+$u_i=0$, sufficient if $h=1$. Otherwise H\"older at one position gives
+\[
+   \int B_i^{(h-1)/u_i}\dd\nu_L
+        \le C\|B_i\|_{L^{h/u_i}(\sigma_i)}^{(h-1)/u_i}.
+\]
+Use H\"older on $\nu_L$ with reciprocals $u_i/(h-1)$, applying
+the total mass bound for any remainder.
+\end{proof}
+
+In a network $N$ with all cycles of length at least $2r$, choose
+a shortest path $D$ of length $j$ recursively, concatenating in
+series and taking a child of least distance in parallel.
+At every parallel choice set aside the unchosen child $N_i$
+intact. The resulting family of networks has disjoint interiors
+outside $D$, each attached across an interval of $D$ of length $d_i$.
+Their distances $j_i$ and ranks $a_i$ satisfy, for $a=b(N)$,
+\begin{equation}\label{eq:children}
+        a=\sum_i(a_i+1),\qquad j_i\ge d_i,\quad
+                    j_i+d_i\ge2r,\quad j_i\ge r .
+\end{equation}
+Indeed each added child increases the rank by its rank plus one,
+and shortest paths across the same interval make a simple cycle.
+
+Assume $j\ge r$ and $j+d\ge2r$, with $d$ as in
+Lemma~\ref{lem:lambda}. Use $\Lambda_{j,d}$ for the interior of
+$D$, then apply the same construction recursively to $N_i$ with
+exterior length
+\begin{equation}\label{eq:reference}
+                       e_i=\min(d_i,j+d-d_i).
+\end{equation}
+Use $e_i=d_i$ at $d=\infty$. Then $j_i+e_i\ge2r$ by
+\eqref{eq:children}. When $d\ge r$, $e_i<r$ exactly if $d_i<r$,
+in which case $e_i=d_i$. Thus by recursion the kernels for
+$d\ge r$ share the same $\mu^2$ version.
+
+These operations are legitimate before multiplying any later
+weights. With endpoints of law $\lambda_d$ for $d\ge r$, adding
+$D$ gives $\WT_j$, and the interval endpoints have law $M_{d_i}$,
+absolutely continuous relative to $\lambda_{e_i}$. For $d<r$,
+adding $D$ to an exterior walk gives $\nu_{j+d}$, whose interval
+endpoints have law $F_{j+d-e_i,e_i}M_{e_i}$ by the shorter arc,
+again absolutely continuous relative to $\lambda_{e_i}$.
+Subsequent nonnegative factors do not create mass on null sets.
+
+For nonnegative weights on internal vertices with parameters
+$w_v\ge0$ summing to $s$, denote their product integrated against
+this interior kernel by $K_{N,d}$. Use finite weight norms.
+\begin{lemma}\label{lem:network}
+If $a+1+s\le h$, then
+\begin{align}
+ \|K_{N,d}\|_{L^{h/(a+1+s)}(M_d)}
+ &\le C^{a+1}\prod_v\|g_v\|_{h/w_v}
+                    &&(d<\infty),\label{eq:net}\\
+ \|K_{N,\infty}\|_{L^{p/(a+1+s)}(\mu^2)}
+ &\le C^a\mathfrak m(P)^{(h-a-s)/(hp)}
+                   \prod_v\|g_v\|_{h/w_v}.\label{eq:opennet}
+\end{align}
+In particular the unweighted interior kernel is finite
+$\lambda_d$-almost everywhere.
+\end{lemma}
+\begin{proof}
+Induct on the size of the expression. For finite $d$ test against
+a nonnegative endpoint function with parameter $h-a-1-s$ on $M_d$.
+After adjoining the exterior walk the resulting integral is on
+$\nu_{j+d}$. Use Lemma~\ref{lem:cycle} with the endpoint test,
+the internal weights along $D$ and the factors $K_{N_i,e_i}$
+of parameters $a_i+1+s_i$, with $s_i$ their internal weight sums.
+All parameters sum to $h-1$. The complement of each chosen arc
+has length at least $r$. Apply \eqref{eq:net} on the smaller
+expressions, and use $1+\sum_i(a_i+1)=a+1$ and duality.
+For a single path there are no children, so this starts the induction.
+
+For $d=\infty$, use the open walk $\WT_j$. Its interval endpoint
+laws are $M_{d_i}$. The weights and child parameters sum to $a+s$
+and cost the factor $C^a$ times their norms by \eqref{eq:net}
+on the children. The remaining H\"older factor for the terminal
+test $A$ is
+\[
+ \|A\|_{L^{h/(h-a-s)}(M_j)}
+  \le \mathfrak m(P)^{(h-a-s)/(hp)}
+          \|A\|_{L^{p/(h-a-s)}(\mu^2)}
+\]
+by the $L^p$ bound on $f_j$. Duality gives \eqref{eq:opennet}.
+The dual tests at exponent infinity can be taken bounded. For
+$d<r$ use \eqref{eq:net} with weights one for finiteness. For
+$d\ge r$ use the common version and \eqref{eq:opennet}.
+\end{proof}
+
+\section{Construction and independence of the ear order}
+
+\begin{lemma}[Choice of an external edge]\label{lem:structure}
+In a simple $2$-connected graph with at least three vertices and
+no $K_4$ minor, deleting any specified edge leaves a series-parallel
+network with the endpoints of that edge as terminals.
+\end{lemma}
+\begin{proof}
+This is a standard reduction, related to \cite[Theorems~1--2 and Corollary~4]{Duffin}.
+We include the argument. First there is a vertex of degree two away
+from the specified ends. Use induction starting with a triangle.
+A $3$-connected graph has a $K_4$ minor. Indeed deleting one vertex
+leaves a graph of minimum degree at least two, hence a cycle.
+The component off the cycle containing the deleted vertex in the
+original graph has at least three neighbours on the cycle by
+$3$-connectivity. Contract the component to one vertex and shorten each of the
+three arcs between consecutive chosen neighbours to a single edge.
+The three neighbours remain distinct and give a triangle.
+
+Otherwise take a separating pair $a,b$. Of the components remaining
+after their deletion choose one containing neither end of the specified
+edge outside the pair. This is possible since the ends are adjacent.
+Every such component meets both $a,b$ by edges. Keep the chosen
+component, the pair and the edge $ab$, adding the edge if necessary.
+This smaller graph is a minor, using a path via another component.
+It remains $2$-connected because after any single deletion a detour
+through the outside can be replaced by the edge $ab$ or by a single
+surviving endpoint. Induction with specified edge $ab$ finds the
+required vertex, whose degree is unchanged in the original graph.
+
+Suppress this degree-two vertex and keep only one edge between its
+neighbours. This is a minor and preserves $2$-connectivity down to
+the final edge, since any path through the removed vertex can use
+the new edge. Reverse the steps, keeping the specified edge throughout.
+Each step subdivides a different edge or adds a two-edge path parallel
+to an existing edge. The first added path is parallel to the specified
+edge, and any subsequent path parallel to it is put in parallel
+with the remaining network. All other steps substitute a series or
+parallel network at a leaf edge of that network.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:construction}]
+Induct on $b=b(H)$. At rank zero the usual stationary tree walks
+and products suffice. Choose a root in each tree and make conditionally
+independent transitions to children given parents. Reversibility
+makes the choice of root immaterial, and all vertex marginals are
+$\mu$, giving \eqref{eq:weight} by H\"older. For $b>0$ treat all
+$2$-connected graphs of rank $b$ first, assuming all the assertions
+at lower rank.
+
+\paragraph{Deleting an ear.}
+There is an ear. Keep an edge and apply Lemma~\ref{lem:structure}
+to the graph with that edge specified, giving a network on deletion
+of the edge. An innermost parallel composition joins two
+paths, the longer of which has length at least $r$ by the girth
+bound. It is an ear. If there is no parallel composition, the graph
+is a cycle and we can use the path complementary to the kept edge.
+This also lets us avoid any one prescribed vertex as an internal
+vertex of the ear, by keeping an incident edge. A terminal of the
+whole expression cannot be an internal vertex of a subexpression.
+
+Take any ear of length $j$ with terminals $x,y$.
+Then $H'$ is a series-parallel network between $x,y$. Indeed
+suppress the ear to a single edge and merge a duplicate if present.
+This gives a minor, still $2$-connected when it has at least three
+vertices. A route after a single vertex deletion can replace the
+suppressed interior by the edge, or omit a detour if an endpoint
+was deleted. Apply Lemma~\ref{lem:structure} with the new edge
+specified, retaining the old copy in parallel if it existed.
+For the two-vertex case $H'$ is just one edge.
+The new rank is $b-1$ and the terminal distance is $d$, which
+may be less than $r$.
+
+Choose a shortest path of length $d$ in this expression by the
+rule of Section~\ref{sec:network}. By induction $\eta_{H'}$
+can be built from $\WT_d$ by attaching the unchosen networks on
+its intervals. Each such network uses the interval length for
+its exterior parameter. To verify this, insert their shortest
+paths first and then the paths of their children in the same way.
+Each insertion is an ear in the graph reached at that step,
+has length at least $r$, and has length at least that of the
+parent interval. All these graphs have rank at most $b-1$.
+Adding such a path cannot shorten distances between old vertices,
+since it can be replaced by the parent interval. Within a new
+path of length $j'$ with old endpoint distance $d'$, the endpoints
+of a segment of length $l$ have distance
+$\min(l,j'+d'-l)$ at insertion. Indeed the only alternative to
+the segment must leave via one end of the path and return at the
+other. This is precisely \eqref{eq:reference}. Thus induction
+gives the asserted representation and justifies the versions.
+
+Give the vertices of $H'$ weights with total parameter $s'$ and
+$b+s'\le h$. For the resulting weighted projection $\tau$ on $x,y$
+we have
+\begin{equation}\label{eq:old}
+       \tau\ll M_d,\qquad
+       \left\|\frac{d\tau}{dM_d}\right\|_{h/(b-1+s')}
+           \le C^{b-1}\prod_{v\in V(H')}\|g_v\|_{h/w_v}.
+\end{equation}
+Indeed, on $\WT_d$ the interval endpoint laws are the corresponding
+walk laws. Multiply their network factors using \eqref{eq:net},
+the vertex weights on the path and H\"older. The total parameter
+used is $b-1+s'$. Conditional expectation at the endpoints gives
+the same bound. In particular $M_d\ll\lambda_d$ suffices to use
+\eqref{eq:attach}. For the ear with internal weight sum $s_E$
+use \eqref{eq:net} for a single path. Since
+$(b-1+s')+(1+s_E)\le h$, H\"older with \eqref{eq:old} proves
+\eqref{eq:weight} for this construction whenever the total weight
+condition holds. Taking any one weight to be the indicator of a
+$\mu$-null set proves the marginal assertion.
+
+\paragraph{Comparing different ears.}
+For a cycle any ear gives $\nu_L$ by Lemma~\ref{lem:lambda}.
+Otherwise in a $2$-connected graph extend the ear through vertices
+of degree two until both endpoints have degree at least three.
+The resulting maximal path has distinct endpoints, since otherwise
+there would be a cut vertex or the entire graph would be a cycle.
+It is still an ear, as any cycle through an interior edge must
+follow the path to both ends.
+
+Removing just the old ear leaves the graph obtained by removing
+this maximal ear and restoring the two end segments as pendant
+paths. These remaining graphs have rank $b-1$. By induction the
+end segments use ordinary walks. Lemma~\ref{lem:split}, together
+with \eqref{eq:old} for the maximal ear, shows that the two choices
+give the same final measure. Thus we may compare two distinct
+maximal ears $E,F$. They have disjoint interiors and edges,
+but may share endpoints. Let $G$ remain after removing both.
+
+If $G$ is connected, add the two ears in either order. The first
+addition uses induction, while the second uses the construction
+above. Adding the first ear cannot change a distance less than $r$
+between old vertices or produce a new one, since its full length
+would be required. If the distance remains at least $r$ the
+reference is always the same $\mu^2$. Hence for each ear the
+same version used when it is first can be used when it is second.
+The endpoints under $\eta_G$ admit those versions by the
+lower-rank construction. Multiplying by the first kernel does
+not charge an old null set. In both orders the measure is
+$\eta_G$ times the two kernels on their separate interiors.
+
+If $G$ is disconnected it has exactly two components and both ears
+join them, since adding either one connects the graph. Adding $E$
+alone joins the components by a bridge path of length at least $r$.
+The inductive cut-vertex rule then gives both component measures
+multiplied by $\Lambda_{j_E,\infty}$, with $j_E$ the length of $E$.
+Indeed the joint endpoint law of an ordinary walk of this length has
+a density against $\mu^2$, and the two component projections are
+separately absolutely continuous against $\mu$. When $F$ is added,
+the previous distance between its ends is at least $r$, since the
+whole of $E$ must be traversed. Hence its kernel too is the version
+for independent endpoints. Again the two kernels can be multiplied
+in either order, including when some endpoints coincide.
+
+\paragraph{Blocks and cut vertices.}
+Every connected graph can be split recursively at cut vertices
+into maximal $2$-connected blocks and individual bridges. Indeed
+a $2$-connected subgraph cannot cross such a split and cycles stay
+on a single side. Take the measures already constructed for all
+these pieces, using the rank-$b$ case just proved if necessary.
+If a piece $B$ has only the root $v$ in common with the rest,
+integrate its other labels with weights, omitting the weight at
+$v$, and denote the density of the resulting root measure by $R_B$
+relative to $\mu$. For $u=b(B)+\sum_{z\in V(B)\setminus\{v\}}w_z$,
+testing at $v$ with parameter $h-u$ in \eqref{eq:weight} gives
+\[
+           \|R_B\|_{h/u}\le
+            C^{b(B)}\prod_{z\in V(B)\setminus\{v\}}\|g_z\|_{h/w_z}.
+\]
+This includes the endpoints $u=0,h$. Use $R_Bg_v$ as a weight
+on the remaining part with parameter $u+w_v$, by H\"older.
+Since ranks add, \eqref{eq:weight}, finiteness and the one-point
+absolute continuity are preserved at every join.
+
+When three pieces meet at the same vertex they simply use the
+product of three disintegration kernels there. For two attachments
+at distinct vertices of a central piece, either order gives the
+measure on that piece times the two kernels at the respective
+vertices. In fact to disintegrate the result after the first
+attachment at the second vertex, disintegrate the central measure
+there and multiply by the first kernel. The one-point absolute
+continuity just proved makes this independent of exceptional sets.
+These two associative operations allow any terminal block to be
+attached last, then induction on the number of blocks proves
+order independence.
+
+Any ear of the original graph belongs to one block together with
+an alternative path between its ends, since their union is a
+cycle. Other blocks attach only outside the interior of the ear
+and cannot shorten the endpoint distance after deletion. Thus
+the ear rule proved for that block persists after the other
+pieces are joined. More explicitly, its deletion leaves the
+measure of the remaining part of that block multiplied by the
+external disintegration kernels. This holds even if the remaining
+part splits into several blocks, by the cut-vertex rule at lower
+rank. None of these factors changes the absolute continuity of the
+old endpoint projection against $M_d$. The ear can therefore be
+restored last. This proves the rules at rank $b$ for all connected
+graphs, and products give the result for all graphs. The recursive
+rules now also force uniqueness since each step reduces the graph.
+
+If $M_1=W\mu^2$, each $M_d$ for positive $d$ is absolutely
+continuous relative to $\mu^2$. The path kernel is then exactly
+the integrated edge product on its interior, with both endpoints
+fixed, for the needed reference almost every pair. Tonelli verifies
+the rules with the ordinary edge-product measures.
+For the stated theta graph the rank is $h$ and the cycles have
+length $2r$. A $K_4$ minor would require four vertices of degree
+at least three, by taking the median of the three attachment
+vertices within a tree in each branch set to obtain a subdivision
+of $K_4$. The theta graph has at most two such vertices.
+Start with one path and add the other $h$ as ears between its
+ends. Each contributes $f_r$, giving mass $\mathfrak m(P)$.
+\end{proof}
+
+\section{Compatibility over induced subgraphs}\label{sec:family}
+
+We give the argument for finite measures explicitly. Our proof
+follows the sequential construction and complement-graph argument
+in \cite[\S5.4, Lemma~5.11 and Theorem~1.2]{KLS}.
+The calculation on $K_{2,a}$ below supplies the comparison of the
+two orders in \cite[Remark~5.12]{KLS} directly from \eqref{eq:setup}.
+
+\begin{lemma}\label{lem:biclique}
+If $M_2=f_2\mu^2$ with $f_2\in L^a$ for an integer $a\ge2$,
+then the $a$-leaf law has an $L^2$ density.
+On $K_{2,a}$ the following two measures agree.
+\begin{enumerate}
+\item Give the two vertices of the first part independent labels.
+At each of the $a$ other vertices use the two-step walk disintegrated
+relative to $\mu^2$ on the shared endpoints.
+\item Give the $a$ vertices independent labels, and at each of the
+other two use the disintegration of the star walk at its leaves
+relative to $\mu^a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a bounded real function $\phi$ weight the stationary centre of
+the star by $\phi$. Let $E_n$ be conditional expectation on refining
+finite partitions generating the sigma-field modulo null sets, with
+positive cell masses. Let $K_n$ be the bounded density of $E_nP$.
+It is bounded since averaging the starting point on a cell of mass
+$u$ gives an output dominated by $\mu/u$. Define
+\[
+ T_{n,\phi}(z)=\int \phi(x)\prod_{i=1}^a K_n(x,z_i)\dd\mu(x).
+\]
+For $n,m$ the inner product of $T_{n,\phi},T_{m,\phi}$ is
+\[
+       \int\phi(x)\phi(y)(E_nP^2E_m)(x,y)^a\dd\mu^2,
+\]
+using the kernel of the displayed operator. These kernels are
+averages of $f_2$ in the two variables and converge in $L^a$ as
+$n,m\to\infty$. Thus $T_{n,\phi}$ is Cauchy in $L^2$.
+On boxes its limit integrates the weighted star law, since each
+$E_nP$ applied to an indicator converges in $L^2$ to $P$ on that
+indicator and stays bounded by one. Write the limiting density
+as $T_\phi$. In particular $T_1$ proves the first assertion.
+
+For bounded real tests $\phi,\psi$ on the two centres and
+$|g_i|\le1$ on the $a$ common leaves,
+\begin{align*}
+ \int T_{n,\phi}T_{n,\psi}\prod_i g_i\dd\mu^a
+  &=\int\phi(x)\psi(y)
+      \prod_i(E_n P D_{g_i}P E_n)(x,y)\dd\mu^2.
+\end{align*}
+Each $P D_{g_i}P$ has a kernel bounded in modulus by $f_2$,
+by the two-step walk law. Its cell averages converge in $L^a$,
+so the products on the right converge in $L^1$ by H\"older.
+The corresponding left products converge by $L^2$ convergence.
+The two limits are the tests of the second and first measures,
+respectively. Both are finite by taking the tests one, and boxes
+determine them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:family}]
+Necessity follows from the star at a vertex of maximum degree.
+The graph is triangle-free, so this star is induced. Its law is
+forced by gluing edges at the centre. The leaves are independent
+in their own induced subgraph, so projection must give absolute
+continuity against the product law.
+
+Assume now the stated leaf condition. It holds for fewer leaves
+by projection. For each $k\le\Delta$ we can attach a centre at
+$k$ specified labels using the disintegration of the $k$-edge
+star relative to $\mu^k$ at the leaves. Take $\mu$ at $k=0$.
+These are finite measures for almost every choice of the $k$
+labels and the star may be disintegrated because its leaf law is
+absolutely continuous.
+
+Construct measures for all induced subgraphs by induction on
+their order. For an ordering of their vertices, append each
+vertex by the star kernel given its earlier neighbours.
+For the final step the earlier graph has a compatible finite
+family by induction. The neighbour set of the last vertex is
+independent, so its earlier projection is absolutely continuous
+relative to the product law. This justifies the kernel version
+at the last step. The result is initially allowed to have infinite
+mass. For each fixed last vertex it is independent of the preceding
+order.
+
+If two possible last vertices are nonadjacent, put them last in
+either order. Both star kernels depend only on the shared earlier
+labels, and their product is unchanged by exchange. Thus all last
+choices agree when the complement is connected. Otherwise all edges
+between distinct components of the complement are present.
+Triangle-freeness forces exactly two such components with no
+edges of the original graph inside either, giving a complete
+bipartite graph. In this case we need only compare the orders
+starting with one entire side or the other, since last choices
+on any one side agree. For a star, comparison follows from the
+definition of the star kernel. For other complete bipartite
+graphs we must have $K_{2,a}$ up to exchanging sides. Indeed
+$K_{3,3}$ has a $K_4$ minor by contracting two disjoint edges.
+Here $a\ge2$ gives a four-cycle, so $r=2$, and the rank
+$a-1\le h$ gives $f_2\in L^a$. Apply Lemma~\ref{lem:biclique}.
+This proves order independence in all cases.
+
+Projection onto a proper induced subset is absolutely continuous
+relative to its assigned measure, by taking that subset first.
+For two proper sets covering the current graph with no edges
+between their differences, list the intersection first, then the
+two differences in succession. Each group of kernels for a
+difference uses only that difference and the intersection.
+It is the disintegration for the corresponding smaller graph
+by the induction hypothesis and by the sequential formula with
+the intersection first. Their product gives the gluing rule,
+also as an identity of nonnegative integrals before finiteness
+is proved. The same rule when one set contains the other is
+automatic.
+
+We check at this inductive stage that the measure just obtained
+is $\eta_H$ for the current graph $H$. The vertex and edge cases
+are direct. Products for components and joins at cut vertices
+follow from gluing and agree with Theorem~\ref{th:construction}.
+For a simple cycle, split into two arcs of lengths at least $r$
+with nonadjacent endpoints. Both induced paths have their ordinary
+stationary walk laws, by joining edges at a vertex. The gluing
+rule yields $\nu_L$.
+
+For any remaining $2$-connected graph choose an ear. If its ends
+are nonadjacent the ear vertices induce a path, and their measure
+for that path disintegrates using $\mu^2$ at the endpoints.
+The projection from the remainder is absolutely continuous relative
+to $\mu^2$ by induction. In fact $M_2\ll\mu^2$ by the leaf
+assumption and reversibility, since $\Delta\ge2$. Thus $M_d\ll\mu^2$
+for the distance $d\ge2$ in the remainder. The formula defining
+$\Lambda_{j,d}$ is the independent-endpoint version on this support,
+by the same construction at $d=\infty$ and absolute continuity.
+When the ends are adjacent, the ear and that edge induce a cycle
+of length $j+1\ge2r$. It is a proper induced subgraph here.
+Its disintegration over the shared edge of law $M_1$ is
+$\Lambda_{j,1}$ by Lemma~\ref{lem:lambda}.
+In either case the remainder is induced on its own vertices
+and has the measure already constructed by induction. Gluing
+amounts precisely to \eqref{eq:attach}. This proves equality and
+finiteness and completes the inductive step. Every compatible family
+is forced to use the same star kernels at each sequential addition,
+by gluing the earlier graph and the induced star with independent
+leaves. Hence the family is unique.
+\end{proof}
+
+For $r=2$ and $\Delta\le h+1$ the leaf condition is automatic
+by Lemma~\ref{lem:biclique} for $\Delta\ge2$, and directly for
+smaller degrees. This includes $2$-connected graphs, since deleting
+a vertex leaves a connected graph and hence $\Delta\le b(H)+1$.
+
+\begin{example}\label{ex:singular}
+Consider independent fair signs $x_i$ on the infinite product,
+$i\ge1$. At each step multiply each $x_i$ by an independent sign
+of mean $b_i=(i+1)^{-1/4}$. This is reversible. The coordinate
+bias after two steps is $a_i=b_i^2$, the type of sign convolution
+used by Schachermayer \cite[\S3]{Sch}. For $r\ge3$ the densities
+on finite sets of initial coordinates of the $r$-step pair are
+\[
+                   \prod_{i\le n}(1+b_i^r x_i y_i).
+\]
+They have uniformly bounded moments of any fixed finite order
+$p\ge2$, since each factor has $p$-th moment $1+O_p(b_i^{2r})$
+under independent endpoints and $\sum_i b_i^{2r}<\infty$.
+The density martingale therefore gives an $L^p$ density for
+the full $r$-step law, by agreement on cylinder sets.
+But $M_2$ is singular. The statistic
+$\sum_{i\le n}a_i x_i y_i/\sum_{i\le n}a_i^2$ has mean one
+under $M_2$ and zero under $\mu^2$, with variance at most
+$1/\sum_{i\le n}a_i^2$ under either. On a subsequence with
+denominator at least the square of the subsequence index,
+Chebyshev and Borel--Cantelli give different almost sure limits.
+Thus for $r\ge3$ the graph measures can exist by
+Theorem~\ref{th:construction} while compatibility fails for every
+pattern in the class with a vertex of degree at least two.
+\end{example}
+
+\section{Convergence with bounded product tests}
+
+Assume first $P_n\to P$ strongly and
+$\mathfrak m(P_n)\to\mathfrak m(P)$. We keep $h\ge1$ real for
+this direction. Then
+\begin{equation}\label{eq:convergence}
+              \|f_{r,n}-f_r\|_p\to0,\qquad
+                 \|P_n-P\|_{\Sch_{2r}}\to0 .
+\end{equation}
+Indeed products of contractions converge strongly for fixed length,
+so the $r$-step laws converge on rectangles. Boundedness in $L^p$
+and density of rectangle simple functions in $L^{p'}$, $p'=p/(p-1)$,
+give weak $L^p$ convergence. Uniform convexity and convergence of
+norms give the first limit. For the second, take a finite-rank
+orthogonal projection $T$ and $R=I-T$. Then
+\[
+ \|P_nR\|_{\Sch_{2r}}^{2r}
+        =\Tr((RP_n^2R)^r)
+        \le\Tr(RP_n^{2r}R)=\|P_n^r R\|_{\HS}^2 .
+\]
+For the inequality use scalar Jensen for the spectral measure of
+$P_n^2$ at each unit eigenvector of its compression to the range
+of $R$, and sum. Since $P_n^r\to P^r$ in Hilbert--Schmidt norm
+by the first limit, the upper limit of the last term can be made
+arbitrarily small by taking $T$ along the spectral truncations of $P$.
+The part $(P_n-P)T$ tends to zero in $\Sch_{2r}$ by strong convergence
+and fixed finite rank. This proves \eqref{eq:convergence}.
+
+\subsection{Approximations for different endpoint measures}
+
+\begin{lemma}\label{lem:approx}
+Suppose $j\ge r$, $1\le d<\infty$, $j+d\ge2r$.
+For each internal position $i$ of a path of length $j$ let
+$g_{i,n}$ be real, bounded in modulus by one, converging weak-star
+in $L^\infty(\mu)$ to $g_i$, that is, tested against every fixed
+$L^1(\mu)$ function. Define
+\[
+  B_n(x,y)=\int\prod_{i=1}^{j-1}g_{i,n}(X_i)
+                             \dd\Lambda_{j,d,n}(x,y)
+\]
+and $B$ similarly using $P,g_i$. Under \eqref{eq:convergence},
+for each $\eps>0$ there is a single bounded rectangle simple
+function $A$ on $\Om^2$ with
+\begin{equation}\label{eq:common}
+ \|B-A\|_{L^h(M_d)}
+       +\limsup_n\|B_n-A\|_{L^h(M_{d,n})}<\eps.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the density $D_n(z,y)$ on the last $r$ steps, using
+only tests at the internal labels of those steps. This is the
+kernel of a product of $r$ copies of $P_n$ with the corresponding
+multiplication operators between them. It converges in $L^2(\mu^2)$
+to the analogous $D$. First replace each $P_n$ by $P$, at small
+Hilbert--Schmidt cost by Section~\ref{sec:ear} and
+\eqref{eq:convergence}. Next replace each $P$ by one fixed
+finite-rank approximation in $\Sch_{2r}$ with arbitrarily small
+uniform error in the product. For finite rank the varying tests
+enter only through finitely many entries
+$\int u g_{i,n}v\dd\mu$ with fixed $u,v\in L^2$.
+These converge since $uv\in L^1$. Also $|D_n|\le f_{r,n}$, so
+uniform integrability of the $p$-th powers gives $D_n\to D$ in $L^p$.
+
+Choose a bounded rectangle simple function $D_0$ close to $D$ in
+$L^p$. Replacing $D_n$ by $D_0$ in the computation of $B_n$ has
+error in $L^h(M_{d,n})$ at most
+\[
+                   \|D_n-D_0\|_p\,\|f_{d+j-r,n}\|_p^{1/h}.
+\]
+Use conditional Jensen on the first $j-r$ steps and integrate
+the $h$-th power as in Lemma~\ref{lem:lambda}.
+The second factor is uniformly bounded. The limit admits the same
+estimate. When $j=r$ this already proves the claim.
+
+For the remaining steps each term after the replacement is a fixed
+bounded function of $y$ times a bounded function of $x$ obtained
+by applying the first $j-r$ steps and the intervening tests,
+including the test at $z$. Work back from the fixed rectangle
+factor at $z$. If bounded $u_n$ converge in $L^2$ to $u$, then
+$g_{i,n}u_n$ converge weakly in $L^2$ to $g_i u$ by the weak-star
+assumption and Cauchy--Schwarz. Thus
+\[
+                     P_n(g_{i,n}u_n)\longrightarrow P(g_i u)
+                                      \quad\text{in }L^2
+\]
+by operator norm convergence and compactness of $P$. The results
+stay uniformly bounded by the Markov property. Iterating gives
+convergence of the functions of $x$ in every finite $L^h(\mu)$.
+Approximate their limits by fixed bounded simple functions.
+All $M_{d,n}$ and $M_d$ have first marginal $\mu$, so these errors
+are small with respect to the indicated references as well.
+This proves \eqref{eq:common} without subtracting functions defined
+only up to different null sets.
+\end{proof}
+
+\subsection{Returning to an entire graph}
+
+\begin{lemma}\label{lem:product}
+Assume \eqref{eq:convergence}. For each $H\in\mathcal G_{r,h}$
+and all vertex tests of modulus at most one converging weak-star
+as above,
+\begin{equation}\label{eq:weakstar}
+            \int\prod_v g_{v,n}\dd\eta_{H,n}
+                     \longrightarrow \int\prod_v g_v\dd\eta_H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use induction on vertex count. The one-point case is immediate.
+Components multiply. If the connected graph has a leaf, integrate
+it to give $P_n g_{{\rm leaf},n}$ at the parent. This converges in
+$L^2(\mu)$ to the corresponding limit by the compactness argument
+in Lemma~\ref{lem:approx} and stays bounded by one.
+It can be replaced by that fixed limit with vanishing error.
+Indeed the parent marginal in the smaller graph converges on
+every measurable set by induction and is uniformly absolutely
+continuous relative to $\mu$. For the latter fact, if it failed
+we could take a subsequence and sets $A_k$ of measures at most
+$2^{-k}$ with corresponding marginal masses at least a fixed
+positive constant. Each fixed union $\bigcup_{k\ge l}A_k$ would
+then have limit marginal mass at least that constant, impossible
+by absolute continuity as $l\to\infty$. Total masses are bounded,
+so this proves the replacement assertion by splitting at a small
+fixed error level. Multiplying the parent test by a fixed bounded
+function preserves weak-star convergence. Induction applies.
+
+If there is no leaf, take the whole graph when $2$-connected or
+a terminal block $B$ meeting the rest at one cut vertex $z$.
+Such a terminal block cannot be a bridge since there are no leaves.
+Choose an ear in $B$ avoiding $z$ internally as in the construction.
+Let its length be $j$, with old distance $d$ in the graph $H'$
+after deletion. For $b=b(H)$ the unweighted projection $\tau_n$
+of $\eta_{H',n}$ to its endpoints satisfies
+\begin{equation}\label{eq:earbound}
+   \tau_n\ll M_{d,n},\qquad
+    \left\|\frac{d\tau_n}{d M_{d,n}}\right\|_{h/(b-1)}
+                     \le C_n^{b-1},\qquad
+                 C_n=\mathfrak m(P_n)^{1/h}.
+\end{equation}
+For the whole block this is \eqref{eq:old}. When there is an
+exterior part its effect after integration is a weight at $z$
+of parameter $b-b(B)$ and norm at most $C_n^{b-b(B)}$ by the
+root estimate in the construction. Use \eqref{eq:old} with this
+weight on $B$ after deleting the ear. The same bound holds at
+the limit.
+
+Apply Lemma~\ref{lem:approx} to the integral on the ear.
+The remaining tests have modulus at most one, so
+\eqref{eq:earbound} and $(b-1)/h+1/h\le1$ control the two
+replacement errors by constants times the errors in
+\eqref{eq:common}. With a fixed rectangle simple function on
+the endpoints the integral reduces to a finite sum on $H'$,
+multiplying endpoint tests by fixed bounded functions. Induction
+applies termwise and then the approximation error can tend to
+zero. This proves \eqref{eq:weakstar}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+Condition 1 gives \eqref{eq:convergence}. If condition 5 failed,
+choose a sequence of tests witnessing a discrepancy bounded away
+from zero on a subsequence. The unit ball of $L^\infty$ is
+sequentially compact in the weak-star topology here, by separability
+of $L^1$ on a standard Borel probability space and weak-star
+compactness. Pass to a further common subsequence at the finitely
+many vertices. Apply Lemma~\ref{lem:product} to $P_n$ and again
+to the constant sequence $P$. The two integrals have the same limit,
+a contradiction. This works also for real $h$.
+
+For integral $h$, condition 5 implies 4 by indicators and 4 implies
+3 by the three indicated graphs. An edge test gives weak operator
+convergence by approximation with simple functions and contraction.
+The two-edge path with the same test set $A$ at the two ends
+gives convergence of $\|P_n\one_A\|_2^2$ to $\|P\one_A\|_2^2$.
+Thus one has strong convergence on indicators and hence on $L^2$.
+The theta graph gives the moment convergence, proving 1.
+
+Finally \eqref{eq:convergence} implies cut convergence by operator
+norm convergence. Conversely for bounded real $g$, layer
+integration on positive and negative parts gives
+$\|(P_n-P)g\|_1\le4\|P_n-P\|_{\cut}\|g\|_\infty$.
+The $L^\infty$ bound $2\|g\|_\infty$ then gives strong $L^2$
+convergence on bounded functions and by approximation on all
+inputs. This proves the equivalence with condition 2.
+\end{proof}
+
+\section*{Scope and origin}
+
+The convergence is uniform over vertex tests for each fixed graph.
+It does not assert total variation convergence, a common rate for
+all patterns or a statement after optimizing the labels over
+different spaces. Compatibility here always refers to the finite
+family in Section~1.
+
+The long-path kernels, comparison of ear orders and convergence
+argument arose in the original AI investigation. The explicit
+complete bipartite calculation was developed in its internal checks.
+This version integrates that calculation into the sequential proof
+of the family criterion. The structural reduction and the idea of
+testing a network on its shorter reference arc are shared with
+\emph{Theta graph bounds and moments of reversible walks}, version
+1.0.0, Section~2. The sign example uses the same construction as
+\emph{Star densities and cycle measures for reversible Markov chains},
+version 1.0.0, Section~5. No result in those manuscripts is needed
+as an input here. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{Duffin}
+R. J. Duffin, \emph{Topology of series-parallel networks},
+J. Math. Anal. Appl. \textbf{10} (1965), 303--318.
+\href{https://www.sciencedirect.com/science/article/pii/0022247X65901253}{Journal article},
+Theorems~1--2 and Corollary~4.
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(2023), p.~9, \S\S2.2--2.3, pp.~11--14, \S5.4, pp.~34--36,
+and Corollaries~6.16--6.17, p.~54.
+
+\bibitem{Sch}
+W. Schachermayer, \emph{Some remarks on integral operators and
+equimeasurable sets}, Lecture Notes in Math. \textbf{1206} (1986),
+242--258. \href{https://www.mat.univie.ac.at/~schachermayer/pubs/preprnts/30.pdf}{Author's copy},
+\S3, pp.~254--256.
+\end{thebibliography}
+\end{document}

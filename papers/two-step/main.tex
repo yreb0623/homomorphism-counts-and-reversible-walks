@@ -1,0 +1,1010 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting subdivisions from a two-step transition density},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\op}{op}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\Om}{\Omega}
+\newcommand{\cut}{\square}
+\newcommand{\Cp}{\mathcal C}
+\title{Counting subdivisions from\\ a two-step transition density}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Replace each edge of a loopless multigraph by a path of length
+at least two. How integrable must the two-step density of a
+reversible Markov chain be to give the resulting graph a finite
+homomorphism density? We give an exact criterion, including its
+endpoint, without a one-step density or a bipartiteness assumption.
+The criterion also gives recovery by refining partitions for
+integer exponents, for paths of length at least four, and for paths
+of length at least three at real exponents at least three. A sharp
+mixed-norm bound for integer row moments is useful in the last case.
+Forests always have count one. For a pattern containing a cycle
+and pairs of transitions with finite counts, a uniform finite
+moment bound on their two-step densities gives universal continuity
+in labelled cut norm exactly above the critical exponent and in
+the absence of a four-cycle. A uniform essential bound always
+suffices.
+\end{abstract}
+
+\section{Finiteness, approximation and counting}
+
+Consider a reversible Markov transition $P$ on a standard Borel
+probability space $(\Om,\mu)$. Its one-step law $\mu(dx)P(x,dy)$
+is symmetric and might be singular. Assume that the two-step law is
+absolutely continuous, writing
+\[
+ \mu(dx)P^2(x,dy)=Q(x,y)\dd\mu^2(x,y).
+\]
+The operator $P$ on $L^2(\mu)$ is a self-adjoint contraction.
+We also use $Q$ for the integral operator $P^2$. For $l\ge2$
+the $l$-step law has a symmetric density $f_l$ obtained by applying
+$P$ in one variable of $Q$ a further $l-2$ times. Both one-variable
+integrals of $f_l$ are one almost everywhere.
+
+Let $R$ be a finite loopless multigraph. Replace each edge $e$ by a
+path of length $l_e\ge2$, using distinct new internal vertices for
+all paths. Write $H$ for the resulting simple graph. Define
+\begin{equation}\label{eq:density}
+   F_H(P)=\prod_{e=uv\in E(R)} f_{l_e}(x_u,x_v),\qquad
+   t(H,P)=\int F_H(P)\dd\mu^{V(R)} .
+\end{equation}
+Versions do not matter since the factors are evaluated on pairs of
+distinct independent variables. For a one-step density $W$ this is
+the usual integral of $\prod_{uv\in E(H)}W(x_u,x_v)$, by Tonelli.
+When the integral is finite, take $F_H(P)$ as a density on the
+original labels and attach the internal labels of each path using
+its stationary walk conditioned on both endpoints, independently
+between paths given the original labels. This gives a finite measure
+$\eta_H(P)$ on all the labels. The endpoint law under this measure
+is absolutely continuous with respect to the corresponding walk
+endpoint law on every replaced edge, so the choices of conditional
+probability on null sets make no difference.
+
+A maximum-degree condition ignores the lengths of these paths.
+The estimates below use a budget of one at each original vertex for
+the reciprocal exponents in successive applications of H\"older.
+A longer path changes the allowed pairs of exponents. There is a
+further constraint on their order, since an estimate for an iterated
+norm may fail when the variables are interchanged. A reallocation
+around cycles gives a single order for the entire graph.
+
+\subsection{The threshold}
+
+For real $2\le p<\infty$ set
+\[
+ r=p/2,\qquad c_i=\frac1{2r^i}\quad(i=0,1,\ldots),\qquad
+ \psi_l(x,y)=\min\left\{x,y,\min_{0\le i\le l}(c_ix+c_{l-i}y)\right\}
+ \quad(x,y\ge0).
+\]
+These functions depend on $p$. In particular
+$\psi_1(x,y)=\min(x,y,x/2+y/p,x/p+y/2)$.
+
+\begin{theorem}\label{th:finite}
+Suppose $H$ contains a cycle. For $1\le p<\infty$, the following
+are equivalent.
+\begin{enumerate}
+\item On every standard Borel probability space, for every
+reversible transition with $Q\in L^p$,
+$t(H,P)<\infty$.
+\item $p\ge2$ and for all nonnegative weights on $V(R)$,
+\begin{equation}\label{eq:small}
+ \sum_{e=uv\in E(R)}\psi_{l_e}(x_u,x_v)\le\sum_{v\in V(R)}x_v .
+\end{equation}
+\item $p\ge2$ and for all nonnegative weights on $V(H)$,
+\begin{equation}\label{eq:large}
+ \sum_{uv\in E(H)}\psi_1(x_u,x_v)\le\sum_{v\in V(H)}x_v .
+\end{equation}
+\end{enumerate}
+Condition 1 can be restricted to one-step densities $W\ge1/4$
+without changing the answer. There is a least exponent $p_2(H)$
+satisfying the conditions, and all larger exponents work.
+\end{theorem}
+
+Indeed the inequalities are closed and become weaker as $p$ increases.
+Choosing $i=1$ on every path in \eqref{eq:small} shows that
+$p\ge\max(2,\Delta(R))$ suffices since $c_i,c_{l_e-i}\le1/p$.
+Formula~\eqref{eq:large} shows that the threshold is independent
+of the path presentation. For $p=\infty$ all path densities in
+\eqref{eq:density} are bounded. For forests the integral is always
+one by leaf elimination in $R$, since $R$ must itself be a forest
+without parallel edges.
+
+\begin{example}\label{ex:theta}
+If $R$ has two vertices joined by $k\ge2$ parallel edges, testing
+equal positive weights suffices by symmetry, concavity and homogeneity.
+Let
+\[
+             L_{2j}=2r^j,\qquad L_{2j+1}=\frac{4r^{j+1}}{r+1}
+             \quad(j\ge1).
+\]
+The minimum sum of the two coefficients in $\psi_l$ occurs at
+$i=\lfloor l/2\rfloor$, so $\psi_l(1,1)=2/L_l$.
+The test is $\sum_e 1/L_{l_e}\le1$.
+For three paths of length three the threshold is
+$(3+\sqrt{57})/4$.
+\end{example}
+
+\subsection{Two notions of approximation}
+
+For a finite partition into sets of positive measure, let $E$ be
+conditional expectation and put $P_E=EPE$, a transition with bounded
+density. For a sequence of such projections we assume $E_n\to I$
+strongly on $L^2$, which holds in particular for refining partitions
+generating the sigma-field modulo null sets. The two-step kernel of
+$P_E$ is the kernel of $EPEPE$ and can differ from $EQE$.
+
+\begin{theorem}\label{th:recover}
+Let $2\le p<\infty$ and assume \eqref{eq:small}.
+Suppose $P_n,P$ are reversible transitions on the same space,
+$P_n\to P$ strongly on $L^2$ and $Q_n\to Q$ in $L^p$.
+Then $F_H(P_n)\to F_H(P)$ in $L^1$. Moreover
+\begin{equation}\label{eq:uniform}
+ \sup_{|g_v|\le1}
+ \left|\int\prod_{v\in V(H)}g_v(x_v)
+                \dd\big(\eta_H(P_n)-\eta_H(P)\big)\right|\longrightarrow0
+\end{equation}
+for measurable real functions, including indicators of moving boxes.
+
+For a single $P$ with $Q\in L^p$ the same conclusions hold for
+$P_n=E_nPE_n$ whenever at least one of the following holds.
+\begin{enumerate}
+\item $p$ is an integer.
+\item All $l_e\ge4$.
+\item All $l_e\ge3$ and $p\ge3$.
+\end{enumerate}
+The last two assertions require no hypothesis on $\|Q_n\|_p$.
+\end{theorem}
+
+There is no claim of total variation convergence in \eqref{eq:uniform}.
+For two transitions on the same space use the labelled cut norm
+\[
+ \|P-U\|_{\cut}
+      =\sup_{A,B}|\langle\one_A,(P-U)\one_B\rangle|
+\]
+with measurable $A,B$. The next assertion allows the space to change
+from one pair to the next.
+
+\begin{theorem}\label{th:cut}
+Suppose $H$ contains a cycle and $1\le p\le\infty$.
+For all pairs $P_n,U_n$ with finite counts in \eqref{eq:density}
+and two-step densities uniformly bounded in $L^p$, consider
+\begin{equation}\label{eq:cut}
+ \|P_n-U_n\|_{\cut}\to0
+     \quad\Longrightarrow\quad
+ |t(H,P_n)-t(H,U_n)|\to0 .
+\end{equation}
+This implication holds universally exactly in the following cases.
+\[
+         p=\infty,\qquad\text{or}\qquad
+         p>p_2(H)\ \text{and }H\text{ has no four-cycle}.
+\]
+For $H$ without a four-cycle it also holds at $p=p_2(H)$ with
+the additional assumption that the $p$-th powers of the two-step
+densities are uniformly integrable. Every failure of the universal
+implication can be witnessed by individually bounded positive
+one-step densities compared with the constant one.
+\end{theorem}
+
+\paragraph{Comparison.}
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy \cite{KLS}, hereafter KLS,
+study densities and approximation for Markov spaces. Their
+two-leaf distribution is the two-step law by reversibility.
+For integer parameters the symmetry of complete bipartite counts
+in \cite[Theorem~6.10]{KLS} is related to the identity for stars
+in Section~\ref{sec:row}. Their Lemma~6.12 covers the integer
+two-leaf approximation used here for $p\ge2$ on exhausting partitions.
+Theorems~6.13 and~6.15 there apply to bipartitions with degree
+bounds on the two sides, for instance two and $p$. Here high-degree
+vertices can occur in both colour classes and the graph may even
+have an odd cycle. We give direct arguments and do not require
+a compatible family on all induced subgraphs.
+For one-step graphon bounds in $L^p$, compare the counting lemma
+of Borgs, Chayes, Cohn and Zhao \cite[Theorem~2.20]{BCCZ}, with
+$p$ above the maximum degree. The present hypotheses are on the
+two-step law. We do not address the general quotient topology in
+\cite[Problem~13]{KLS}.
+
+\section{Allocating exponents on a subdivided edge}
+
+Let $2\le p<\infty$. Associate to length $l\ge1$ the polygon
+\[
+ \Cp_l=\operatorname{conv}\left(
+      \{(1,0),(0,1)\}\cup\{(c_i,c_{l-i}):0\le i\le l\}\right).
+\]
+It can degenerate to a segment. For each edge assign a pair from
+its polygon to the two ends. Call this feasible if the sum at each
+vertex is at most one.
+
+\begin{lemma}\label{lem:equiv}
+Feasibility on $R$ with lengths $l_e$ is equivalent to
+\eqref{eq:small}. Feasibility on $H$ with lengths one is equivalent
+to \eqref{eq:large}, and the two feasibility tests agree.
+\end{lemma}
+\begin{proof}
+The achievable vectors of total assignments form a compact convex
+set. If it misses the set of vectors with all coordinates at most
+one, strict separation from this closed set gives nonnegative weights
+whose minimum on the achievable vectors is larger than the sum of
+the weights. The weights are nonnegative because the second set is
+unbounded below in each coordinate. The minimum splits over edges
+and is exactly the sum of the corresponding $\psi_l$.
+This proves each equivalence with its inequalities.
+
+Given capacity $x\in[0,1]$ at the left end of one edge, the largest
+capacity left over at its right end is
+\[
+ T(x)=\min\{rx,\ x+1/2-1/(2r),\ 1-(1-x)/r\}
+\]
+by the lower boundary of $\Cp_1$. This function is nondecreasing,
+so iterating it $l$ times gives the largest remaining capacity at
+the far end of a path with unit capacity at internal vertices.
+For $r=1$ this is the identity. Otherwise the possible interior
+breakpoints of the iterate are $c_0,\ldots,c_l$. In fact
+\[
+ T(c_i)=c_{i-1}\ (i\ge1),\quad
+ T(c_0)=1-c_1,\quad T(1-c_i)=1-c_{i+1}\ (i\ge0).
+\]
+Each new breakpoint can only be a preimage of $c_0$ or $c_1$,
+and $T^l(c_i)=1-c_{l-i}$ for $0\le i\le l$, with endpoints
+$T^l(0)=0$, $T^l(1)=1$. Here the power means iteration.
+The iterate is concave, so the lower boundary of $\Cp_l$ is exactly
+$1-T^l$. Thus the same two endpoint capacities admit the path
+or its single replacement pair, and internal vertices of distinct
+paths impose no further joint constraints.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Under \eqref{eq:small}, feasible assignments can be chosen along
+with an order of the vertices of $R$ such that on each edge
+the earlier endpoint receives the larger or equal amount.
+The edges assigned $(1,0)$ in this order form a forest. Adding
+any one other edge to that forest still gives a forest.
+\end{lemma}
+\begin{proof}
+Orient strict pairs from larger to smaller, leaving ties blank.
+Around a directed cycle, including one made of parallel edges,
+move the same amount on every edge from tail to head until the
+first tie. Symmetry and convexity of the polygons preserve membership,
+and vertex totals are unchanged. The number of strict pairs decreases,
+so the remaining directions admit a linear extension.
+
+Every edge with a zero amount uses one at its earlier endpoint,
+since only the two extreme pairs have a zero. An undirected cycle
+of these edges would use two units at its first vertex.
+In a component of the forest all but one vertex are already used
+as earlier endpoints of these edges and have no capacity left.
+An edge with positive amounts at both ends must therefore join
+distinct components.
+\end{proof}
+
+Write $a_e$ for the amount at the later endpoint and $b_e$ for that
+at the earlier endpoint, so $0\le a_e\le b_e$. For a function of two
+variables let $\|K\|_{s,t}$ be the $L^s$ norm in the first variable
+of its $L^t$ norm in the second. Using each factor $G_e$ with later
+variable first gives
+\begin{equation}\label{eq:holder}
+  \int\prod_e |G_e|\dd\mu^{V(R)}
+               \le\prod_e\|G_e\|_{1/a_e,1/b_e},
+       \qquad 1/0=\infty .
+\end{equation}
+Integrate in the chosen order with H\"older at each vertex.
+A two-variable factor leaves its inner norm at the later vertex,
+where the outer norm is taken. Use a constant one for any unused
+reciprocal exponent.
+
+\section{Mixed norms of walk densities}\label{sec:norms}
+
+Let $M=\|Q\|_p<\infty$ and $p'=p/(p-1)$. For bounded functions,
+\[
+ \|Pg\|_2^2=\langle g,Qg\rangle\le M\|g\|_{p'}^2,\qquad
+ \|Pg\|_p\le M^{1/2}\|g\|_2
+\]
+by H\"older and self-adjointness. By Jensen applied to $|g|^{u/2}$
+and approximation we have
+\begin{equation}\label{eq:improve}
+       \|Pg\|_{ur}\le M^{1/u}\|g\|_u\quad (2\le u<\infty).
+\end{equation}
+The same bound holds for $P_E$ by contractivity of $E$ on each space.
+
+\subsection{An estimate at one end}
+
+For $F\ge0$ define
+\[
+  D_P F(x)=\int F(y,z)P(x,dy)P(x,dz).
+\]
+The two leaves are independent conditional on $x$. Their joint law
+averaged over $x$ is $Q\mu^2$, so a null change in $F$ is harmless.
+Use $D_h$ for multiplication by $h$, with this different subscript
+denoting a function.
+
+\begin{lemma}\label{lem:row2}
+One has
+\begin{equation}\label{eq:diag}
+ \|D_P F\|_{r^2}\le M^{1/r}\|F\|_p,\qquad
+ D_P Q(x)=\int Q(x,y)^2\dd\mu(y)\quad\text{almost everywhere}.
+\end{equation}
+Consequently $\|Q\|_{2r^2,2}\le M^{(1+1/r)/2}$.
+\end{lemma}
+\begin{proof}
+For bounded $h\ge0$ the measure obtained by weighting the centre
+by $h$ has two-leaf density $B_h\le\|h\|_\infty Q$, the kernel
+of $P D_h P$. Then
+\begin{equation}\label{eq:tridentity}
+ \|B_h\|_2^2
+  =\int h(x)h(y)Q(x,y)^2\dd\mu^2
+  \le M^2\|h\|_{r'}^2 ,
+\end{equation}
+where $r'$ is conjugate to $r$, including $\infty$ for $r=1$.
+Indeed $P^2$ is Hilbert--Schmidt, so $P$ belongs to the Schatten
+class $\Sch_4$ by self-adjointness. Cyclic permutation in
+$\Tr\big((PD_hP)^2\big)$
+gives $\Tr(P^2D_hP^2D_h)$. This is the displayed integral.
+These trace calculations follow by spectral truncation of $P$.
+For two $\Sch_4$ operators the Hilbert--Schmidt norm of their
+product is bounded by the product of their $\Sch_4$ norms, by
+Cauchy--Schwarz applied to the trace of the product of the two
+positive squares. Bounded factors cost only their operator norms.
+
+By duality $\|D_P G\|_r\le M\|G\|_2$. Use
+$(D_P F)^r\le D_P(F^r)$ to obtain the first inequality.
+For the identity test against $h$. Then
+\[
+ \int h D_P Q\dd\mu=\int Q B_h\dd\mu^2
+     =\Tr(P^2 P D_h P)=\Tr(P^2 D_h P^2),
+\]
+which gives the desired row integral. Take $F=Q$ for the norm bound.
+\end{proof}
+
+\subsection{All required pairs}
+
+\begin{lemma}\label{lem:path}
+For $l\ge2$ the following mixed norms are bounded in terms of
+$l,p,M$ for the indicated index pairs.
+\begin{equation}\label{eq:pairs}
+       \|f_l\|_{2r^i,2r^j},\qquad i+j=l,\qquad
+       \text{either }i,j\ge1\text{ or }(i,j)=(l,0).
+\end{equation}
+For families with uniformly integrable $Q^p$, the tails
+$(f_l-B)_+$ tend uniformly to zero in each of these norms as
+$B\to\infty$. If $P_n\to P$ strongly on $L^2$ and $Q_n\to Q$
+in $L^p$, then $f_{l,n}\to f_l$ in the same mixed norms.
+\end{lemma}
+\begin{proof}
+For $i,j\ge1$, start with $Q$ in $L^p$ and apply $j-1$ steps
+in the inner variable and $i-1$ in the outer one.
+Each inner step uses \eqref{eq:improve} row by row, and for an outer
+step the row norm is bounded by the Markov average of the previous
+row norm by Minkowski. The actions commute and reversibility gives
+the required density. For $(l,0)$ use Lemma~\ref{lem:row2} and
+$l-2$ outer steps.
+
+Uniform integrability of $Q^p$ means its integrals on the sets
+$Q>B$ go uniformly to zero. It implies a common bound $M$ on the
+norms, which we use in all the estimates. For
+$A(x)=\int Q(x,y)^2\dd\mu(y)$, \eqref{eq:diag} gives
+\[
+           \|(A-B)_+\|_{r^2}
+                  \le M^{1/r}\|(Q-B)_+\|_p .
+\]
+Hence $A^{r^2}$ is uniformly integrable, by testing $A>2B$.
+The squared row norm of $(Q-B)_+$ is at most $A$ and tends to zero
+in $L^1$ uniformly since $p\ge2$. Splitting at a fixed large value
+of $A$ now gives a uniformly small $L^{r^2}$ norm of that squared
+row norm. Thus $Q$ admits uniform truncation in both starting norms.
+The walk steps preserve a pointwise upper bound $B$ on the truncated
+part, and the same norm estimates control the rest.
+This argument also works for varying probability spaces.
+
+For the convergence assertion, $L^p$ convergence gives uniform
+integrability of $Q_n^p$ and $L^2$ convergence. Using the preceding
+row bound for $Q_n,Q$, the squared row norm of their difference
+converges to zero in $L^{r^2}$ by uniform integrability.
+At every subsequent step the varying operators are uniformly
+bounded between the indicated mixed-norm spaces. On finite sums
+of rectangle indicators convergence holds because on each indicator
+the one-variable operators converge in $L^2$ and their values lie
+in $[0,1]$, hence converge in all finite norms. Such sums are dense
+in the finite mixed norms, by truncation and approximation in the
+larger ordinary exponent. This proves the assertion for all steps.
+\end{proof}
+
+\begin{lemma}\label{lem:polygon}
+For $l\ge2$ and $(a,b)\in\Cp_l$ with $a\le b$, the norm
+$\|f_l\|_{1/a,1/b}$ is bounded in terms of $l,p,M$.
+If $a>0$, the tail and convergence conclusions of
+Lemma~\ref{lem:path} hold there as well.
+\end{lemma}
+\begin{proof}
+On the half-polygon $a\le b$ it is enough by mixed H\"older
+interpolation to treat original vertices and the diagonal.
+The point $(0,1)$ uses $\|f_l\|_{\infty,1}=1$. The other
+original vertices use \eqref{eq:pairs}. On the diagonal it
+suffices to treat the smallest common amount, because larger
+amounts only decrease the norm exponents. The smallest is the
+midpoint of the two central pairs with indices
+$\lfloor l/2\rfloor,\lceil l/2\rceil$ in either order.
+This follows by minimizing $c_i+c_{l-i}$ and using symmetry,
+also when $r=1$. Both orders are in \eqref{eq:pairs}.
+Interpolation in reciprocal exponents follows by H\"older in
+the inner and then in the outer variable. For a tail or a
+difference the $(0,1)$ bound is at most two, and when $a>0$
+some positive interpolation weight remains on a finite pair.
+\end{proof}
+
+\section{Finiteness and convergence of the products}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Lemmas~\ref{lem:equiv}, \ref{lem:order} and \ref{lem:polygon}
+with \eqref{eq:holder} prove sufficiency and equivalence of the
+two numerical conditions.
+
+For necessity suppose $p\ge2$ and \eqref{eq:large} fails.
+By continuity take all $x_v>0$ while retaining strict failure,
+and choose
+\[
+          0<b_{uv}<\psi_1(x_u,x_v),\qquad
+          \sum_{uv\in E(H)}b_{uv}>\sum_{v\in V(H)}x_v .
+\]
+In one group give the vertices of $H$ disjoint sets of measures
+$N^{-x_v}$. For each edge $uv$ place $N^{b_{uv}}$ in both corresponding
+rectangles, with all remaining entries zero. Call the kernel $B_N$.
+Row sums tend to zero. In the $p$-th power integral of its composition
+square, the exponent for a walk $u,w,v$ is
+\[
+                p(b_{uw}+b_{wv}-x_w)-x_u-x_v<0 .
+\]
+Use $b_{uw}<x_u/p+x_w/2$ and the analogous bound on $wv$.
+This includes backtracks $u=v$. There are only finitely many types,
+so the $L^p$ norm of the composed kernel tends to zero by the
+triangle inequality. In contrast the contribution to the whole
+edge product with every vertex in its own set tends to infinity.
+
+Take a direct sum $B$ of disjoint groups, choosing the $j$-th
+parameter large enough for row sums at most $1/2$, group mass
+and $p$-th power integral of its squared operator kernel at most
+$2^{-j-2}$ each, and the designated graph contribution at least one.
+Use an extra atom for unused probability. Set
+\begin{equation}\label{eq:complete}
+         d=1-B\one,\qquad W=B+\frac{d\otimes d}{\int d\dd\mu}.
+\end{equation}
+Here $1/2\le d\le1$ and the added kernel lies between $1/4$ and
+two. Thus $W$ is a Markov density. Each extra term of the composition
+square is bounded by two by bounding one added factor and integrating
+the other. The two-step density is in $L^p$, yet $t(H,W)=\infty$,
+where we identify the transition with its one-step density.
+
+For $p<2$, use disjoint sets of masses $w_j=2^{-j-2}$, set
+$B=1/(2w_j)$ on their respective squares and zero elsewhere.
+Its composition square is $1/(4w_j)$ there, with finite $p$-th
+power integral. Complete by \eqref{eq:complete}. Placing the vertices
+of one cycle in a single such set contributes a positive constant
+independent of $j$, using $W\ge1/4$ on the remaining edges.
+These events are disjoint. This proves necessity.
+\end{proof}
+
+\begin{lemma}\label{lem:products}
+Fix the feasible order of Lemma~\ref{lem:order}. Suppose every
+edge factor with $a_e>0$ converges in its assigned mixed norm,
+every other factor converges in $L^1$, and all factors are
+nonnegative with unit row and column integrals.
+Then the product converges in $L^1$.
+\end{lemma}
+\begin{proof}
+Replace each factor with $a_e>0$ by its limit. The sum of errors
+in $L^1$ tends to zero by \eqref{eq:holder}. Truncate these fixed
+limit functions at height $B$. Their exponents are finite, so the
+truncation errors tend to zero in the same norms by dominated
+convergence and hence in the product uniformly in the other factors.
+The remaining factors form a forest. In a telescoping difference
+on a forest, bound the truncated functions by their suprema.
+Eliminate leaves towards the changed edge and integrate away the
+other components. The result is bounded by the $L^1$ error on that
+edge times $\max(1,B)^{|E(R)|}$. Pass to the limit first at fixed
+$B$, then increase $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:boxes}
+If $P_n\to P$ in $\Sch_4$ and $F_H(P_n)\to F_H(P)$ in $L^1$,
+then \eqref{eq:uniform} holds.
+\end{lemma}
+\begin{proof}
+For any choice of internal tests on a path of length $l$,
+the restricted endpoint density is the kernel of the product
+of $l$ transitions with the intervening multiplication operators.
+Indeed this follows by testing on rectangles. Its absolute value
+is bounded by $f_l$ by conditioning on the endpoints. Changing
+all steps from $P_n$ to $P$, the difference tends to zero in
+Hilbert--Schmidt norm uniformly in the tests. In each telescoping
+term use $\|P_n-P\|_{\Sch_4}$ and one other transition in $\Sch_4$,
+possible since $l\ge2$. All remaining operator norms are at most one.
+
+For any sequence of tests the products of the two lists of restricted
+path densities therefore differ by a quantity tending to zero in
+measure on the original labels. Indeed each factor difference tends
+to zero in $L^2$ and all the factors are bounded in probability
+by their bounded $L^2$ norms. The absolute difference is at most
+$F_H(P_n)+F_H(P)$, a uniformly integrable family. Integrate and
+include the original vertex tests bounded by one. Since this works
+for every sequence of tests it gives the supremum statement.
+\end{proof}
+
+\begin{proof}[First assertion of Theorem~\ref{th:recover}]
+Apply Lemma~\ref{lem:polygon} and Lemma~\ref{lem:products}, using
+\eqref{eq:pairs} also for ordinary $L^1$ convergence.
+To use Lemma~\ref{lem:boxes}, we have
+$\|P_n\|_{\Sch_4}^4=\|Q_n\|_2^2\to\|Q\|_2^2=\|P\|_{\Sch_4}^4$.
+Set $X=(P_n+P)/2$, $Y=(P_n-P)/2$. For these self-adjoint operators
+\begin{align*}
+ \|X+Y\|_{\Sch_4}^4+\|X-Y\|_{\Sch_4}^4
+ &=2\|X^2+Y^2\|_{\HS}^2+2\|XY+YX\|_{\HS}^2\\
+ &\ge2\|X\|_{\Sch_4}^4+2\|Y\|_{\Sch_4}^4 ,
+\end{align*}
+since $\Tr(X^2Y^2)\ge0$. For the varying $X$,
+$\liminf\|X\|_{\Sch_4}\ge\|P\|_{\Sch_4}$ by testing finite-rank
+spectral compressions of $P$ and using strong convergence.
+It follows that $\|Y\|_{\Sch_4}\to0$, as required.
+\end{proof}
+
+\section{Integer moments within a row}\label{sec:row}
+
+For noninteger $p$ our partition argument will not assume
+$L^p$ convergence of the compressed two-step densities. We use
+an integer power within each row and allow a different outer
+exponent. Write $\widetilde Q_E$ for the kernel of $PEP$ and $Q_E$
+for the kernel of $(EPE)^2$. Both are bounded for fixed $E$, since
+$PEP$ has kernel
+$\sum_A P(x,A)P(y,A)/\mu(A)$ over the cells.
+
+\begin{theorem}\label{th:row}
+Let $2\le p<\infty$, $r=p/2$ and $M=\|Q\|_p<\infty$
+for a reversible transition on a standard Borel probability space.
+For each integer $2\le k\le p$ set
+\[
+ a_k=\frac{k}{p}-\frac{1-k/p}{r},\qquad
+ \frac1{s_k}=\frac{a_k}{k}=\frac1p-\frac{1/k-1/p}{r}.
+\]
+Thus $0<a_k\le1$. For $K=Q,\widetilde Q_E,Q_E$ one has
+\begin{equation}\label{eq:rowsharp}
+       \|K\|_{s_k,k}^k\le M^{k-1+k/p}.
+\end{equation}
+Along any sequence $E\to I$ strongly,
+\begin{equation}\label{eq:rowconv}
+        \|Q_E-Q\|_{s_k,k}+\|\widetilde Q_E-Q\|_{s_k,k}\to0 .
+\end{equation}
+For every $s>s_k$ there is a reversible transition on some
+countable probability space with one-step density at least $1/4$
+and $Q\in L^p$ but $\|Q\|_{s,k}=\infty$.
+\end{theorem}
+
+\subsection{Densities of weighted stars}
+
+For bounded real measurable $\phi$ let $W_{\phi,k}$ denote the density
+relative to $\mu^k$ of the measure
+\[
+       \int \phi(x)P(x,dz_1)\cdots P(x,dz_k)\dd\mu(x).
+\]
+We first prove its existence and the identity
+\begin{equation}\label{eq:star}
+ \|W_{\phi,k}\|_2^2
+       =\int \phi(x)\phi(y)Q(x,y)^k\dd\mu^2.
+\end{equation}
+Indeed $0\preceq PEP\preceq P^2$ in positive semidefinite order.
+Compress both kernels in the two endpoint variables by an auxiliary
+finite partition. On the resulting cell matrices the entrywise
+integer power $k$ preserves this order. The difference of powers
+is the sum of entrywise products of the original positive
+semidefinite matrices and their positive semidefinite difference,
+using the Schur product theorem, or tensor products of Gram vectors.
+Let the auxiliary partitions refine and generate the sigma-field.
+Both kernels converge in $L^k$ under these averages, and hence for
+every bounded real $\phi$,
+\begin{equation}\label{eq:schur}
+ \int(\phi\otimes\phi)\widetilde Q_E^k\dd\mu^2
+            \le \int(\phi\otimes\phi) Q^k\dd\mu^2 .
+\end{equation}
+
+Average the star measure in each leaf coordinate on the partition
+for $E$. The squared $L^2$ norm of the resulting density equals
+the left side of \eqref{eq:schur}, by integrating one leaf at a time.
+These bounds give an $L^2$ density for the star measure. For example,
+take refining generating partitions and a weak limit in $L^2$ of
+their bounded sequence of densities. Integrals on the generating
+rectangles give the specified measure. Null sets introduced in
+generating modulo $\mu$ cause no difficulty since each leaf marginal
+for the total variation is bounded by $\|\phi\|_\infty\mu$.
+
+As $E\to I$ strongly, $PEP\to P^2$ in Hilbert--Schmidt norm by
+approximating $P$ in $\Sch_4$ by finite-rank operators. Taking
+$\phi=1$ in \eqref{eq:schur} and using Fatou on subsequences gives
+convergence of the $k$-th power integrals. These are nonnegative
+kernels converging in measure, so $\widetilde Q_E\to Q$ in $L^k$.
+Indeed the $k$-th powers converge in $L^1$ by taking minima with
+the limit, and $|s-t|^k\le |s^k-t^k|$ for $s,t\ge0$.
+The averages of the star density converge in $L^2$ by density of
+products of indicators. This proves \eqref{eq:star}, also for signed
+$\phi$. Additionally $Q_E=E\widetilde Q_E E\to Q$ in $L^k$ by
+contractivity and strong approximation of fixed kernels in finite
+$L^k$ norms.
+
+\subsection{Retaining two leaf coordinates}
+
+Write $z=(z_1,z_2)$ and let $\nu_z$ be the conditional law of
+the centre given these leaves in the unweighted star, multiplied
+by $Q(z)$. Take zero where $Q(z)=0$. Thus
+$T\phi(z):=W_{\phi,2}(z)=\int\phi\dd\nu_z$ and $T1=Q$.
+Polarizing \eqref{eq:star} at $k=2$ gives the identity of measures
+\begin{equation}\label{eq:centres}
+     \int \nu_z(dx)\nu_z(dy)\dd\mu^2(z)=Q(x,y)^2\dd\mu^2(x,y).
+\end{equation}
+Let $b_\phi(z)$ be the $L^2$ norm of $W_{\phi,k}(z,\cdot)$ in
+the remaining $k-2$ variables. For $k=2$ this is $|T\phi(z)|$.
+We have
+\begin{equation}\label{eq:rows}
+ b_\phi(z)^2=\int\phi(x)\phi(y)Q(x,y)^{k-2}\nu_z(dx)\nu_z(dy)
+ \quad\text{a.e.},
+\end{equation}
+with the zeroth power always one. To justify the kernel version in
+this formula, average only the remaining leaves on a finite partition.
+For the averaged row the calculation is exact with $\widetilde Q_E$
+in place of $Q$. As $E\to I$, the squared row norms converge in
+$L^1$ by $L^2$ convergence of the densities. For $k>2$, the $L^1$
+error on the right is at most
+\[
+   \|\phi\|_\infty^2\int Q^2
+           |\widetilde Q_E^{k-2}-Q^{k-2}|\dd\mu^2\longrightarrow0
+\]
+by \eqref{eq:centres}, $L^k$ convergence and H\"older.
+For $k=2$ the identity is immediate.
+
+Take $k<p$, so $p>2$. Define
+\[
+ \delta=\frac{p-k}{p-2},\qquad
+ B(z)^2=\int Q(x,y)^{p-2}\nu_z(dx)\nu_z(dy),\qquad v=\frac{2p}{k}.
+\]
+By \eqref{eq:centres}, $\|B\|_2=M^{p/2}$. H\"older in
+\eqref{eq:rows} for nonnegative $\phi$ gives
+\[
+ b_\phi\le B^{1-\delta}\big(T(\phi^{1/\delta})\big)^\delta,
+          \qquad b_1\le B^{1-\delta} Q^\delta .
+\]
+When $\delta=1$ the factor of exponent zero is omitted.
+The positive operator $T$ is a contraction $L^1\to L^1$ and by
+\eqref{eq:star} with $k=2$ and H\"older maps $L^{p/(p-2)}$ to $L^2$
+with norm at most $M$. Interpolation with parameter $2/p$ gives
+\[
+            \|Th\|_{p'}\le M^{2/p}\|h\|_{d},
+                    \qquad d=\frac{p^2}{p^2-4}.
+\]
+For a direct verification take $h\ge0$, $\|h\|_d=1$. Write $h$ as
+the geometric mean with weights $1-2/p,2/p$ of $h^d$ and
+$h^{d(p-2)/p}$. Apply H\"older under $\nu_z$ and then in $z$.
+The two endpoint norms of these inputs are one.
+
+Using $(1-\delta)/2+\delta/p=1/v$,
+$(1-\delta)/2+\delta/p'=1/v'$ and $d/\delta=1/(1-a_k)$, we get
+\begin{align}
+ \|W_{1,k}\|_{v,2}&\le M^{k/2},\nonumber\\
+ \|W_{\phi,k}\|_{v',2}
+       &\le M^{(1-\delta)p/2+2\delta/p}\|\phi\|_{1/(1-a_k)}.
+ \label{eq:starbounds}
+\end{align}
+The outer variable is the pair $z$ and the inner variables are the
+remaining leaves. For signed $\phi$ use the estimate for $|\phi|$.
+For $k=p$, including $p=2$, take $v=v'=2$ and set $\delta=0$
+in \eqref{eq:starbounds}. Then the estimates follow directly
+from \eqref{eq:star} with the supremum norm for $\phi$.
+
+\subsection{Passing to row moments}
+
+Put $H_k(K)(x)=\int K(x,y)^k\dd\mu(y)$ and $V_E=E^{\otimes k}$.
+The preceding computations and polarization give
+\begin{align*}
+ \int\phi H_k(\widetilde Q_E)\dd\mu
+       &=\langle W_{\phi,k},V_E W_{1,k}\rangle,\\
+ \int\phi H_k(Q)\dd\mu&=\langle W_{\phi,k},W_{1,k}\rangle .
+\end{align*}
+Indeed $V_E$ can be applied to both factors in the first identity,
+giving the finite partition calculation for the leaves.
+It contracts the mixed norm with exponents $(v,2)$ by conditional
+Jensen and Minkowski, and converges strongly there by approximation
+with products of bounded functions. The sum of the powers of $M$
+in \eqref{eq:starbounds} is $k-1+k/p$. By duality over bounded
+real $\phi$ we obtain \eqref{eq:rowsharp} for $\widetilde Q_E,Q$,
+and also
+\[
+     \|H_k(\widetilde Q_E)-H_k(Q)\|_{1/a_k}
+     \le M^{(1-\delta)p/2+2\delta/p}
+            \|V_E W_{1,k}-W_{1,k}\|_{v,2}\to0 .
+\]
+For $Q_E$, Jensen gives $H_k(Q_E)\le E H_k(\widetilde Q_E)$.
+The right side converges to $H_k(Q)$ in $L^{1/a_k}$. This proves
+the norm bound and gives uniform integrability of
+$H_k(Q_E)^{1/a_k}$, as well as of the analogous powers for
+$\widetilde Q_E$. The $L^k$ convergence already proved gives
+convergence in measure to zero of the row $L^k$ norms of the
+differences. Their $s_k$-th powers are uniformly integrable by the
+triangle inequality and the preceding bounds. This proves
+\eqref{eq:rowconv}.
+
+\subsection{Sharpness of the outer exponent}
+
+Take three disjoint sets $X,Z,Y$ of measures $N^{-1},N^{-1/r},N^{-1/r}$.
+Put a one-step kernel on $X,Z$ and $Z,Y$ in both directions, with
+respective heights
+\[
+            N^{1/r-\epsilon},\qquad
+            N^{(1/2+1/p)/r-\epsilon}.
+\]
+The exponents are the values of $\psi_1$ on the respective pairs of
+mass exponents, less $\epsilon$. Thus as in the proof of
+Theorem~\ref{th:finite} the row sums and the two-step $p$-th power
+integral tend to zero. The two-step density on $X,Y$ is at least
+$N^{(1+1/r)/p-2\epsilon}$. Its mixed norm with exponents $(s,k)$
+is therefore at least $N^{1/s_k-1/s-2\epsilon}$.
+For $s>s_k$ choose $\epsilon>0$ making this exponent positive.
+Use disjoint groups with summable masses and two-step power integrals,
+row sums below $1/2$ and these mixed norm lower bounds tending to
+infinity. Complete by \eqref{eq:complete}. Nonnegativity retains all
+lower bounds, including for $s=\infty$. This finishes
+Theorem~\ref{th:row}.
+
+\section{Recovering the labelled measure from partitions}
+
+\begin{proof}[Partition assertions of Theorem~\ref{th:recover}]
+Throughout we have $P_E\to P$ strongly and also in $\Sch_4$ by
+finite-rank approximation. If $p$ is integral,
+Theorem~\ref{th:row} with $k=p$ gives $s_k=p$ and $Q_E\to Q$
+in $L^p$. The first assertion applies.
+
+For general $p$ use $k=2$ first. Then $s_2=2r^2$, so
+$\|Q_E-Q\|_{2r^2,2}\to0$. Starting here and applying further steps
+in the two variables as in Lemma~\ref{lem:path} gives convergence
+in the mixed norms of \eqref{eq:pairs} whenever $i\ge2,\ j\ge0$.
+Use $j$ inner and $i-2$ outer steps. The common bound in
+\eqref{eq:improve} for $P_E$ uses $\|Q\|_p$, independent of $E$.
+The same density argument for bounded rectangle functions works.
+For $l\ge4$ this range includes all points needed in
+Lemma~\ref{lem:polygon}, including both orders at the centre.
+
+When $l=3$ and $p\ge3$, put $k=\lfloor p\rfloor$ and
+$\epsilon=1/k-1/p$. Starting from \eqref{eq:rowconv} with this $k$
+and applying one inner step gives convergence at reciprocal exponents
+\[
+          (c_1-\epsilon/r,\ c_2+\epsilon/r).
+\]
+The first is at least the second because
+$4(p-k)\le k(p-2)$, which follows from $p<4$ when $k=3$ and from
+$p-k<1$ when $k\ge4$. We also have convergence at $(c_2,c_1)$
+from $k=2$. Interpolating gives the diagonal point with both
+amounts $(c_1+c_2)/2$. Together with $(c_3,c_0)$, $(c_2,c_1)$ and
+the unit row integral this suffices for the entire half-polygon
+used in \eqref{eq:holder}, with convergence at positive outer
+amount. In all cases ordinary $L^1$ convergence of individual
+paths follows also from the $\Sch_4$ convergence. Apply
+Lemmas~\ref{lem:products} and~\ref{lem:boxes}.
+\end{proof}
+
+\section{Cut continuity}
+
+\subsection{Operator estimates and bounded step approximations}
+
+We first prove the positive part for $H$ with no four-cycle.
+Let $p_0=p_2(H)$. A common bound at $p>p_0$ implies uniform
+integrability of the $p_0$-th powers of both sequences of two-step
+densities. It is enough to assume this uniform integrability at
+$p_0$ itself. All estimates below may use a common $L^{p_0}$ bound
+$M$. Suppress the sequence index and write $P,U$ for a pair.
+
+If $\|P-U\|_{\cut}\to0$, then $\|P-U\|_{\op}\to0$ on $L^2$.
+Indeed for any measurable $S$ the multiplication projection $D_S$
+satisfies
+\[
+ \|P D_S\|_{\op}^2=\|D_S P^2 D_S\|_{\op}
+           \le\left(\int_{S^2} Q_P^2\dd\mu^2\right)^{1/2},
+\]
+where $Q_P$ is the two-step density of $P$. This tends uniformly
+to zero as $\mu(S)\to0$, also for $U$, since $p_0\ge2$.
+Test the bilinear form on real unit vectors and remove the portions
+on which their absolute values exceed $A$. These sets have measure
+at most $A^{-2}$. By self-adjointness the discarded terms are
+uniformly small. Layer integration on the remaining portions gives
+an upper bound $4A^2\|P-U\|_{\cut}$. First take $A$ large and
+then use cut convergence.
+
+Both $\Sch_4$ norms are bounded since $\|P\|_{\Sch_4}^4=\int Q_P^2$.
+For $l\ge3$,
+\begin{equation}\label{eq:long}
+            \|P^l-U^l\|_{\HS}\longrightarrow0 .
+\end{equation}
+Telescope, using the difference in operator norm, two other factors
+in $\Sch_4$ and the remaining contractions in operator norm.
+At length two we only use $\|P^2-U^2\|_{\op}\to0$.
+
+For each fixed $l\ge3$ and height $B$, the clipped densities
+$\min(f_l,B)$ can be approximated in $L^2$ to any fixed accuracy
+by step kernels on a uniformly bounded number of cells, still
+taking values in $[0,B]$. In fact retain the eigenvalues of $P$
+of modulus greater than $\eta>0$. At most $M^2\eta^{-4}$ remain
+and the squared Hilbert--Schmidt error in $P^l$ is at most
+$M^2\eta^{2l-4}$. For a retained unit eigenfunction $\phi$,
+\[
+               \|D_S\phi\|_2\le\|D_S P\|_{\op}/\eta .
+\]
+Thus the squared eigenfunctions are uniformly integrable at fixed
+$\eta$. Truncate and round their values on a common finite grid for
+a uniformly small $L^2$ error. The joint level partition has uniformly
+bounded size. Each product $\phi(x)\phi(y)$ is approximated in
+$L^2$ by telescoping, and clipping the approximating sum to $[0,B]$
+does not increase its error against the clipped target. The same
+proof holds for $U$.
+
+\subsection{The difference of two products}
+
+Use the assignments at $p_0$ and telescope \eqref{eq:density}.
+In a term with difference edge $e$, first clip all other factors
+with positive amounts at both ends at a fixed large height.
+The errors are uniformly small by Lemma~\ref{lem:polygon} and
+\eqref{eq:holder}, bounding the absolute difference by the sum
+of its two nonnegative factors.
+
+Next clip the remaining factors other than $e$ at a possibly larger
+height. The still unclipped edges including $e$ form a forest by
+Lemma~\ref{lem:order}. Bound the already clipped factors by their
+fixed heights. Replacing the absolute difference by the sum as
+before, eliminate leaves towards the new clipping error. Unit row
+integrals, or their upper bounds for clipped factors, show that the
+cost is controlled by the $L^1$ norm of this tail times a fixed
+constant. These tails are uniformly small by the $L^{p_0}$ bounds
+for every path, inherited by averaging $Q_P$ or $Q_U$. Thus, after
+an arbitrarily small error all factors other than $e$ are bounded
+by a fixed $B$.
+
+If $l_e\ge3$, \eqref{eq:long} now suffices. If $l_e=2$, every
+other path with those endpoints has length at least three, since
+otherwise there would be a four-cycle. Replace those clipped parallel
+factors by the bounded step kernels just constructed, to accuracy
+$\epsilon$ in $L^2$. Each error in the integral is
+$O_{H,B,M}(\epsilon)$ by the uniform $L^2$ bound on $Q_P-Q_U$.
+With all labels except the two endpoints fixed, every other factor
+now depends on at most one of the two variables, apart from the step
+kernels. On a common partition the latter give a bounded sum of
+rectangle indicators with bounded coefficients and uniformly bounded
+number of terms. The integral of the difference tends to zero by
+$\|P^2-U^2\|_{\op}\to0$, uniformly in the fixed labels.
+The clipping and approximation errors can be made arbitrarily small
+before taking the sequence limit. This proves the asserted continuity.
+
+If $p=\infty$ and $\|Q_P\|_\infty\le M$, every finite partition
+projection satisfies $\Tr(EP^2 E)\le M$. Test on the normalized
+cell indicators. Each diagonal contribution is at most $M$ times
+the cell mass. Taking refining generating partitions gives
+$\|P\|_{\HS}^2\le M$ by summing over an increasing family of
+subspaces. Thus \eqref{eq:long} now holds even at length two,
+using one other Hilbert--Schmidt factor. All the path densities are
+bounded by $M$. This proves \eqref{eq:cut} also for graphs with
+four-cycles in this case.
+
+\subsection{Two obstructions}
+
+First let $p\le p_0$. At $p_0$ there is a nonzero vector of
+nonnegative weights attaining equality in \eqref{eq:large}.
+For $p_0>2$ take limits of violating vectors normalized to have
+sum one at exponents increasing to $p_0$. If $p_0=2$, put weight
+one on a cycle and zero elsewhere. Its edges already give equality,
+and \eqref{eq:large} forbids further gain. Let $F$ be the graph induced
+on the positive weights. The other edges have zero reward in
+\eqref{eq:large}, so the equality persists on $F$.
+
+Use the rectangles from the proof of Theorem~\ref{th:finite} for
+$F$ with heights $cN^{\psi_1(x_u,x_v)}$ at $p_0$, where
+$0<c\Delta(H)<1/2$. The row sums are at most $1/2$, and the
+two-step exponents are now nonpositive. Complete the rows by
+\eqref{eq:complete} for each $N$ separately. The two-step norms
+stay uniformly bounded in $L^{p_0}$ and the one-step densities
+tend to one in $L^1$, since the union of the special cells shrinks
+to zero measure and the correction tends to one off those cells.
+The contribution where every vertex avoids the special cells tends
+to one. A disjoint event puts the vertices of $F$ in their prescribed
+cells and leaves every other vertex outside. Its contribution has
+a positive lower limit by equality of the exponents and the lower
+bound $1/4$ on all remaining edges. Hence the counts do not tend
+to one.
+
+Finally suppose $H$ has a four-cycle. On the uniform space of
+$N$ independent signs, $N\ge2$, use the Markov density
+\[
+          W_N(x,y)=\prod_{i=1}^N(1+\theta x_i y_i),
+                         \qquad\theta=N^{-1/4}.
+\]
+In the basis of sign products the eigenvalues are $\theta^{|S|}$
+for subsets $S$ of coordinates. Thus the operator norm off constants
+is $\theta$, giving cut convergence to one. The two-step density
+replaces $\theta$ by $\theta^2$, so for each finite $p\ge1$
+\[
+   \int Q_N^p\dd\mu^2
+       =\left(\frac{(1+\theta^2)^p+(1-\theta^2)^p}{2}\right)^N
+       =(1+O_p(\theta^4))^N=O_p(1).
+\]
+On a single coordinate, expanding the edge product retains exactly
+the edge subsets with even degree at every vertex. Keeping the empty
+set and one four-cycle yields
+$t(H,W_N)\ge(1+\theta^4)^N\to\exp(1)$ as a lower bound.
+Both constructions have positive bounded one-step densities at
+each stage. This finishes Theorem~\ref{th:cut}.
+
+\section*{Scope and origin}
+
+We have not classified partition recovery for all noninteger
+parameters when some paths have length two or three.
+An obstruction to convergence of the two-step moment alone would
+not prove failure of a specific graph count. All paths in the
+theorems replace edges between distinct vertices and have length
+at least two. Keeping a single step on some edges can require
+additional choices of kernel versions. The labelled measures here
+are defined by the stated walk disintegrations. Existence of
+a compatible family on arbitrary induced subgraphs is a separate
+question.
+
+The polygon criterion, integer row estimates, cut criterion and
+path arguments arose during the original AI investigation.
+In preparing this version the box argument was stated uniformly
+over bounded product tests, using the same norm estimates with
+the tests varying. The exposition gives a direct proof of the
+integer approximation case and makes no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{BCCZ}
+C. Borgs, J. T. Chayes, H. Cohn and Y. Zhao,
+\emph{An $L^p$ theory of sparse graph convergence I: limits, sparse
+random graph models, and power law distributions},
+\href{https://arxiv.org/abs/1401.2906v4}{arXiv:1401.2906v4}
+(2014), pp.~14--15.
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(2023), \S4.3, \S\S6.5--6.6, pp.~48--52 and Problem~13 on p.~64.
+\end{thebibliography}
+\end{document}

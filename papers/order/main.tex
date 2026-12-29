@@ -1,0 +1,1594 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Ent}{\mathsf{H}}
+\newcommand{\cyc}{\mathsf{C}}
+\newcommand{\bond}{\mathsf{B}}
+\newcommand{\Qc}{Q_{\mathrm{cyc}}}
+\newcommand{\Qt}{Q_{\mathrm{tr}}}
+\DeclareMathOperator{\Tr}{Tr}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Order bounds for Sidorenko's inequality in bipartite graphs with no K4 minor},pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\title{Order bounds for Sidorenko's inequality in bipartite graphs
+with no $K_4$ minor}
+\author{}
+\date{v1.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\small
+\textbf{AI-generated mathematical research draft.}
+AI agents chose the question, developed the arguments, wrote the manuscript
+and prepared the release materials. The human organizer initiated the
+project, decides whether to share the draft and claims no personal credit
+for the mathematics. The accompanying notes describe the AI reviews.
+The project records document no independent human verification of the
+proofs or assessment of novelty. This draft has no formal verification.
+The TeX source was checked statically, without building a PDF.
+
+\smallskip
+\textbf{Reuse.}
+To the extent that the organizer holds copyright or related rights in the
+original materials in this release, the organizer dedicates those rights
+to the public domain under
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0 Universal}.
+Third-party materials are excluded and remain subject to their own terms.
+Verification, correction, extension, formalization and publication are
+welcome. Please cite the version used and distinguish the AI-generated
+contributions from subsequent work. This scholarly request adds no
+conditions to CC0. No personal acknowledgment or coauthorship is requested.
+\end{minipage}
+\end{center}
+
+\begin{abstract}
+We study finite simple bipartite graphs with no $K_4$ minor.
+Every such graph on at most 26 vertices satisfies Sidorenko's inequality.
+Within this class, any graph on 27 vertices that violates the inequality
+must be one of two graphs obtained by orienting a triangle and replacing
+each directed edge by a fixed two-terminal graph. At cycle rank at most
+three the inequality holds with no order restriction. At cycle rank at
+most four it holds through 33 vertices, and any violation through
+38 vertices must have a specific 34-vertex $2$-core. At order 39
+under the same rank restriction only one additional core is possible.
+The proof controls the cost of adding a series-parallel graph when the
+two terminal labels come either from one stationary walk or from different
+halves of an even cycle. The candidate graphs lead to four trace
+inequalities that remain undecided here.
+\end{abstract}
+
+\section{The question and the bounds}\label{sec:main}
+
+For finite simple undirected graphs $H,G$ with $v(G)>0$, write
+\[
+ t(H,G)=\frac{\operatorname{hom}(H,G)}{v(G)^{v(H)}},
+ \qquad p(G)=\frac{2e(G)}{v(G)^2}.
+\]
+Here $v$ and $e$ count vertices and edges, and homomorphisms may identify
+vertices. A graph $H$ is \emph{Sidorenko} if
+\begin{equation}\label{eq:sid}
+ t(H,G)\ge p(G)^{e(H)}
+ \qquad\text{for every such }G .
+\end{equation}
+Lengths, walk times and positions are integers throughout.
+We take an empty product to be one. This is the finite graph form of the
+inequality associated with Sidorenko's work \cite{Sid,SzInfo}.
+
+Why exclude a $K_4$ minor? Li and Xu
+\cite[Theorems A, C, D and Corollary 1.1]{LiXu} report a bipartite subdivision of $K_4$
+on 22 vertices that violates \eqref{eq:sid}, and show that every graph
+with a $K_4$ minor has a bipartite subdivision violating the inequality.
+Their 22-vertex example has cycle rank three, the minimum for a bipartite
+violation in their theorem. This raises the question whether every
+bipartite graph with no $K_4$ minor is Sidorenko. Our results impose
+bounds on the order or cycle rank. The unrestricted question remains
+open in this paper.
+
+The difficulty already occurs on a cycle with three edge-disjoint
+arcs. If a second path is added across each arc, two opposite cuts need
+not leave all three arcs intact. Moreover, further paths can be attached
+inside the first three. A bound obtained after integrating out a path's
+interior can lose the joint law needed at the next attachment. We keep
+track of the laws on pieces of each added path, including when the two
+ends of an arc lie on different halves of the cycle. We then use the
+number of vertices still available to limit which pieces must be used.
+
+\subsection{The candidates}
+
+All lengths count edges. Every added path has new internal vertices,
+distinct from one another and from the rest of the graph. A path of
+length one is an edge.
+
+\begin{definition}\label{def:candidates}
+Start with the three vertices of a triangle and orient its edges.
+Replace each arrow $x\to y$ by the following graph. Join $x$ to $y$ by
+a path of length two, add a new vertex $z$ adjacent to $y$, and join
+$x$ to $z$ by two paths of lengths three and five. Each arrow gets its
+own $z$. In the cyclic orientation call the resulting graph $\Qc$.
+In the transitive orientation call it $\Qt$.
+
+For a third graph $R$, partition a 10-cycle into successive arcs of
+lengths $3,3,3,1$. Add a path of length nine across each arc of length
+three. For $R'$ take a 12-cycle partitioned into three successive
+arcs of lengths $3,4,5$. Add paths across them of lengths $11,10,9$,
+respectively.
+\end{definition}
+
+The two oriented constructions give graphs on $3+3(1+1+2+4)=27$
+vertices with $3(2+1+3+5)=33$ edges. Each original vertex has degree
+four plus its outdegree in the orientation. The resulting triples
+are $(5,5,5)$ and $(6,5,4)$. Every other degree is at most three, so
+the graphs are nonisomorphic. The graph $R$ has
+$10+3\cdot8=34$ vertices and $10+3\cdot9=37$ edges. The graph $R'$
+has $12+10+9+8=39$ vertices and $12+11+10+9=42$ edges. All four graphs
+are bipartite by the path parities. They have no $K_4$ minor. Indeed,
+they are built from a cycle by replacing edges by edges in series or
+in parallel, allowing temporary parallel edges. Duplication of an edge
+cannot create a $K_4$ minor. Here a model of a $K_4$ minor consists of four
+disjoint connected vertex sets, called branch sets, with at least
+one edge between each two sets. In such a model a subdivision
+vertex of degree two cannot form a branch set by itself. If used, it
+can be contracted onto a neighbor in its branch set, recovering the
+unsubdivided graph.
+
+Let $\beta(H)=e(H)-v(H)+c(H)$ be the \emph{cycle rank}, where $c(H)$
+counts connected components. The \emph{$2$-core} is obtained by
+repeatedly deleting vertices of degree less than two, including isolated
+vertices.
+
+\begin{theorem}\label{thm:order}
+Let $H$ be any finite simple bipartite graph with no $K_4$ minor.
+If $v(H)\le26$, then $H$ is Sidorenko. If $v(H)=27$ and $H$ fails
+\eqref{eq:sid} for some host, then $H$ is isomorphic to $\Qc$ or $\Qt$.
+\end{theorem}
+
+\begin{theorem}\label{thm:rank}
+Let $H$ be any finite simple bipartite graph with no $K_4$ minor.
+If $\beta(H)\le3$, then $H$ is Sidorenko for every order. If
+$\beta(H)\le4$, then $H$ is Sidorenko for $v(H)\le33$. Under the latter
+rank bound, any violation on at most 38 vertices has $2$-core isomorphic
+to $R$. At 39 vertices under the same rank bound a violation must
+have $2$-core isomorphic to $R$ or $R'$.
+\end{theorem}
+
+The restrictions on the form of a possible violation are necessary
+conditions only.
+In particular, we do not establish the existence of a violating host
+for any of the four graphs. Their exact density tests are given
+in \eqref{eq:qtraces}, \eqref{eq:rtrace} and \eqref{eq:rprimetrace}.
+
+\subsection{Related methods}
+
+Li and Szegedy \cite[Lemmas 3.2, 3.4, 3.6 and the example on p.~8]{LiSz}
+proved smoothness of paths of length at most a half-cycle in an even
+cycle and explained how to glue along smooth trees. Szegedy's
+conditionally independent couplings \cite{SzInfo} and symmetric type
+construction \cite{SzSparse} provide the starting points below.
+The extra work here concerns the joint label distributions available
+after an arc is split and a new path is inserted. We require only the
+distributions used in the construction. Imposing the shortest-walk
+distribution simultaneously on every pair joined by three internally
+disjoint paths, together with the stationary edge marginals and the
+relative entropy budget in Section~\ref{sec:cost}, would pose a
+stronger problem. Failure to meet such additional requirements would
+not in itself contradict \eqref{eq:sid}.
+
+Im, Li and Liu \cite[Theorems 1.3 and 1.4]{ILL} treat substitution by
+the same family of internally disjoint even paths on every edge of
+a graph with the Kohayakawa--Nagle--R\"odl--Schacht property, as well
+as nonuniform even-path substitutions under path-count hypotheses.
+In either construction with all paths even,
+all vertices of degree at least three in a connected result belong to
+the same color class. Indeed, every such vertex is an original vertex
+and the original vertices are linked by even paths. Each graph in
+Definition~\ref{def:candidates} has vertices of degree at least three
+in both classes. Thus these substitution criteria do not apply directly.
+We make no claim of priority or of optimality of the order bounds.
+
+The proof of Theorem~\ref{thm:order} uses the branch estimates in
+Section~\ref{sec:small}, a choice of a central cycle in
+Section~\ref{sec:order}, and a separate inequality for equal-length
+terminal paths in Section~\ref{sec:equal}. The proof of
+Theorem~\ref{thm:rank} in Section~\ref{sec:rank} uses the cycle and
+decomposition lemmas but does not need the order bound.
+
+\section{Host reductions and the cost of gluing}\label{sec:cost}
+
+Let $\nu$ be a probability distribution with positive mass at each point
+of a nonempty finite set $\Omega$. A \emph{symmetric Markov kernel}
+is a symmetric function $P\ge0$ on $\Omega^2$ with
+$\int P(x,y)\,d\nu(y)=1$ for every $x$. Kernels act on $L^2(\nu)$.
+We write
+\[
+ (AB)(x,y)=\int A(x,z)B(z,y)\,d\nu(z),\qquad
+ (A\circ B)(x,y)=A(x,y)B(x,y),\qquad f_j=P^j .
+\]
+Transposition interchanges the arguments. The ordinary operator trace
+satisfies $\Tr A=\int A(x,x)\,d\nu(x)$, with no further division.
+For a symmetric kernel $W$ let
+\[
+ t(H,W)=\Exp\prod_{xy\in E(H)} W(X_x,X_y)
+\]
+under independent labels of law $\nu$.
+
+\begin{lemma}[Szegedy's type reduction]\label{lem:type}
+For a finite simple bipartite graph $H$, each of the following
+conditions is equivalent to \eqref{eq:sid}.
+\begin{enumerate}
+\item The bound holds on finite simple hosts with at least one edge,
+no isolated vertices and a transitive automorphism action on ordered
+edges.
+\item For every finite probability space as above and every symmetric
+Markov kernel $P$ on it, $t(H,P)\ge1$.
+\end{enumerate}
+In the second condition it suffices to test strictly positive $P$.
+\end{lemma}
+
+\begin{proof}
+We recall the type argument from
+\cite[proof of Theorem 1 and Section 11]{SzSparse}.
+Isolated vertices of $H$ may be dropped. Write $n=v(H)$ and $m=e(H)$
+after this deletion. The case $m=0$ or $e(G)=0$ is immediate, so take
+both positive. Let $q$ be uniform on the $2e(G)$ ordered edges of an
+arbitrary host $G$, and let $\mu$ be its common marginal. For $N$ a
+multiple of $2e(G)$, use as vertices all words of length $N$ with
+empirical distribution $\mu$. Join two words when the empirical
+distribution of the ordered pairs of letters is $q$. Symmetry and the
+zero diagonal of $q$ make this a simple undirected graph. There is at
+least one edge, and coordinate permutations act transitively on vertices
+and on ordered edges.
+
+Write $V_N,E_N$ for the numbers of vertices and ordered edges of the
+word graph. A homomorphism from $H$ to this graph is determined by its
+$N$ coordinate projections, each a homomorphism from $H$ to $G$.
+Condition 1 therefore gives
+\[
+ \operatorname{hom}(H,G)^N\ge V_N^{n-2m} E_N^m .
+\]
+By the multinomial formula and Stirling's estimate, the logarithms of
+$V_N,E_N$ divided by $N$ tend to $\Ent(\mu),\Ent(q)$, respectively,
+where $\Ent$ denotes Shannon entropy with natural logarithms.
+Since $n\le2m$,
+\[
+ \begin{aligned}
+ \log\operatorname{hom}(H,G)
+ &\ge (n-2m)\Ent(\mu)+m\log(2e(G))\\
+ &\ge (n-2m)\log v(G)+m\log(2e(G)).
+ \end{aligned}
+\]
+This proves \eqref{eq:sid}.
+
+Every host in condition 1 is regular. Its adjacency kernel divided by
+$p(G)$ is Markov for the uniform law, so condition 2 implies condition 1.
+Conversely, let $P$ be as in condition 2 and take $c>0$ with $cP\le1$.
+On $N$ vertices sample independent labels of law $\nu$ and put in
+every unordered edge between distinct vertices independently given
+the labels, with probability $cP$ at its label pair. For any fixed
+simple graph $F$, the expected homomorphism density tends to $t(F,cP)$,
+since the proportion of noninjective maps tends to zero. Its variance
+tends to zero as well, since two maps with disjoint images give
+independent indicators and the proportion of overlapping pairs tends
+to zero. Apply \eqref{eq:sid} and take the joint limit in probability
+for $F=H,K_2$. This gives $c^m t(H,P)\ge c^m$. Finally,
+$(1-\varepsilon)P+\varepsilon$ is strictly positive for
+$0<\varepsilon<1$, and the density is continuous in the entries.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+Suppose a finite simple bipartite graph fails \eqref{eq:sid}.
+Every subgraph of least order among those failing \eqref{eq:sid} is
+$2$-connected and has no separating pair of adjacent vertices.
+\end{corollary}
+
+\begin{proof}
+For a host in condition 1 of Lemma~\ref{lem:type}, normalize its
+adjacency kernel to $P$ as in that proof. If two graphs meet in just one vertex, or just one edge
+and its ends, the normalized density of their union is the product of
+their normalized densities. For the vertex case, fix its image. Each
+side's remaining integral is constant by vertex transitivity. For
+the edge case, fix the ordered image of the edge and integrate the
+remaining factors on each side. Both integrals are constant on ordered
+host edges. The shared edge factor has integral one and is used once.
+This is the edge gluing argument of \cite[following Corollary 9.2]{SzSparse}.
+
+Densities of disjoint unions also multiply, so a minimum-order
+violating subgraph must be connected. A cut vertex or an adjacent
+separating pair would therefore allow a split into two smaller pieces,
+both Sidorenko by minimality, with the common edge kept in both pieces
+in the second case. Lemma~\ref{lem:type} gives a contradiction. Graphs
+on at most two vertices satisfy the bound directly.
+\end{proof}
+
+\subsection{Stationary labels}
+
+Fix $P,\nu$ as above. A stationary walk starts from $\nu$ and uses
+transition probabilities $P(x,y)\nu(y)$. It is reversible. Write
+\[
+ M_j=f_j\,\nu^{\otimes2},\qquad I_j=D(M_j\Vert\nu^{\otimes2})
+ \qquad(j\ge1).
+\]
+Thus $M_j$ is the law of two labels $j$ steps apart, and $I_j$ is their
+mutual information. Here $D(\rho\Vert\sigma)=
+\sum_{\rho(x)>0}\rho(x)\log(\rho(x)/\sigma(x))$ on a finite space,
+with value $+\infty$ if absolute continuity fails. We use $I(X;Y)$
+for the relative entropy of the joint law from the product of its
+marginals, and $I(X;Y\mid Z)$ for the average of this quantity under
+conditioning on $Z$. All conditioning is on values in the support.
+By the chain rule and nonnegativity of conditional mutual information,
+applying a stochastic transition to one variable independently of the
+other given the first cannot increase their mutual information. In
+particular $I_j$ is nonincreasing.
+
+A law on the labels of a graph is \emph{admissible} if each vertex
+has marginal $\nu$ and each edge has joint law $M_1$. For any family
+$A$ of its coordinates, use the notation
+\[
+ D(A)=D(\mathcal{L}(A)\Vert\nu^{\otimes |A|}),\qquad
+ \sigma(H)=e(H)I_1-D(V(H)).
+\]
+We suppress the dependence of the surplus $\sigma$ on the law.
+The same notation $D$ will be used on auxiliary families of labels.
+
+\begin{lemma}\label{lem:entropy}
+An admissible law gives $\log t(H,P)\ge\sigma(H)$. For two coordinate
+sets $A,B$ with $S=A\cap B$ one has
+\begin{equation}\label{eq:glue}
+ D(A\cup B)\ge D(A)+D(B)-D(S).
+\end{equation}
+Given laws on $A$ and $B$ agreeing on $S$, equality is achieved by
+sampling the two remainders conditionally independently given $S$.
+\end{lemma}
+
+\begin{proof}
+For a nonnegative integrand $F$ and a probability law $\rho$ on its
+positive set, Jensen's inequality on the support of $\rho$ gives
+\begin{equation}\label{eq:jensen}
+ \log\int F\,d\mu\ge \Exp_\rho\log F-D(\rho\Vert\mu),
+ \qquad \rho\ll\mu .
+\end{equation}
+Apply this to the edge product under the independent reference law.
+Each edge log has expectation $I_1$ under the admissible law, which
+assigns zero probability to a zero edge factor. For \eqref{eq:glue}
+the difference of the two sides is
+$I(A\setminus S;B\setminus S\mid S)$ by the entropy chain rule.
+See also \cite[(6) and Lemma 2.1]{SzInfo}.
+\end{proof}
+
+An admissible law on a tree is obtained by starting at a root of law
+$\nu$ and walking towards each child independently given the parent.
+Its density is the edge product, so its cost $D$ is $eI_1$ and every
+simple path has the stationary walk law. In particular a length-$j$
+walk has cost $jI_1$. Its conditional law given both ends is a
+\emph{bridge}. When the ends already have law $M_j$, filling in the
+internal vertices with a bridge costs $jI_1-I_j$ by \eqref{eq:glue}.
+
+\begin{definition}\label{def:attach}
+Suppose two existing vertex labels $X,Y$ have law $Q$ with both
+marginals $\nu$. A two-terminal network $N$ has two distinct specified
+vertices, its terminals. To \emph{attach} $N$ at $Q$ means to give it
+an admissible law with terminal law $Q$ and
+\begin{equation}\label{eq:increment}
+ \Delta(N)=e(N)I_1-D(V(N))+I(X;Y)\ge0.
+\end{equation}
+All edges and all nonterminal vertices of $N$ are new. We glue by
+conditional independence over the terminal pair, so $\Delta(N)$ is the
+increment in the surplus. This preserves the entire old law, even if
+the old labels have other dependencies.
+\end{definition}
+
+In particular many networks may be attached at once, also on overlapping
+pairs, by conditional independence given the old labels. Their increments
+add. If $K_N(x,y)$ denotes the kernel obtained by integrating the edge
+product over the internal vertices of $N$ under the product law, then
+a law as in Definition~\ref{def:attach} gives
+\begin{equation}\label{eq:terminal}
+ \Exp_Q\log K_N(X,Y)\ge \Delta(N).
+\end{equation}
+Indeed, apply \eqref{eq:jensen} conditionally given $X,Y$. The mean
+conditional relative entropy is $D(V(N))-I(X;Y)$ by the chain rule.
+
+\begin{lemma}[Adding a path to a walk]\label{lem:walk}
+At $M_k$ one can attach a path of length $k+2t$ with increment
+$I_{k+t}$, for any $k\ge1$ and $t\ge0$.
+\end{lemma}
+\begin{proof}
+Walk $t$ new steps from $X$, independently given $X$. The resulting
+label and $Y$ have law $M_{k+t}$ by reversibility. Fill the remaining
+$k+t$ steps by a bridge. The total cost for new labels is
+$tI_1+(k+t)I_1-I_{k+t}$, giving the claimed increment.
+\end{proof}
+
+\section{Adding paths across a cut of an even cycle}\label{sec:arcs}
+
+Choose opposite vertices $U,V$ of a cycle of length $2s$, where
+$s\ge2$. Use vertex names also for their labels. Give $(U,V)$ law
+$M_s$ and fill the two halves by conditionally independent bridges
+\[
+ U=A_0,\ A_1,\ldots,A_s=V,\qquad
+ U=B_0,\ B_1,\ldots,B_s=V .
+\]
+We call this the \emph{two-bridge law}. Its cost is $2sI_1-I_s$,
+so the cycle has surplus $I_s$. Each half separately is a stationary
+walk. We say an arc is \emph{cut} if $U$ or $V$ lies in its
+interior. An uncut arc of length $k\le s$ therefore has ends of
+law $M_k$.
+
+For $p,q\ge1$ and $k=p+q\le s$ write
+\[
+ X=A_p,\qquad Y=B_q,\qquad F_s(p,q)=\mathcal{L}(X,Y).
+\]
+This is the terminal law for an arc through the cut at $U$. Reversal of
+the walks gives the same description for an arc through $V$. We write
+$J(X,Y)=I(X;Y)$ and $c_T(X,Y)=I(X;Y\mid T)$ for $T=U,V$.
+
+\begin{lemma}[Two arcs]\label{lem:twoarcs}
+In the two-bridge law,
+\begin{equation}\label{eq:twoarcs}
+ J(X,Y)\ge I_s+c_U(X,Y)+c_V(X,Y),
+ \qquad c_U(X,Y)\le c_V(X,Y).
+\end{equation}
+A path of length $k$ can be attached at $F_s(p,q)$ with the law of the
+arc through $U$, and its increment is at least $I_s+c_V(X,Y)$.
+\end{lemma}
+
+\begin{proof}
+The two subpaths from $U$ to $X,Y$ are individually stationary walks.
+Given $U,X,Y$ their interiors are independent bridges. Indeed, conditional
+on $U,V,X,Y$ this follows by splitting the original bridges, and their
+laws do not use $V$. Thus the cost of the arc through $U$ is
+$kI_1+c_U(X,Y)$, since the dependence between the subpaths given $U$
+costs exactly the dependence between $X,Y$ given $U$. Similarly the
+other arc costs $(2s-k)I_1+c_V(X,Y)$. Applying \eqref{eq:glue} to these
+arcs, with intersection $\{X,Y\}$, gives the first bound.
+
+Conditional on $U$, one can move either time back by sampling the
+appropriate earlier position on the bridge from $U$ to that label.
+This transition does not need the opposite half, by the same splitting
+argument. Consequently $I(A_i;B_j\mid U)$ is nondecreasing in each
+time. By reversal and exchange of halves,
+\[
+ c_V(X,Y)=I(A_{s-q};B_{s-p}\mid U)\ge c_U(X,Y)
+\]
+because $p+q\le s$. Formula \eqref{eq:increment} for the arc through
+$U$ now gives $J(X,Y)-c_U(X,Y)\ge I_s+c_V(X,Y)$.
+\end{proof}
+
+We will need copies of portions of the original walks. The following
+observation allows a path to connect two copies of the same position.
+
+\begin{lemma}[Shared observations]\label{lem:obs}
+Suppose two coordinate families $A,C$ are available in one auxiliary
+law with single-coordinate marginals $\nu$. We wish to glue copies of
+these families identifying only a subset $S$ of their common positions.
+For each of finitely many indices $j$, choose a common position
+$w_j\notin S$ and join its two distinct copies by a path of length
+$2r_j$, where $r_j\ge1$. Positions may repeat. We can preserve both
+family marginals, give all new edges law $M_1$ and all new vertices
+law $\nu$, and keep the total cost at most
+\begin{equation}\label{eq:obs}
+ D(A)+D(C)-D(S)+2\sum_j r_j I_1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Before making copies, sample from each $w_j$ the final label $T_j$
+of a walk of length $r_j$. Use conditionally independent samples given
+the original coordinates. Retain only the final labels, denoted
+collectively by $T$. Each of $A$ and $C$ contains every starting
+position. Therefore
+\[
+ D(A,T)=D(A)+\sum_j I_{r_j},\qquad
+ D(C,T)=D(C)+\sum_j I_{r_j}.
+\]
+Glue the enlarged families conditionally independently over $(S,T)$.
+This subtracts $D(S,T)\ge D(S)$ from the sum of the two costs, and
+preserves each family's joint law with $T$. In particular each copy
+of $w_j$ has joint law $M_{r_j}$ with $T_j$. Fill the two halves of
+each new path by bridges to $T_j$. Their total additional cost is
+$2\sum_j(r_j I_1-I_{r_j})$, which proves \eqref{eq:obs}. All new
+midpoints have been included in the shared observations in one step.
+\end{proof}
+
+\begin{lemma}[Moving the two joins]\label{lem:join}
+Let $X,Y$ have law $F_s(p,q)$, with $k=p+q$. Suppose $t\ge1$ and
+$k+t\le s$. For any nonnegative integers $u,v$ with $u+v=t$, a path
+of length $L=k+2t$ can be attached in three consecutive pieces of
+lengths
+\begin{equation}\label{eq:pieces}
+ u,\qquad k+t,\qquad v .
+\end{equation}
+The increment is at least $I_s+c_U(X,Y)$, where $c_U$ is evaluated in
+the original two-bridge law. Each outside piece is a stationary walk.
+The middle piece has the law of the arc from $A_{p+u}$ through $U$
+to $B_{q+v}$.
+
+In addition, at either join, take positions equidistant from it on
+its two adjacent pieces. They must lie within those pieces, at positive
+distance from the join. Between any such positions we may simultaneously
+add finitely many paths of arbitrary positive even lengths, with new interiors. The
+same lower bound holds for the combined increment. These additions
+preserve the joint law of the two outside pieces and the separate law
+of the middle piece.
+\end{lemma}
+
+\begin{proof}
+In an auxiliary copy of the original two bridges, let
+$Z=A_{p+u}$ and $W=B_{q+v}$. Use three coordinate sets.
+\begin{itemize}
+\item $R_0$ is the arc from $X$ through $U$ to $Y$.
+\item $A$ consists of the pieces from $X$ to $Z$ and from $Y$ to $W$.
+A zero-length piece still contains its one endpoint.
+\item $C$ is the arc from $Z$ through $U$ to $W$.
+\end{itemize}
+In this auxiliary law $A\cup R_0=C$ and $A\cap R_0=\{X,Y\}$.
+By \eqref{eq:glue} and the arc costs from Lemma~\ref{lem:twoarcs},
+\begin{align}
+ D(A)&\le D(C)-D(R_0)+J(X,Y)\notag\\
+ &=tI_1+c_U(Z,W)-c_U(X,Y)+J(X,Y),\label{eq:outer}\\
+ D(C)&=(k+t)I_1+c_U(Z,W).\notag
+\end{align}
+
+Now make separate copies of $A$ and $C$, identifying just $Z,W$.
+The actual terminals $X,Y$ are in $A$. For example, when $u>0$ the
+occurrence of $X$ inside $C$ becomes a different vertex. Reading from
+$X$ to $Z$, then through the copy of $C$ to $W$, then back to $Y$,
+gives exactly \eqref{eq:pieces}. Conditional independence over $Z,W$
+gives cost $D(A)+D(C)-J(Z,W)$. Thus \eqref{eq:increment} and
+\eqref{eq:outer} give
+\begin{align*}
+ \Delta
+ &= L I_1-D(A)-D(C)+J(Z,W)+J(X,Y)\\
+ &\ge J(Z,W)-2c_U(Z,W)+c_U(X,Y)\\
+ &\ge I_s+c_V(Z,W)-c_U(Z,W)+c_U(X,Y)\\
+ &\ge I_s+c_U(X,Y).
+\end{align*}
+The last two steps use \eqref{eq:twoarcs} at the times $p+u,q+v$
+whose sum is $k+t\le s$.
+
+At the left join an allowed distance $h$ satisfies $1\le h\le u$.
+The two positions in the new path both came from the single position
+$A_{p+u-h}$ of the auxiliary walk. At the right join the corresponding
+position is $B_{q+v-h}$ for $1\le h\le v$. Hence Lemma~\ref{lem:obs}
+with $S=\{Z,W\}$ adds the requested paths within their edge costs.
+It preserves the marginals on $A$ and $C$. In particular the pair
+$X,Y$ retains its law, so the entire construction can finally be
+conditioned on this pair for attachment to an existing graph.
+\end{proof}
+
+\begin{remark}\label{rem:pieces}
+Number the vertices on the new path from $0$ to $L$. The joins have
+indices $u$ and $u+k+t$. An interval with neither join in its interior
+lies in a single piece. Its ends have the stationary law for their
+distance along the interval, except possibly in the middle piece
+when $U$ is interior to the interval. In that case they have law
+$F_s(p',q')$ with $p',q'\ge1$ and $p'+q'$ equal to the interval length.
+Only the separate marginals of the pieces are needed for this assertion.
+\end{remark}
+
+\begin{lemma}[Two protected arcs]\label{lem:protect}
+On a $2s$-cycle one can choose two opposite vertices avoiding the
+interiors of any two edge-disjoint arcs of lengths at most $s$.
+\end{lemma}
+
+\begin{proof}
+Let the lengths in cyclic order be $a,g,b,h$, with the protected arcs
+of lengths $a,b$ and the intervening gaps of lengths $g,h\ge0$. The
+integer intervals $[a,a+g]$ and $[a+g+b-s,s]$ intersect, since
+$a,b\le s$ and $a+g+b\le2s$. A vertex in their intersection and the
+one $s$ steps later lie in the respective closed gaps. For just one
+protected arc, its endpoint and the opposite vertex suffice.
+\end{proof}
+
+\section{A tree of cycles and parallel edges}\label{sec:tree}
+
+In a two-terminal series-parallel expression the leaves are edges.
+A series operation concatenates its children in order, identifying
+successive terminals. A parallel operation identifies all first
+terminals and all last terminals. No other vertices are shared.
+If an expression produces multiple edges, we retain their
+multiplicities both in counting edges and in kernel products.
+The graphs in the main theorems are simple. We call a graph
+$2$-connected if it has at least three vertices and remains connected
+after deletion of any one vertex. We merge adjacent operations of the same kind and require at least two
+children at each operation. The following form of the classical
+series-parallel decomposition is convenient. For the older reduction
+by series and parallel operations see Duffin
+\cite[Theorems 1, 2 and Corollary 4]{Duffin}.
+
+\begin{lemma}\label{lem:tree}
+Every $2$-connected simple graph $H$ with no $K_4$ minor has a tree
+representation with two kinds of nodes.
+\begin{itemize}
+\item Each $\cyc$-node is a simple cycle of length at least three.
+\item Each $\bond$-node consists of two vertices joined by at least
+three parallel edges.
+\end{itemize}
+Each tree edge joins unlike nodes. It pairs one edge in each node,
+called virtual, identifying their endpoints and deleting both edges.
+Every virtual edge occurs in exactly one such pair. The other edges,
+called real, are the edges of $H$. Across each tree edge the two sides
+share exactly the two indicated vertices. The nodes containing any
+given vertex form a connected subtree.
+
+If $H$ has no separating pair of adjacent vertices, all edges at
+$\bond$-nodes are virtual. Rooting the tree at any $\bond$-node then
+expresses $H$ as a parallel union of networks whose top operations
+are series. At every parallel operation within these networks, every
+child is a series expression.
+\end{lemma}
+
+\begin{proof}
+We first show by induction that for any fixed edge $e$ there is a
+vertex of degree two outside the ends of $e$. The triangle supplies
+the base case. If $H$ of order at least four were $3$-connected,
+deleting any vertex $w$ would leave minimum degree at least two, hence
+a cycle. The component containing $w$ after removal of that cycle's
+vertices has at least three neighbors on the cycle, by $3$-connectivity.
+Contracting the component and reducing the cycle to a triangle on
+three neighbors gives a $K_4$ minor.
+
+There is therefore a separating pair $a,b$. Each component after
+their deletion is adjacent to both, by $2$-connectivity. Choose a
+component avoiding both ends of $e$, which is possible since any
+surviving ends of $e$ lie in the same component. Take its induced
+subgraph together with $a,b$, adding $ab$ if absent. This smaller
+graph is a minor, using a path from $a$ to $b$ through another component.
+It is $2$-connected. After the deletion of any one vertex, a path
+between two remaining vertices in the original graph can have each
+excursion outside the smaller graph replaced by $ab$ or by a single
+vertex. Induction with designated edge $ab$ gives an internal vertex
+of degree two, whose degree in $H$ is the same.
+
+Suppress this degree-two vertex, joining its neighbors if necessary
+and retaining just one edge if they were already adjacent. The result
+is a minor, and is either a single edge or again $2$-connected by
+the same path replacement argument. Repeat until only $e$ remains.
+Reversing the steps subdivides an edge or adds a two-edge path parallel
+to an existing edge. The designated edge $e$ always survives. In
+particular $H-e$, with the ends of $e$ as terminals, has a two-terminal
+series-parallel expression. It starts on reversal with a two-edge path,
+and an addition parallel to $e$ is simply a new parallel alternative
+for the entire expression.
+
+Represent each series operation by a cycle with one edge per child,
+in order, and a closing edge to the parent. Represent each parallel
+operation by parallel edges for its children and one more for the
+parent. At the root the parent edge is the real edge $e$. The other
+real edges are the leaves. Pairing and deleting the virtual edges is
+exactly the gluing in the expression, which proves the intersection
+and connected-subtree assertions. This description can be read from
+any root. In particular, when opened towards a neighboring $\bond$-node,
+a $\cyc$-node supplies a series of at least two edges, each either real
+or expanded via another $\bond$-node. Thus each such side contains
+a path between its terminals with at least one internal vertex.
+
+Simplicity allows at most one real edge at a $\bond$-node. If present,
+its ends separate at least two other sides with internal vertices,
+contrary to the additional hypothesis in the last assertion.
+\end{proof}
+
+\subsection{A shortest path and the branches on it}
+
+For the order argument we will use only simple bipartite networks with
+a series operation at the root and no single-edge child of any parallel
+operation. We call such a network a \emph{branch}. This includes every
+path of length at least two. Put
+\[
+ b(N)=v(N)-2,\qquad
+ L(N)=\text{distance between the terminals of }N.
+\]
+Every branch has $L(N)\ge2$. A branch of distance two is precisely
+a two-edge path. Indeed, each child at the root has positive distance,
+and only a single edge can have distance one under the stated rules.
+
+\begin{lemma}[Intervals on a representative path]\label{lem:intervals}
+In a branch $N$ choose a shortest representative path by concatenating
+the representatives in series and choosing a shortest child in parallel,
+breaking ties arbitrarily. Let $L=L(N)$ be its length. At each parallel
+operation reached in this selection, set aside each unchosen child as
+a whole branch $N_i$ on an interval $D_i$ of the representative path.
+Write $a_i$ for the interval length, $L_i=L(N_i)$ and $b_i=b(N_i)$.
+Then
+\begin{equation}\label{eq:intervals}
+ \begin{gathered}
+ b(N)=L-1+\sum_i b_i,\qquad
+ 2\le a_i<L,\\
+ a_i\le L_i,\qquad L_i\equiv a_i\pmod 2,\qquad b_i\ge a_i-1.
+ \end{gathered}
+\end{equation}
+The intervals are pairwise edge-disjoint or nested, with equality
+allowed. For an inclusion-maximal interval $D$, the path on $D$
+together with all the branches on intervals contained in $D$ is exactly
+a parallel subexpression of $N$.
+\end{lemma}
+
+\begin{proof}
+At a series operation different children give edge-disjoint consecutive
+intervals. At a parallel operation all unchosen children have the same
+terminals as the selected one, have no smaller distance, and meet it
+only at the terminals. Continue only inside the chosen child. Its root
+is series, so any parallel operation encountered within it occupies
+a proper subinterval. The top operation of $N$ is itself series, giving
+$a_i<L$. This proves all intersection and containment assertions,
+including the description of the whole subexpression at a maximal
+interval. Its children are all branches. The parity follows from
+bipartiteness. The internal vertices of the set-aside branches are
+pairwise disjoint and off the representative path, giving the count.
+\end{proof}
+
+\section{Attaching a small branch}\label{sec:small}
+
+Two operations on a cycle play different roles. The first, in
+Lemma~\ref{lem:join}, fixes a particular terminal law. In the next
+operation we may change the dependence between the two halves.
+We use the latter only where the separate laws on the halves suffice.
+
+\begin{lemma}[Cutting at a midpoint]\label{lem:mid}
+Take two length-$s$ paths from $U$ to $V$ forming a cycle, $s\ge2$.
+Let $X,Y$ be their first vertices after $U$. Add a path of length
+$2r$, $r\ge1$, from $X$ to $Y$, with midpoint $W$. Each half-cycle
+together with its length-$r$ path to $W$ is a tree. The trees
+correspond by matching equal positions, with $X$ corresponding to
+$Y$. We may also add finitely many paths of positive even lengths
+between distinct corresponding vertices, with new interiors.
+
+There is an admissible law of surplus at least $I_s$ with each tree
+separately distributed as a stationary tree walk. No prescribed law
+on $(X,Y)$ is asserted.
+\end{lemma}
+
+\begin{proof}
+Use one stationary tree walk for the auxiliary law of both copies.
+Identify only $U,V,W$ initially. Apply Lemma~\ref{lem:obs} to the
+other corresponding pairs, sharing all additional midpoints at once.
+Each tree costs $(s+r)I_1$, and the shared cost
+$D(U,V,W)$ is at least $D(U,V)=I_s$. Since the two trees share no
+edges, \eqref{eq:obs} gives the surplus bound. In particular, any later
+attachment using a pair on a single tree may use its tree distance.
+\end{proof}
+
+The only exception we need to name in the two-bridge estimate is the
+following branch $E$. Start with a four-edge path and on a three-edge
+subpath add a parallel path of length five. Either orientation of the
+terminals is allowed. Thus $b(E)=7$ and $L(E)=4$.
+
+\begin{proposition}[Two terminal laws]\label{prop:branch}
+Fix a finite probability space with all atom masses positive and a
+symmetric Markov kernel on it. Let $N$ be a branch as in
+Section~\ref{sec:tree}, with $b=b(N)$ and $L=L(N)$. Suppose
+$2\le k\le L$ and $L\equiv k\pmod 2$.
+\begin{enumerate}
+\item If $b\le16$, one can attach $N$ at $M_k$. When $L=k$, the
+increment can be taken at least $I_k$.
+\item Let $s\ge3$, let $p,q\ge1$ satisfy $p+q=k\le s$, and suppose
+\[
+ b\le7,\qquad L\le2s-k .
+\]
+For $s=3,k=3$ require also $b\le4$. For $s=3,k=2$ exclude the branch
+$E$ in either orientation. Under these hypotheses one can attach
+$N$ at $F_s(p,q)$.
+\end{enumerate}
+No assertion of failure is made for any excluded case.
+\end{proposition}
+
+\begin{proof}
+We prove the two assertions together by strong induction on $b$.
+Use the representative path and notation of Lemma~\ref{lem:intervals}.
+Every set-aside branch has strictly fewer than $b$ internal vertices.
+The smallest branch has $b=1$ and is included in the first case below.
+
+\medskip
+\noindent\textbf{Case 1. The representative path has length $L=k$.}
+For $M_k$ take the representative path to be a stationary walk.
+By Lemma~\ref{lem:walk} this returns $I_k$. All remaining branches
+use $M_{a_i}$, so part 1 of the induction applies.
+
+For $F_s(p,q)$ take the representative path with the law of the
+short arc through $U$ from Lemma~\ref{lem:twoarcs}. The increment
+is nonnegative. A remaining branch with interval contained in a
+single half uses part 1. An interval with $U$ in its interior has
+terminal law $F_s(p',q')$ with $p'+q'=a_i$. For $s\ge4$,
+\[
+ L_i\le b_i+1\le 9-k\le 2s-a_i ,
+\]
+where $b\le7$ and $a_i\le k-1$. Thus part 2 applies. For $s=3,k=2$
+there is no proper interval of length at least two. For $s=3,k=3$,
+each $a_i=2$ and $b_i\le4-(3-1)=2$, so $L_i=2$ by parity and
+$N_i$ cannot be $E$. This completes both equal-length cases.
+
+\medskip
+\noindent\textbf{Case 2. Part 2 with $L>k$.}
+Write $L=k+2t$. Then $t\ge1$, $k+t\le s$ and
+\begin{equation}\label{eq:remaining}
+ L\ge4,\qquad \sum_i(a_i-1)\le\sum_i b_i\le8-L.
+\end{equation}
+Use Lemma~\ref{lem:join}. We can choose an integer $u$ from $0$ to
+$t$, giving joins at $u$ and $u+k+t$ on the representative path.
+First consider the intervals whose interiors contain neither join.
+By Remark~\ref{rem:pieces}, they use either part 1 of the induction
+or part 2 with $a_i\le k+t\le s$.
+
+For clarity, in the latter case $b_i\le4$, so $L_i\le5$. If $s\ge4$
+then $2s-a_i\ge4$. When it equals four, $a_i$ is even and hence
+$L_i\le4$. Otherwise $2s-a_i\ge5$. Thus $L_i\le2s-a_i$.
+For $s=3$ we necessarily have $k=2,L=4$. An interval of length two
+has $L_i\le4$ by parity and $b_i\le4$, ruling out $E$ as a child.
+An interval of length three has $L_i=3$ or $5$. The first possibility
+uses part 2 with $b_i\le4$. In the second possibility $N_i$ is a
+five-edge path using all four remaining internal vertices. That would
+make $N$ itself the excluded branch $E$.
+
+It remains to choose the joins. An integer position interior to some
+$D_i$ rules out at most one $u$, since the two ranges $[0,t]$ and
+$[k+t,L]$ are disjoint. Thus at most $8-L$ choices can have a join
+in some interval interior. If $L\ge7$ or if $L=6$ and $t\ge2$, this
+is less than $t+1$. There is then a choice requiring only the preceding
+attachments.
+
+In the remaining cases $4\le L\le6$ and $t=1$. The choices of join
+indices are $(0,L-1)$ and $(1,L)$. Suppose both are obstructed.
+An inclusion-maximal interval with position 1 in its interior starts
+at 0. One with $L-1$ in its interior ends at $L$. By nesting, the two are
+edge-disjoint. Otherwise the larger would have both positions in
+its interior and would be the whole path, which is impossible.
+If $L=4$ or $5$, at least one of the two has length two. If $L=6$,
+both have length two by \eqref{eq:remaining}. Choose one of the two maximal intervals that has length two.
+Use its midpoint as the interior join. Every interval cut at this
+join coincides with that same length-two interval, by maximality and
+nesting. The other end accounts for at least one internal vertex of
+an unchosen branch. Hence each cut branch has
+$b_i\le8-L-1\le3$ and even $L_i$. It is a path of length two or four,
+using the series-root observation in Section~\ref{sec:tree} when
+$L_i=2$. All these paths can be included simultaneously by the
+equal-distance construction in Lemma~\ref{lem:join}, at distance one
+on either side of the join. The other join is an endpoint. The laws
+on the three pieces are retained, so every remaining interval is
+covered by the preceding argument. This proves part 2 at size $b$.
+
+\medskip
+\noindent\textbf{Case 3. Part 1 with $L>k$.}
+Add a temporary reference path of length $k$ between the terminals,
+forming a cycle of length $2s=k+L$ with the representative path.
+Here $k<s<L$ and $s\ge3$. It suffices to construct an admissible law
+on the enlarged graph of nonnegative surplus for which the reference
+path alone is a stationary walk. Indeed, let $D_{\mathrm{all}}$ denote
+the total cost of this law. Since the reference path intersects $N$
+in exactly its terminals, \eqref{eq:glue} gives
+\begin{equation}\label{eq:erase}
+ \begin{aligned}
+ D(V(N)) &\le D_{\mathrm{all}}-kI_1+I_k,\\
+ \Delta(N)&\ge (e(N)+k)I_1-D_{\mathrm{all}}\ge0 .
+ \end{aligned}
+\end{equation}
+The terminal law is $M_k$. This argument needs only the marginal of
+the reference path, even if other labels carry information about its
+interior.
+
+\smallskip
+\noindent\emph{An interval of length at least $s$.}
+Choose an inclusion-maximal such interval $D$ of length $a$.
+Temporarily remove the parallel subexpression on $D$ from
+Lemma~\ref{lem:intervals}, leaving its terminals. In particular all
+the intervals equal to $D$ or contained in it are removed. Every other
+interval is edge-disjoint from $D$. Take the complementary arc,
+including the reference path, to be a stationary walk. The removed
+subexpression has distance $a$ and at most $b-(L-a)<b$ internal
+vertices, since it uses $a-1$ internal vertices on the representative
+path and at most $\sum_i b_i$ others. Its top operation
+is parallel. Attach \emph{each child} of this operation separately at
+$M_{2s-a}$. Every child is a branch with distance at least $a$, and
+\[
+ 2\le k\le2s-a\le a .
+\]
+All the distances have the required parity by bipartiteness. This
+uses part 1 only on strictly smaller branches. The remaining set-aside
+branches are attached by part 1 on the complementary arc. The original
+walk has surplus zero and every attachment has nonnegative increment.
+Now apply \eqref{eq:erase}.
+
+\smallskip
+\noindent\emph{All intervals have length less than $s$.}
+We use opposite cuts avoiding the interior of the reference path.
+For any such cuts, a branch on an uncut interval uses part 1. Even
+when cut, it can be attached by part 2 if
+\begin{equation}\label{eq:threshold}
+ b_i<\min(8,2s+1-a_i).
+\end{equation}
+Indeed $b_i\le7$ and $L_i\le b_i+1\le2s-a_i+1$, so parity gives
+$L_i\le2s-a_i$. If $s=3$ then $a_i=2$ and $b_i\le4$, which rules
+out the exception. All these attachments preserve the cycle law.
+
+If no intervals fail \eqref{eq:threshold}, protect just the reference
+path. If the failing intervals are all contained in a single one of
+them, protect that interval and the reference path by
+Lemma~\ref{lem:protect}. In either case \eqref{eq:erase} applies,
+because the cycle initially has surplus $I_s$ and the reference
+path is uncut. Otherwise there are two distinct inclusion-maximal
+intervals among the failing ones. They are edge-disjoint, and each has a branch
+with $b_i\ge\min(8,s+2)$.
+
+For $s\ge5$ this would give $b\ge5+2\cdot7>16$ since $L\ge6$.
+For $s=4$ one has $L\ge5$ and each of the two branches requires at
+least six internal vertices. To have $b\le16$ we need $L=5$ and
+both $b_i=6$. Both intervals must then have length three by
+\eqref{eq:threshold}, impossible on a path of length five.
+
+\smallskip
+\noindent\emph{The remaining six-cycle.}
+For $s=3$ we have $k=2,L=4$. The two maximal intervals have length
+two and cover the representative path. Every other interval has length
+two as well and coincides with one of them by nesting. Their branches
+use at most $16-3=13$ internal vertices in total, so at one position
+they use at most six. Cut at the midpoint $U$ of this position and the
+opposite vertex $V$. The latter is the common endpoint of the other
+position and the reference path. Thus these last two intervals each
+lie in one half.
+
+If all branches at the cut position have distance at most four, part 2
+of the induction applies to each, since each has at most six internal
+vertices. Suppose one instead has distance six. Its representative
+path uses five internal vertices. The one possible remaining internal
+vertex can only supply a two-edge path on the original cut interval or
+on a length-two interval of the six-edge path, by
+Lemma~\ref{lem:intervals}. Apply Lemma~\ref{lem:mid} with $r=3$ to
+the six-edge path. A two-edge path across the original cut interval
+joins the corresponding points $X,Y$. One across the midpoint $W$
+of the six-edge path joins the two points one step back from $W$.
+Such paths are included by shared observations. If the interval on
+the six-edge path has no $W$ in its interior it lies in a single tree,
+so Lemma~\ref{lem:walk} at $M_2$ suffices.
+
+The new coupling need not keep $F_3(1,1)$ at $X,Y$. It keeps each
+half-cycle separately a stationary walk. Hence the uncut position
+still has law $M_2$ on its ends, and the reference path still has its
+whole walk law. Part 1 of the induction works on the branches at the
+uncut position and \eqref{eq:erase} applies. This finishes the
+simultaneous induction.
+\end{proof}
+
+\section{A central cycle and the order bound}\label{sec:order}
+
+\begin{proposition}\label{prop:preliminary}
+Suppose a finite simple bipartite graph with no $K_4$ minor fails
+\eqref{eq:sid} and has at most 27 vertices. Every subgraph of least
+order among those that fail has exactly 27 vertices. It consists of
+a six-cycle split into three consecutive two-edge intervals, with
+one additional branch across each. Each additional branch has one of
+the following forms, up to exchange of its terminals.
+\begin{enumerate}
+\item The branch $E$ from Section~\ref{sec:small}, a four-edge path
+with a five-edge path added across a three-edge interval.
+\item A six-edge path with another three-edge path added across a
+three-edge interval having the midpoint of the six-edge path in its
+interior.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $H$ for a subgraph of least order that fails, and $n=v(H)$.
+Use Corollary~\ref{cor:minimal} and Lemma~\ref{lem:tree}. If the
+tree has no $\bond$-node then $H$ is an even cycle, for which the
+two-bridge law gives the assertion of \eqref{eq:sid}. Thus there is
+a $\bond$-node.
+
+\medskip
+\noindent\textbf{Choosing a center.}
+At any $\bond$-node the sides form a parallel union of branches, with
+internal vertex counts summing to $n-2\le25$. If all counts are at
+most 16, write $k\ge2$ for the least of their terminal distances.
+These distances have common parity. Start with just the terminals
+of law $M_k$, giving surplus $-I_k$. Attach each branch using part 1
+of Proposition~\ref{prop:branch}. A shortest one returns at least $I_k$,
+and all others have nonnegative increment. Lemmas~\ref{lem:entropy}
+and \ref{lem:type} contradict the assumed failure.
+
+It follows that at each $\bond$-node exactly one side has at least
+17 internal vertices. Orient the tree edge leading to that side
+away from the $\bond$-node, and its other incident edges towards it.
+Every edge now has one orientation. A finite oriented tree has a
+sink, necessarily a $\cyc$-node. Fix such a node as the center.
+At each neighboring $\bond$-node the side towards the center is the
+unique large side. All the other branches there have individually
+at most 16 internal vertices.
+
+\medskip
+\noindent\textbf{Bounding the number of vertices at each position.}
+For each virtual edge of the central cycle take the parallel family
+of branches away from the center at the neighboring $\bond$-node.
+Call this family position $i$. Choose one branch of minimum distance
+and take its representative path of length $a_i\ge2$. These paths,
+together with the real edges of the central cycle, form a simple
+cycle of even length $2s$. Write $w_i$ for the number of vertices
+used off the cycle at position $i$. Then
+\begin{equation}\label{eq:count}
+ n=2s+\sum_i w_i,\qquad
+ w_i=\sum_{N\text{ at }i} b(N)-(a_i-1).
+\end{equation}
+In particular $w_i$ counts the internal vertices in the other branches
+at that position and in all branches set aside inside the chosen one. Each of these
+individual branches has at most 16 internal vertices. Its attachment
+interval has length $k$ between 2 and $a_i$, and its own distance
+is at least $k$ with the same parity.
+
+If $a_i\ge s$ for any $i$, label the complementary arc as a stationary
+walk. Its length is at least two since the central node had at least
+three edges. It is at most $a_i$, so we can attach \emph{all} branches
+of that position, including the entire chosen one, by part 1 of
+Proposition~\ref{prop:branch}. All other positions need only attachments
+on the complementary walk. We can therefore assume $2\le a_i<s$
+throughout. In particular $s\ge3$.
+
+Choose opposite cuts and use the two-bridge law. A position not cut
+in its interior has all its attachment intervals in a single half
+and uses part 1. Even at a cut position we can make every attachment if
+\begin{equation}\label{eq:light}
+ w_i<\min(8,2s+1-a_i).
+\end{equation}
+Indeed, for a branch on an interval of length $k\le a_i$, its internal
+count is at most $w_i$ and its distance at most $w_i+1$. Parity
+therefore bounds the distance by $2s-k$. If its interval is cut,
+part 2 applies, since for $s=3$ one has $k=a_i=2$ and $w_i\le4$.
+Otherwise part 1 applies. Every such attachment retains the original
+cycle law. An interval cut at $V$ uses the same two-bridge description
+with $U,V$ exchanged, by reversibility. The positions themselves are edge-disjoint. If at most
+two fail \eqref{eq:light}, protect those two by Lemma~\ref{lem:protect}
+and attach all remaining branches. Thus at least three positions
+must fail \eqref{eq:light}.
+
+\medskip
+\noindent\textbf{The possible half-lengths.}
+If $s\ge5$ then each of these three positions has $w_i\ge7$.
+Equation \eqref{eq:count} gives $n\ge10+21=31$, a contradiction.
+
+If $s=4$, the thresholds in \eqref{eq:light} for $a_i=2,3$ are 7
+and 6, respectively. At most two positions can have length three,
+so $n\ge8+7+6+6=27$. Equality requires three positions of lengths
+$2,3,3$, with no gaps, and corresponding counts $7,6,6$.
+Cut the length-two position at its midpoint. The opposite vertex is
+the boundary between the other two positions. A representative
+path of length two comes from a two-edge path without extra branches.
+If any other branch there has distance eight, it uses all seven
+available internal vertices and is a single path. Apply
+Lemma~\ref{lem:mid} with $r=4$. Otherwise every distance there
+is at most six. This is precisely the bound $2s-k=6$ in part 2 of
+Proposition~\ref{prop:branch} for $k=2$, even for a branch with
+\emph{seven} internal vertices. In either case each of the two
+other positions lies in one half, where part 1 works. This excludes
+the equality case.
+
+If $s=3$, the three positions have length two each. If some $w_i\le6$
+we can cut that position at its midpoint and the opposite boundary.
+The final six-cycle argument of Proposition~\ref{prop:branch} applies
+at this position. Explicitly, at distances at most four use part 2.
+A branch at distance six uses five internal vertices on its
+representative path, and the single remaining vertex, if present,
+is handled by Lemma~\ref{lem:mid} or a bridge within one tree.
+The other two positions lie in the separate halves and use part 1.
+Consequently $n\ge6+3\cdot7=27$, and now each $w_i=7$.
+
+\medskip
+\noindent\textbf{Classifying a position with seven extra vertices.}
+Fix any one position. If its midpoint cut permits handling that
+position while leaving the two halves individually stationary and
+keeping nonnegative surplus, the other two positions use part 1.
+We list the remaining possibilities for the extra branches at this
+position. Each has even distance $2,4,6$ or $8$.
+
+If all distances are at most four, part 2 at $F_3(1,1)$ works
+unless a branch is $E$. This exceptional branch alone uses all seven
+vertices. A distance-eight branch, if present, is again the only
+branch and is a path. Lemma~\ref{lem:mid} works.
+
+A distance-six branch leaves just two internal vertices off its
+representative path. By Lemma~\ref{lem:intervals} and parity, the
+only possible further additions are two-edge paths across two-edge
+intervals, or a single three-edge path across a three-edge interval
+of the representative path. In this count an additional branch on
+the original two-edge position can only be a two-edge path, and a
+branch of distance two has no nested branch. A branch of distance
+three uses both remaining vertices on its representative path.
+
+Split the six-edge path at its midpoint $W$ using
+Lemma~\ref{lem:mid}. All two-edge paths across the original position
+or across an interval containing $W$ in its interior can be included
+simultaneously between corresponding points. An interval that does
+not contain $W$ in its interior lies in one of the two trees, including
+when $W$ is one endpoint. A path across it is attached by
+Lemma~\ref{lem:walk}. This leaves only a three-edge interval with
+$W$ strictly interior and a three-edge path across that interval.
+This is the second form stated in the proposition and uses all seven
+vertices. Since the position was arbitrary, the claim follows.
+\end{proof}
+
+\section{Excluding one form on 27 vertices}\label{sec:equal}
+
+We now integrate entire branches before choosing the final three
+labels. Two facts explain why the second form in
+Proposition~\ref{prop:preliminary} can be excluded. The first uses
+the lengths of \emph{all} simple terminal paths.
+
+\begin{lemma}[Equal terminal lengths]\label{lem:equal}
+Let $N$ be a two-terminal series-parallel network in which every
+simple path between the terminals has the same length $d$. Then
+for every finite symmetric Markov kernel $P$,
+\begin{equation}\label{eq:equal}
+ K_N(x,y)\ge f_d(x,y)^{1+\beta(N)}
+\end{equation}
+pointwise. The power on the right is a scalar power.
+\end{lemma}
+
+\begin{proof}
+Each terminal path in a subexpression extends to a simple terminal
+path in the full expression by choosing fixed paths elsewhere in
+series and following the given side in parallel. Thus every
+subexpression has the same equal-length property. Use binary
+operations and induct on the expression. For a single edge the
+inequality is equality. Parallel composition multiplies the kernels
+pointwise and adds their exponents $1+\beta$.
+
+For series composition let the two lengths be $d_1,d_2$ and the
+exponents $a,b$. The two functions
+$u(z)=f_{d_1}(x,z)$ and $v(z)=f_{d_2}(z,y)$ are probability densities
+in $z$. Set $h=a+b-1$. Applying H\"older's inequality to
+\[
+ uv=(u^a v^b)^{1/h}u^{(b-1)/h}v^{(a-1)/h}
+\]
+and omitting zero weights gives
+$\int u^a v^b\,d\nu\ge(\int uv\,d\nu)^h$.
+The latter integral inside the power equals $f_{d_1+d_2}(x,y)$.
+Since cycle ranks add in series, $h=1+\beta(N)$ as required.
+\end{proof}
+
+\begin{lemma}[Two samples given the same observation]\label{lem:posterior}
+Let $P$ be strictly positive, let $\rho$ be any probability law on
+$\Omega$, and let $a_1,\ldots,a_\ell$ be positive integers. There is a
+joint law of $X,Y$, both with marginal $\rho$, such that
+\begin{equation}\label{eq:posterior}
+ \Exp\log\left(\prod_{i=1}^{\ell}f_{2a_i}(X,Y)\right)
+ \ge I(X;Y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From a sample of law $\rho$ observe the final positions of independent
+walks of lengths $a_1,\ldots,a_\ell$ started at that sample.
+Write $\lambda=\nu^{\otimes\ell}$. The conditional and unconditional
+densities of the observation $Z$ with respect to $\lambda$ are
+\[
+ M(x,z)=\prod_{i=1}^{\ell} f_{a_i}(x,z_i),\qquad
+ h(z)=\int M(x,z)\,d\rho(x).
+\]
+Draw $Z$ with density $h$ and then $X,Y$ independently from the
+posterior law $M(x,Z)\,d\rho(x)/h(Z)$. Both marginals are $\rho$.
+The density of the pair with respect to $\rho^{\otimes2}$ is
+\[
+ g(x,y)=\int\frac{M(x,z)M(y,z)}{h(z)}\,d\lambda(z).
+\]
+By symmetry and composition of walk kernels, on the support of the pair,
+\begin{align*}
+ \prod_i f_{2a_i}(x,y)
+ &=\int M(x,z)M(y,z)\,d\lambda(z)\\
+ &=g(x,y)\Exp[h(Z)\mid X=x,Y=y].
+\end{align*}
+Taking logarithms, applying conditional Jensen, and averaging gives
+\[
+ \Exp\log\left(\prod_i f_{2a_i}(X,Y)\right)
+ \ge I(X;Y)+\int h\log h\,d\lambda \ge I(X;Y).
+\]
+This proves \eqref{eq:posterior}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Proposition~\ref{prop:preliminary} proves the assertion through
+26 vertices. On 27 vertices any violating graph is itself of least
+order among its violating subgraphs. Thus it has the form in that
+proposition. Suppose a position $xy$ is of the second form. Denote
+the third original vertex by $v$. Work first with a strictly positive
+$P$. The additional branch at $xy$ consists, up to reversal, of a
+one-edge path, two parallel three-edge paths, and a two-edge path
+in series. Indeed, the three-edge interval starts after step one or
+step two of the six-edge path. Hence the branch has cycle rank one
+and both terminal paths have length six. Including the original two-edge path, the
+kernel of this position therefore satisfies
+\[
+ K_{xy}\ge f_2\circ f_6\circ f_6
+\]
+by Lemma~\ref{lem:equal}.
+
+Sample $V$ of law $\nu$. Conditional on $V=v'$, use
+Lemma~\ref{lem:posterior} with $d\rho=f_2(v',\cdot)\,d\nu$ and
+$(a_1,a_2,a_3)=(1,3,3)$. On averaging over $V$, this gives
+\[
+ (V,X),(V,Y)\ \text{each of law }M_2,\qquad
+ \Exp\log K_{xy}(X,Y)\ge I(X;Y\mid V).
+\]
+At each of $vx,vy$ the two-edge path contributes
+$\Exp_{M_2}\log f_2=I_2$. Each additional branch has distance at
+least two of even parity and seven internal vertices. Part 1 of
+Proposition~\ref{prop:branch} and \eqref{eq:terminal} show that its
+terminal kernel has nonnegative expected logarithm under $M_2$.
+
+Integrate all vertices except $v,x,y$ under independent labels first.
+The resulting integrand is the product of the three position kernels.
+The cost of the three labels we just constructed is
+\[
+ D(V,X,Y)=2I_2+I(X;Y\mid V).
+\]
+Thus \eqref{eq:jensen} gives $\log t(H,P)\ge0$. This argument works
+with integrated kernels at the three positions and requires no
+additional edge constraints on the posterior samples. Apply
+Lemma~\ref{lem:type} to include kernels with zeros and all hosts.
+This excludes every graph having even one position of the second form.
+
+It follows that each position uses $E$. Orient it as $x\to y$ when
+the two parallel lengths three and five start at $x$ and end one
+edge short of $y$. Up to relabeling, an orientation of a triangle has
+outdegrees $1,1,1$ or $2,1,0$. These are exactly $\Qc,\Qt$.
+\end{proof}
+
+\subsection{The two tests on 27 vertices}
+
+The kernel of a position oriented from its first terminal to its
+second is
+\[
+ K=f_2\circ\bigl((f_3\circ f_5)P\bigr).
+\]
+The common edge from $z$ to $y$ is composed only after the two
+$x,z$ paths have been integrated. Integrating the three original labels
+then gives
+\begin{equation}\label{eq:qtraces}
+ t(\Qc,P)=\Tr(K^3),\qquad t(\Qt,P)=\Tr(K^\top K^2).
+\end{equation}
+Indeed, in a cyclic traversal of the transitive orientation one may
+choose two forward positions and one reversed position. For example,
+the arrows $x\to y$, $y\to v$, $x\to v$ give the integrand
+$K(x,y)K(y,v)K^\top(v,x)$ under $\nu^{\otimes3}$.
+Reversal transposes the kernel. No symmetry of $K$ is used. By
+Lemma~\ref{lem:type}, each graph is Sidorenko exactly when its
+respective trace is at least one for every finite probability space
+and symmetric Markov kernel as defined in Section~\ref{sec:cost}.
+Neither universal trace inequality is proved here.
+
+\section{The cycle rank bound}\label{sec:rank}
+
+We first find a subgraph that uses the entire available cycle rank in
+any putative violation at rank at most four. This step will apply
+even if the original graph has cut vertices or several components.
+
+\begin{lemma}[At most two virtual edges per cycle]\label{lem:twovirtual}
+Let $H$ be a $2$-connected simple bipartite graph with the tree in
+Lemma~\ref{lem:tree}, having no real edges at $\bond$-nodes.
+If every $\cyc$-node has at most two virtual edges, then $H$ is
+Sidorenko.
+\end{lemma}
+
+\begin{proof}
+For each $\bond$-node $b$ use the distance $d_b$ in $H$ between its
+terminals. In each $\cyc$-node $C$ assign length one to each real edge
+and length $d_b$ to the virtual edge paired with $b$. Each assigned
+length is a distance in $H$, so it is at most the sum of the others.
+The total is even by bipartiteness, since the parity of each length
+is determined by the colors of its ends. Write the total as $2s_C$.
+
+Temporarily expand each virtual edge into a path of its assigned length.
+By Lemma~\ref{lem:protect}, choose opposite cuts avoiding the interiors
+of all such paths. Use the two-bridge law and then keep only the labels
+on the vertices of the node. Each virtual pair has law $M_{d_b}$ and
+each real edge law $M_1$. If $m_C$ is the number of real edges in the
+node, its retained cost satisfies
+\begin{equation}\label{eq:local}
+ D(C)\le m_C I_1+\sum_{b\sim C} I_{d_b}-I_{s_C}.
+\end{equation}
+Indeed, the cycle cost before projection is $2s_C I_1-I_{s_C}$.
+Each path projected out is a stationary walk meeting the remainder
+at just its ends, so \eqref{eq:glue} decreases the cost by at least
+$d_b I_1-I_{d_b}$.
+
+Give each $\bond$-node $b$ the pair law $M_{d_b}$. Glue the node laws
+along the tree, starting at any root and gluing each next piece by
+conditional independence over the shared pair. This is possible because the
+nodes containing any vertex form a connected subtree and the shared
+laws agree. The cost is the sum of the node costs minus $I_{d_b}$
+for each tree edge incident with $b$, summed over $b$. Each incidence
+term in \eqref{eq:local} thus cancels, leaving one pair cost per
+$\bond$-node. The resulting law is admissible with
+\[
+ \sigma(H)\ge \sum_C I_{s_C}-\sum_b I_{d_b}.
+\]
+
+For each $b$ choose a shortest terminal path. It belongs to one side
+of $b$, opening at a neighboring cycle node $C(b)$. In that node it
+follows the complementary arc to the virtual edge for $b$, traversing
+the other positions in order. Indeed, each substituted network meets
+the rest only at its terminals and the path is simple. Its portion at
+each other virtual position is itself globally shortest between its
+ends, as a subpath of a shortest path. Thus the complementary arc has
+assigned length $d_b$, giving $s_{C(b)}=d_b$. A cycle node has at least
+three positive lengths, so at most one of them can equal half the sum.
+The $C(b)$ are therefore distinct. This cancels every negative term
+and proves the lemma by Lemmas~\ref{lem:entropy} and \ref{lem:type}.
+\end{proof}
+
+\begin{lemma}[Three doubled intervals]\label{lem:doubled}
+Suppose $H$ is a finite simple bipartite graph with no $K_4$ minor
+that fails \eqref{eq:sid}. It contains a simple cycle with three
+edge-disjoint intervals, each joined at its ends by one additional
+path. The three additional paths have pairwise disjoint interiors
+outside the cycle. In particular $\beta(H)\ge4$. If $\beta(H)=4$,
+this subgraph is the entire $2$-core of $H$ and itself fails
+\eqref{eq:sid}.
+\end{lemma}
+
+\begin{proof}
+Choose a violating subgraph of least order. By
+Corollary~\ref{cor:minimal} and Lemmas~\ref{lem:tree}
+and \ref{lem:twovirtual}, it has a cycle node with at least three
+virtual edges. Select three. At each of their neighboring
+$\bond$-nodes, choose two different sides away from the cycle node
+and take one terminal path in each. At any other virtual edge of the
+cycle node, take just one path in its expansion. The intersection
+property of the tree gives the required configuration, allowing
+successive doubled intervals to share an endpoint.
+
+The cycle has rank one and each extra path raises the rank by one.
+If $\beta(H)=4$, every other edge of the original $H$ is a bridge.
+Indeed the binary cycle space has dimension $\beta(H)$, as seen by
+taking the fundamental cycles of edges outside a spanning forest.
+Any cycle using an edge outside the configuration would give a vector
+independent of the four-dimensional space supported on the configuration. Consequently the rest consists
+of attached trees, tree components and isolated vertices. Deleting
+leaves and isolated vertices leaves exactly this configuration.
+For a Markov kernel, integrating a leaf changes no density, since a
+row integrates to one. The same holds for an isolated vertex. Hence
+Lemma~\ref{lem:type} transfers failure from $H$ to its $2$-core.
+\end{proof}
+
+\subsection{Which opposite cuts are available?}
+
+Choose the shorter of the two paths at each doubled interval, breaking
+ties arbitrarily, to form the cycle of length $2s$. Write its three
+selected intervals as $D_i$, of lengths $a_i$, and the other paths
+as having lengths $b_i\ge a_i$. The two lengths at a position have
+the same parity. Between successive selected intervals there is a
+gap, possibly of length zero. Let $G_i$ be the vertex set of the gap
+between the two intervals other than $D_i$, including both endpoints.
+A zero-length gap contributes its one vertex.
+
+\begin{lemma}\label{lem:gap}
+If this configuration fails \eqref{eq:sid}, then $a_i<s$ for all
+$i$. For every vertex $V\in G_i$ the opposite vertex $U$ lies
+strictly inside $D_i$. Let $p(V),q(V)$ be the two lengths into which
+$U$ divides $D_i$ and set
+\begin{equation}\label{eq:d}
+ d_i=\min_{V\in G_i}|p(V)-q(V)|.
+\end{equation}
+Then
+\begin{equation}\label{eq:range}
+ d_i>0,\qquad a_i\ge3,\qquad
+ 2s-a_i+2\le b_i\le2s+d_i-2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If some $a_i\ge s$, label its complementary arc as a stationary walk
+and use Lemma~\ref{lem:walk} to attach both paths there and the
+two other additional paths. This works since $2s-a_i\le a_i\le b_i$.
+Similarly, if two opposite cuts avoid all three interval interiors,
+the two-bridge law and that lemma suffice.
+
+Otherwise the opposite of every gap vertex belongs to some interval
+interior. As a vertex runs across a closed gap, the opposite vertices
+run consecutively through a single interval interior, since they
+cannot pass a boundary vertex. It cannot be an adjacent interval.
+In that case the gap endpoint it shares with the interval would have
+its opposite point in an interval of length less than $s$ starting
+or ending there. This proves the assertion about $G_i$.
+
+Fix $i$, minimizing \eqref{eq:d} over the indicated gap, and take
+the corresponding cuts $U,V$. Each other interval lies entirely in
+a half-cycle. The endpoints $X,Y$ of $D_i$ occur on different halves
+at distances $p,q$ from $U$, ordered so that $p\le q$. Thus
+$p+q=a_i$ and $d=q-p=d_i$.
+
+If $b_i\le2s-a_i$, take the two-bridge law. For $b_i=a_i$ use
+Lemma~\ref{lem:twoarcs}. Otherwise $b_i=a_i+2t$ with $a_i+t\le s$,
+so Lemma~\ref{lem:join} attaches that path at $F_s(p,q)$.
+Lemma~\ref{lem:walk} attaches both remaining paths.
+
+For the other length test write $b_i=2r+d$, with $r\ge p\ge1$.
+Here we change the coupling of the two halves. Start with one
+stationary $s$-step walk from $U$ to $V$. At its time $p$, generate
+the final label $T$ of an extra $r$-step walk, independently given the
+label there. Its joint laws with the labels at times $p$ and $q$ are
+$M_r$ and $M_{r+d}$ respectively, by reversibility. Use two copies
+of the original walk with this observation, glued conditionally
+independently over $U,V,T$. Each enlarged copy costs $sI_1+I_r$,
+and $D(U,V,T)\ge I_s$. Use time $p$ of the first half as $X$ and
+time $q$ of the second as $Y$. The joint laws with $T$ have been
+retained, so we may fill bridges of lengths $r$ and $r+d$ from
+$X,Y$ to $T$. The cost so far is at most
+\begin{align*}
+ &2(sI_1+I_r)-I_s+(rI_1-I_r)+((r+d)I_1-I_{r+d})\\
+ &\hspace{2em}=(2s+b_i)I_1-I_s+I_r-I_{r+d}.
+\end{align*}
+The surplus is at least $I_s+I_{r+d}-I_r$. This is nonnegative if
+$d=0$ or if $r\ge s$. Each half separately still has the stationary
+walk law, so the other two paths can be added by Lemma~\ref{lem:walk}.
+
+Failure thus requires $d_i>0$ and $2s-a_i<b_i<2s+d_i$. The presence
+of an interior cut which is not a midpoint forces $a_i\ge3$.
+Both strict bounds have the parity of $a_i$, giving \eqref{eq:range}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Lemma~\ref{lem:doubled} deals with $\beta(H)\le3$. In the remaining
+case of a violation at rank four, the $2$-core is the preceding
+configuration. Write $g=2s-\sum_i a_i$ for the sum of the gap lengths.
+Lemma~\ref{lem:gap} gives $2s\ge9$, hence $s\ge5$, and
+\begin{equation}\label{eq:corecount}
+ v(\text{core})=2s+\sum_{i=1}^3(b_i-1)
+ \ge 6s+3+g .
+\end{equation}
+For $s\ge6$ this is at least 39. For $s=5$, the three interval
+lengths are $3,3,4$ or $3,3,3$, up to permutation. In the first case
+there is no gap of positive length. The midpoint of the four-edge
+interval is opposite the common endpoint of the two three-edge
+intervals, giving $d_i=0$ for the four-edge interval. This is excluded.
+In the second case there is one gap of length one and $d_i=1$ for
+each $i$. The bounds in \eqref{eq:range} both equal nine, which gives
+exactly the graph $R$ on 34 vertices.
+
+For a violation at order 39 with a different core we must have
+$s\ge6$. Then equality holds throughout \eqref{eq:corecount},
+$s=6$, $g=0$ and $b_i=14-a_i$ for each $i$. Since
+$3\le a_i<6$ and the three lengths sum to 12, their multiset
+is $\{4,4,4\}$ or $\{3,4,5\}$. With three fours the midpoint of
+each interval lies opposite the boundary between the other two.
+This would give $d_i=0$. The remaining lengths are $3,4,5$ with
+partners $11,10,9$. Every ordering of three intervals is equivalent
+up to rotation and reversal. Thus this core is $R'$ and uses all
+39 vertices. This proves the rank-restricted assertions.
+\end{proof}
+
+\begin{remark}\label{rem:gap}
+The restriction $V\in G_i$ in \eqref{eq:d} matters. On a 12-cycle with
+intervals $[0,3],[3,7],[7,12]$, identifying 12 with 0, the midpoint 5
+of the second interval is opposite 11, inside the third interval.
+That choice would cut two intervals. For the second interval the
+allowed gap is $\{0\}$, so the cut inside it is at 6 and $d_2=2$.
+This is precisely the configuration in $R'$. The restriction to
+cycle rank at most four is essential to the scope of the argument.
+We draw no conclusion classifying violations of higher rank at order 39.
+\end{remark}
+
+\section{Remaining tests and scope}\label{sec:limits}
+
+For $R$ let $A=f_3\circ f_9$. Integrating the
+internal vertices of the three pairs of paths and retaining the
+single gap edge gives
+\begin{equation}\label{eq:rtrace}
+ t(R,P)=\Tr(PA^3).
+\end{equation}
+Write $B_i=f_i\circ f_{14-i}$ for $i=3,4,5$. For $R'$ the same
+integration around the triangle of endpoints gives
+\begin{equation}\label{eq:rprimetrace}
+ t(R',P)=\Tr(B_3 B_4 B_5).
+\end{equation}
+Thus the remaining questions from \eqref{eq:qtraces},
+\eqref{eq:rtrace} and \eqref{eq:rprimetrace} ask whether each of
+the following bounds holds for
+every symmetric Markov kernel on every finite probability space as
+in Section~\ref{sec:cost}.
+\[
+ \Tr(K^3)\stackrel{?}{\ge}1,\qquad
+ \Tr(K^\top K^2)\stackrel{?}{\ge}1,\qquad
+ \Tr(PA^3)\stackrel{?}{\ge}1,\qquad
+ \Tr(B_3 B_4 B_5)\stackrel{?}{\ge}1 .
+\]
+All powers inside these traces use operator composition.
+By the two theorems and Lemma~\ref{lem:type}, a positive answer for
+both traces in \eqref{eq:qtraces} would extend the order bound to 27,
+and a positive answer for \eqref{eq:rtrace} would extend the rank-four
+bound to 38. Positive answers for both rank-four tests would
+extend that bound to 39. The proofs require no separate hypothesis on the depth of
+a series-parallel expression. In part~1 of
+Proposition~\ref{prop:branch} the bound of 16 internal vertices
+is sufficient for attachment at the specified walk law $M_k$.
+We make no claim that it is sharp.
+
+The bounds through orders 26 and 33, the simultaneous induction for two types of
+attachment and the reduction to traces come from the original
+investigation. A subsequent AI review suggested the degree test
+distinguishing the two orientations. In preparing this draft we made
+explicit the one-sided cost bound for forgetting an auxiliary path
+and used the same two-bridge argument in the order and rank proofs.
+An AI reading of the rank proof during preparation also pointed out
+the order-39 consequence of its equality conditions, which we have
+included here. The original discussion singled out $R'$ as a test
+case without making that deduction.
+
+Koch \cite[pp.~2 and 13, reference 3]{Koch} mentions a planar
+17-vertex example of Le. The graph in Le's preprint
+\cite[\S1, equation (1.1)]{Le} is a subdivision of the triangular
+prism. Shorten each replacement path to one edge by contractions,
+keeping the six original vertices distinct. Contracting one of the two triangles to a single
+vertex then leaves the opposite triangle joined to that vertex by
+the three rungs, hence gives a $K_4$ minor. Thus this pattern is
+outside the class of our order bounds. This comparison uses only
+the definition of the graph. None of the external counterexample
+constructions is used in the proofs above.
+
+\begin{thebibliography}{9}
+
+\bibitem{Duffin}
+R.~J.~Duffin,
+\emph{Topology of series-parallel networks},
+J. Math. Anal. Appl. \textbf{10} (1965), 303--318.
+\href{https://www.sciencedirect.com/science/article/pii/0022247X65901253}{doi:10.1016/0022-247X(65)90125-3}.
+
+\bibitem{ILL}
+S.~Im, R.~Li and H.~Liu,
+\emph{Sidorenko's conjecture for subdivisions and theta substitutions},
+Combin. Probab. Comput. \textbf{35} (2026), 269--279.
+\href{https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/sidorenkos-conjecture-for-subdivisions-and-theta-substitutions/7587A22E3A717B29DBAB2A6E99875345}{doi:10.1017/S0963548325100242}.
+
+\bibitem{Koch}
+J.~Koch,
+\emph{A cubic counterexample to Sidorenko's inequality},
+\href{https://hexagonmath.org/2612.08764v1}{Hexagon 2612.08764v1}
+(2026).
+
+\bibitem{Le}
+L.~V.~H.~Le,
+\emph{A completely positive self-contained counterexample to the KNRS
+and Sidorenko conjectures on a 17-vertex, 20-edge planar bipartite graph},
+\href{https://doi.org/10.5281/zenodo.25264258}{Zenodo, preliminary v1}
+(16 December 2026), \S1, equations (1.1)--(1.2).
+
+\bibitem{LiSz}
+X.~Li and B.~Szegedy,
+\emph{On the logarithmic calculus and Sidorenko's conjecture},
+Acta Math. Hungar. \textbf{177} (2025), 450--463.
+\href{https://doi.org/10.1007/s10474-026-01582-2}{doi:10.1007/s10474-026-01582-2}.
+Lemma and page references are to the preprint
+\href{https://arxiv.org/abs/1107.1153v1}{arXiv:1107.1153v1} (2011).
+
+\bibitem{LiXu}
+R.~Li and C.~Xu,
+\emph{Counterexamples to the KNRS conjecture from subdivisions of $K_4$},
+\href{https://hexagonmath.org/2612.01621v1}{Hexagon 2612.01621v1}
+(2026).
+
+\bibitem{Sid}
+A.~F.~Sidorenko,
+\emph{Inequalities for functionals generated by bipartite graphs},
+Diskretnaya Matematika \textbf{3} (1991), no.~3, 50--65.
+English translation, Discrete Math. Appl. \textbf{2} (1992), 489--504.
+\href{https://www.mathnet.ru/eng/dm804}{Math-Net.Ru dm804}.
+
+\bibitem{SzInfo}
+B.~Szegedy,
+\emph{An information theoretic approach to Sidorenko's conjecture},
+\href{https://arxiv.org/abs/1406.6738v3}{arXiv:1406.6738v3} (2015).
+
+\bibitem{SzSparse}
+B.~Szegedy,
+\emph{Sparse graph limits, entropy maximization and transitive graphs},
+\href{https://arxiv.org/abs/1504.00858v1}{arXiv:1504.00858v1} (2015).
+
+\end{thebibliography}
+\end{document}

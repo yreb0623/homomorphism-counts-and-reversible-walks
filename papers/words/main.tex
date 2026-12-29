@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prescribing traces of matrix words with transposes},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\words}{\mathcal W}
+\newcommand{\walks}{\mathcal P}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Prescribing traces of matrix words with transposes}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Let a finite list of nonempty words in matrix variables and their
+transposes be given, allowing symmetric variables as well. Identify
+cyclic shifts and transposed reversals, and exclude words cyclically
+of the form \(uu^*\). If at least one class remains, we can prescribe
+arbitrary real traces for the remaining distinct classes simultaneously
+in dimension equal to the sum of their lengths. An empty list needs
+no constraints and dimension one suffices. For a linear combination
+with a nonzero part of highest positive degree \(n\), if every word
+of that degree after combining terms is outside the cyclic squares,
+we obtain both signs in dimension \(n\). Qualitative simultaneous prescription follows by a
+short argument from Garbe and Wei's one-word theorem. We obtain the
+dimension bound independently by separating closed walks according to
+the reflection symmetries of the words they read.
+\end{abstract}
+
+\section{The interpolation problem}\label{sec:problem}
+
+Assign a matrix to traversal of an edge and its transpose to traversal
+in reverse. Each closed walk now determines a trace. A walk followed
+by its exact reverse always gives a nonnegative trace.
+For other walks, a matrix assignment making one trace negative can
+generate unwanted terms in all the others. How large must the common
+matrices be to control the traces together? We encountered this problem
+in trying to distinguish orders of traversing edges on short cycles.
+
+Let the finite alphabet \(\mathcal A\) have an involution
+\(a\mapsto a^*\). Fixed letters are allowed. Use real \(d\times d\)
+matrices \(A_a\) subject only to \(A_{a^*}=A_a^{\mathsf T}\).
+For a nonempty word \(w=a_0\cdots a_{n-1}\) let
+\[
+  w^*=a_{n-1}^*\cdots a_0^*,\qquad
+  \tau_w(A)=\Tr(A_{a_0}\cdots A_{a_{n-1}}).
+\]
+The trace is unnormalized. Identify words related by cyclic shifts
+and the operation \(w\mapsto w^*\), which preserve this trace.
+A \emph{cyclic square} is a class containing \(uu^*\).
+Such words have even length. Their traces are sums of squares of
+entries, so they cannot accept arbitrary real prescriptions.
+The condition is stronger than agreement with the formal transpose
+up to cyclic shift. A fixed letter to an odd power has the latter
+symmetry.
+
+\begin{theorem}\label{th:prescribe}
+Take a nonempty finite set \(\words\) of distinct word classes,
+none a cyclic square. For any real targets \(t_w\), one assignment in
+dimension \(d=\sum_{w\in\words}|w|\) gives
+\[
+                   \tau_w(A)=t_w\qquad(w\in\words).
+\]
+\end{theorem}
+
+Thus, after combining equivalent words, the exclusion of cyclic squares
+is necessary and sufficient for arbitrary prescription.
+For an empty list dimension one suffices.
+
+\begin{theorem}\label{th:sign}
+In a real linear combination of traces of nonempty words and a scalar
+constant, combine coefficients of equivalent words and remove zero
+coefficients. Suppose a term of positive length remains, and all
+terms of the maximum remaining length \(n\) are outside the cyclic
+squares. The combination takes both signs already in dimension \(n\).
+\end{theorem}
+
+Garbe and Wei \cite[Definition 2.3 and Theorems 2.4, 2.7]{GW}
+characterize universal trace nonnegativity for individual words,
+including mixtures of symmetric variables and transpose pairs.
+Their term \emph{symmetric} for words means a cyclic square here.
+We impose no positive semidefinite restriction on fixed letters, so
+the different classification of \cite[Theorem 2.8]{GW} is outside our
+setting. In Section~\ref{sec:qual} we show how the one-word theorem
+already yields the existence part of Theorem~\ref{th:prescribe}.
+The later proof of both theorems is independent of this input.
+
+Other trace interpolation settings include the tracial Nullstellensatz
+for free variables of Klep and \v Spenko \cite{KS} and the truncated
+tracial moment problem of Burgdorf and Klep \cite{BK}.
+Our variables may be linked by transpose. We prescribe just selected
+coordinates, leaving the other moments free. We make no claim that
+the dimension bound is optimal.
+
+\section{A qualitative consequence of a one-word theorem}\label{sec:qual}
+
+For each \(w\in\words\) we first construct an assignment \(C_w\)
+whose trace vanishes exactly on \(w\) within the list.
+Let \(n=|w|\). For another class \(u\) of length \(n\), the two trace
+polynomials are distinct in size \(n\), and hence in every larger size
+by padding with zeros. For \(n\ge3\), write \(w\) on a directed circle
+with \(n\) vertices. The product of the generic matrix entries along
+one full turn occurs with positive coefficient in \(\tau_w\). Each
+independent entry specifies its unordered index pair, with the letter
+transposed when the direction is reversed. Thus a walk contributing
+the same monomial must traverse each edge once. It reads a cyclic
+shift of \(w\) or \(w^*\).
+For \(n=2\), set \(z_a=(A_a)_{12}\), so \((A_a)_{21}=z_{a^*}\).
+The monomial \(z_a z_{b^*}\) of \(\tau_{ab}\) can occur for \(cd\)
+only if the multiset \(\{a,b^*\}\) equals \(\{c,d^*\}\) or
+\(\{c^*,d\}\). Both possibilities imply that \(cd\) is in the same
+class, including when letters are fixed. For length one scalar
+assignments distinguish the involution orbits.
+
+By \cite[Theorem 2.7]{GW} there is a finite assignment with negative
+trace at \(w\). Pad to size at least \(n\). In the nonempty open
+set of assignments with that strict sign, avoid the zero sets of
+the finitely many nonzero differences of trace polynomials just
+considered. Write \(\tau_w=-b<0\) there. Attach two scalar direct
+summands \(x,y\) to every letter, the same for all letters, with
+\(0<x<y\) and \(x^n+y^n=b\). This makes the trace of \(w\) zero and
+leaves all other length-\(n\) traces nonzero. For length \(m\ne n\),
+the added trace has derivative
+\[
+ \frac{d}{dx}(x^m+y^m)=m x^{n-1}(x^{m-n}-y^{m-n}),
+ \qquad y=(b-x^n)^{1/n}.
+\]
+It has constant nonzero sign on \(0<x<(b/2)^{1/n}\).
+Avoiding finitely many points therefore yields \(C_w\).
+
+To isolate \(u\), take the tensor product letter by letter of all
+\(C_w\) with \(w\ne u\), using scalar ones for an empty product.
+Traces of a fixed word multiply under this operation. Thus only \(u\)
+has nonzero trace. Tensoring also with a negative witness for \(u\)
+gives the other sign. Reserve both blocks and scale all letters in
+each by a common nonnegative factor, using the zero factor on an
+unused block. This allows any value at \(u\) by homogeneity of degree
+\(|u|\). Direct sum over \(u\) gives the whole list in a size
+independent of the targets. Tensor products can make the dimension
+large. For a single common length, one scalar summand \(b^{1/n}\)
+already suffices at the zeroing step.
+
+\section{Ordering words by their local reflections}\label{sec:reflection}
+
+We now prove the dimension bound. Choose a representative of each
+class in \(\words\), put \(N=\max_{w\in\words}|w|\), and extend each
+representative \(w=a_0\cdots a_{n-1}\) periodically in both directions.
+At position \(i\) the reflection condition to radius \(j\) is
+\begin{equation}\label{eq:rad}
+           a_{i+h}=a_{i-1-h}^*\qquad(0\le h<j).
+\end{equation}
+It compares the two readings starting at \(i\) and proceeding
+outwards. Let \(m_j(w)\) count positions modulo \(n\) satisfying
+\eqref{eq:rad}. These counts are invariant under the two equivalences.
+An even word of length \(2s\) is a cyclic square exactly when
+\(m_s(w)>0\), by reading its two halves from such a position.
+Odd words may also have reflection positions.
+
+Order the representatives by increasing lexicographic order of
+\[
+          \rho(w)=\left(m_j(w)/n\right)_{j=1}^{N}.
+\]
+Break ties by shorter length first, then arbitrarily, and denote strict
+precedence by \(\prec\). Normalizing the counts allows comparison of
+walks of unequal lengths.
+
+For a fixed \(w\) make a circle with \(n\) vertices labelled modulo
+\(n\) and \(n\) edges. Edge \(i\) reads \(a_i\) from \(i\) to \(i+1\)
+and \(a_i^*\) in reverse. In length two distinguish the parallel
+edges, and in length one distinguish both directions of the loop.
+A walk records an edge and direction at each step. Give a forward
+step sign \(+1\), a backward step sign \(-1\). Their sum is a multiple
+of \(n\) on a closed walk. Call it a walk of zero winding if the sum
+is zero. A reversal is a change of sign, including across the junction
+from last to first.
+
+Let \(\walks_w\) consist of
+\begin{itemize}
+\item all closed walks reading one of the chosen representatives
+\(u\prec w\) in \(|u|\) steps, and
+\item all closed walks of zero winding reading \(w\) in \(n\) steps.
+\end{itemize}
+If \(P\) has length \(k\), let \(c_i(P)\) count uses of edge \(i\)
+in either direction and write \(c(P)=(c_i(P))_{i=0}^{n-1}\).
+
+\begin{lemma}\label{lem:separate}
+The convex hull of \(c(P)/|P|\) for \(P\in\walks_w\) does not contain
+the uniform vector \((1/n,\ldots,1/n)\).
+\end{lemma}
+\begin{proof}
+Suppose it does. Choose a walk with the convex combination as its
+probability law, then, conditional on the walk, choose one of its cyclic times
+uniformly. Its outgoing edge is uniform.
+Its current vertex is also uniform, since on each closed walk the
+arrivals at a vertex equal its departures and their sum equals the
+uses of its two incident edges, counting a loop twice.
+
+Let \(u\) be the word read by the chosen walk, \(k=|u|\).
+We prove successively for \(j=1,\ldots,N\) that on every walk of
+positive probability,
+\begin{equation}\label{eq:equal}
+ m_j(u)/k=m_j(w)/n
+\end{equation}
+and that every reversal occurs at a vertex satisfying \eqref{eq:rad}
+for \(w\) at radius \(j\).
+
+At a time on the walk, read \(j\) steps in each time direction
+away from that time, transposing letters when retracing a step.
+In each direction the reading agrees with following its initial
+direction on the circle for all \(j\) steps. This is immediate for
+\(j=1\). Inductively, use the walk repeated periodically and straighten
+each side beginning at its last internal reversal. The remaining
+straight part there has length at most \(j-1\), so by reflection
+at that vertex the same word is read on continuing in the incoming
+direction. The earlier reversals have not moved. Repeating proves
+the assertion. This argument compares readings and does not require
+the modified segment to close, even when \(j>k\).
+
+Thus every visit to a vertex counted by \(m_j(w)\) contributes a time
+counted by \(m_j(u)\). At a reversal the initial directions of the
+two outward readings agree, so the time is counted in any case.
+Uniformity of the vertex at the random time gives
+\(\E[m_j(u)/k]\ge m_j(w)/n\).
+By the preceding equalities for smaller \(j\) and
+\(\rho(u)\le_{\rm lex}\rho(w)\), the reverse inequality holds on
+each walk. This forces \eqref{eq:equal} throughout the support and
+excludes every reversal at a vertex without the required reflection.
+This proves the induction.
+
+All supported walks now read words with \(\rho(u)=\rho(w)\), so the
+tie break gives \(k\le n\). A closed walk of length \(k<n\) has zero
+winding. At length \(n\) nonzero winding would be one straight turn,
+which reads the class of \(w\) and is excluded from \(\walks_w\).
+Hence all the walks have zero winding, positive even length and a
+reversal. At that time the read word \(u\) satisfies the reflection
+condition to radius \(N\), so \(m_N(u)>0\). Since \(N\ge k/2\),
+the even word \(u\) is a cyclic square, a contradiction. It is the
+length of the read word that gives evenness here.
+\end{proof}
+
+The hull is generated by a finite set. Strong separation, subtracting
+the mean of the separating coefficients, gives real numbers
+\(\alpha_0,\ldots,\alpha_{n-1}\) with
+\begin{equation}\label{eq:sep}
+   \sum_i\alpha_i=0,\qquad
+   \sum_i c_i(P)\alpha_i<0\quad(P\in\walks_w).
+\end{equation}
+All normalized vectors have coordinate sum one, justifying the
+subtraction. For an empty set of walks take all coefficients zero.
+
+\section{One block per word}\label{sec:block}
+
+For \(w\) of length \(n\), start a block of \(n\times n\) zero
+matrices. Choose \(T>1\) and let \(z_w\in[-1,1]\) vary.
+Give edge \(i\) weight \(T^{\alpha_i}\), multiplying also by \(z_w\)
+on edge zero only. Add that weight to entry \((i,i+1)\) of the
+matrix for \(a_i\) and to entry \((i+1,i)\) of the matrix for
+\(a_i^*\), taking indices modulo \(n\). Always add, even when the
+entries coincide. This respects transpose. By expanding products,
+the trace for \(u\) is the sum over closed walks reading that word.
+This accounts for the two directions of a loop with a fixed letter
+and for parallel edges in length two.
+
+There are \(q_w\ge1\) straight turns reading the representative \(w\).
+They contribute \(q_w z_w\), by \eqref{eq:sep}.
+Scale all matrices in this block by \((B_w/q_w)^{1/n}\), for any
+fixed \(B_w>0\). Its main term becomes \(B_w z_w\).
+Every other contribution to \(w\), and every contribution to an
+earlier \(u\), comes from walks of \(\walks_w\). Each such walk
+of length \(k\) contributes
+\[
+ (B_w/q_w)^{k/n}\,T^{\sum_i c_i(P)\alpha_i}z_w^{c_0(P)} .
+\]
+Consequently the sum of absolute coefficients of the corresponding
+error polynomial tends to zero as \(T\to\infty\). This statement is
+only needed for the present and earlier words.
+
+\begin{proof}[Proof of Theorem~\ref{th:prescribe}]
+Let \(b=|\words|\). Write \(\|F\|_{\rm c}\) for the sum of absolute
+values of polynomial coefficients. Construct the blocks in order
+\(\prec\), without yet assigning the variables \(z_w\).
+At word \(w\), let \(S_w\) be the sum of \(\|\cdot\|_{\rm c}\)
+for the contributions to \(w\) from all earlier blocks. They are
+finite and fixed, however large. Choose
+\(B_w=4N(1+S_w)\), and then choose \(T\) for this block so large
+that its contribution to each \(u\prec w\) has coefficient sum
+at most \(B_u/(4Nb)\), and the same holds for the error at \(u=w\).
+All these \(B_u\) are already fixed.
+
+Take the direct sum of the blocks for each letter. For the resulting
+assignment as a function of \(z=(z_w)_{w\in\words}\),
+\[
+ \tau_u=B_u z_u+R_u(z),\qquad
+ \|R_u\|_{\rm c}\le B_u/(2N),\qquad \deg R_u\le N.
+\]
+Indeed earlier blocks contribute at most \(B_u/(4N)\) in total and
+the present and later errors at most another \(B_u/(4N)\).
+For targets of absolute value at most one, define
+\(F_u(z)=(t_u-R_u(z))/B_u\). This map takes the real unit cube
+into itself since \(|F_u|\le1/(4N)+1/(2N)\le3/4\).
+Each monomial of degree at most \(N\) is \(N\)-Lipschitz in the
+maximum norm on the cube, by changing factors one at a time.
+Hence the map is a contraction with constant at most \(1/2\).
+Its fixed point gives exact prescription.
+
+For arbitrary targets choose \(\eta>0\) with
+\(|\eta^{|u|}t_u|\le1\) for the finite list. Solve for these reduced
+values and scale all letter matrices by \(\eta^{-1}\).
+The direct sum has dimension \(\sum_{w\in\words}|w|\) throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sign}]
+Use just the classes of maximum length whose coefficients remain.
+Choose the last class \(w\) in their order. On its single block
+choose \(B_w=1\) and \(z_w=1\) or \(-1\). All other terms of this
+length have vanishing contribution as \(T\to\infty\), while the
+trace of \(w\) tends to the chosen sign. Fix \(T\) sufficiently
+large for the desired strict sign of the top part. A further common
+positive scaling of all letter matrices makes this homogeneous part
+dominate every lower degree and the constant. The block size is \(n\).
+\end{proof}
+
+\section*{Scope and origin}
+
+For graphs requiring simultaneous negative traces for a fixed length
+and a fixed finite alphabet, the qualitative argument of
+Section~\ref{sec:qual} already suffices for that assignment.
+It gives no efficient estimate as the list grows. The dimension
+bound also handles different lengths and prescribed zeros.
+Neither result prescribes individual eigenvalues or classifies signs
+of sums with cyclic squares among the top terms.
+
+The reflection and dimension arguments arose during the original AI
+research and its internal checks. Those checks also gave a qualitative
+argument by direct sums and tensor products, using a varying number
+of copies to separate different lengths. The two-scalar variant in
+Section~\ref{sec:qual} was developed in a subsequent AI review.
+We have not established priority for the dimension bound.
+
+\begin{thebibliography}{9}
+
+\bibitem{BK}
+S. Burgdorf and I. Klep,
+\emph{The truncated tracial moment problem},
+\href{https://arxiv.org/abs/1001.3679}{arXiv:1001.3679} (2010).
+
+\bibitem{GW}
+F. Garbe and F. Wei,
+\emph{A characterization for spectral and trace positivity of matrix words},
+\href{https://arxiv.org/abs/2605.02314v2}{arXiv:2605.02314v2}
+(6 August 2026), pp.~5--8.
+
+\bibitem{KS}
+I. Klep and \v S. \v Spenko, \emph{A tracial Nullstellensatz},
+\href{https://arxiv.org/abs/1311.1538}{arXiv:1311.1538} (2013),
+especially Proposition 3.5 and Corollary 4.2.
+
+\end{thebibliography}
+\end{document}

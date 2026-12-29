@@ -1,0 +1,1035 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two colours in Sidorenko inequalities for bipartite graphs},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\dd}{\,d}
+\newcommand{\F}{\mathbb F}
+\title{Two colours in Sidorenko inequalities\\ for bipartite graphs}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+We study the colour-Sidorenko inequality for bounded nonnegative
+kernels, with all edges at each right vertex of a finite bipartite
+graph assigned the same colour.
+With at most two colours, the smallest failure is a unique
+seven-vertex pattern up to colour exchange and side-preserving
+isomorphism. It already fails for two positive semidefinite Markov
+densities on three points arbitrarily close to the constant one.
+For this pattern and finite bistochastic kernels we determine
+which pairs of centred Schatten norm assumptions guarantee an
+asymptotic lower bound. Outside this range, two regular simple
+host graphs can give density tending to
+zero while every proper edge subgraph has density tending to one.
+We also classify the underlying graphs for which every bipartite
+subdivision passes every allowed colouring. The two kernels are
+free to vary separately, so these failures do not give ordinary
+one-kernel counterexamples.
+\end{abstract}
+
+\section{The inequality and the obstruction}
+
+On a bipartite graph one often integrates away vertices on the
+right to obtain kernels on the left. Using a different observation
+at each right vertex is convenient, but can lose a lower bound that
+holds when the same transition is used throughout. Even when all
+simple cycles pass their individual tests, two cycles sharing a
+path can fail together. Here a theta graph with paths of lengths
+$2,2,4$ gives the smallest such failure for two colours.
+
+Fix the sides of a finite simple bipartite graph $H=(L,R;E)$.
+Ignore isolated vertices. Give each right vertex a colour $i$,
+also used for every edge incident with it. Let $m=|E|>0$,
+let $m_i$ count edges of colour $i$ and let $r_i$ count the
+corresponding right vertices. Index the colours actually used.
+For a left probability space $(X,\mu)$ and right probability
+spaces $(Y_i,\lambda_i)$ let $W_i:X\times Y_i\to[0,\infty)$ be
+bounded measurable kernels. Each vertex has an independent label
+from its space. Write $t(H;W)$ for the integral of the product
+of the edge kernels over these labels. Put
+\[
+ d_i(x)=\int W_i(x,y)\dd\lambda_i(y),\qquad
+ D=\int\prod_i d_i(x)^{m_i/m}\dd\mu(x).
+\]
+We say the pattern satisfies the colour-Sidorenko inequality if
+\begin{equation}\label{eq:colour}
+                       t(H;W)\ge D^m
+\end{equation}
+for every such family. An edgeless pattern passes by convention.
+This is the integer-vertex case of Coregliano's definition for
+right-uniform coloured bigraphs \cite[Definition~6.1]{Cor}.
+One may take a common right space by using the product and
+letting each colour use its own coordinate. In general the right
+side is different from the product of the separate edge means
+raised to their colour multiplicities.
+
+A kernel is \emph{bistochastic} if both one-variable integrals
+are one almost everywhere. Then $D=1$ for a family of such kernels.
+Section~\ref{sec:types} reduces the universal problem to finite
+bistochastic kernels and gives an equivalent entropy test.
+
+\begin{definition}\label{def:seven}
+The pattern $H_7$ has left vertices $x,y,z$ and four right vertices,
+all of degree two. Their neighbourhoods are
+\[
+ \begin{array}{c|c|c}
+    \text{colour} & \text{vertex} & \text{neighbours}\\ \hline
+    \text{red} & u & x,y\\
+    \text{red} & w & y,z\\
+    \text{blue} & v & x,y\\
+    \text{blue} & t & x,z
+ \end{array}
+\]
+The pattern $H_9$ adds a red path of length three from $x$ to $w$
+with two new internal vertices.
+\end{definition}
+
+\begin{theorem}[Minimum order]\label{th:small}
+With at most two colours, every pattern on at most six vertices
+satisfies \eqref{eq:colour}, and $H_7$ is the only failing pattern
+on seven vertices, up to exchanging colours and isomorphism preserving
+the sides. It fails even for strictly positive symmetric bistochastic
+kernels with positive semidefinite operators on the same uniform
+three-point space, arbitrarily close to one in supremum norm.
+No pair of finite bistochastic kernels with at most two left states
+gives a failure there.
+
+With three or more available colours the smallest failure has
+six vertices. At that order it is precisely a six-cycle with three
+different right colours, up to the same equivalences.
+\end{theorem}
+
+\begin{theorem}[All subdivisions]\label{th:sub}
+Let $G$ be a finite simple graph. Replace each edge by a path of
+positive length, using distinct new internal vertices.
+Ask whether \eqref{eq:colour} holds for every bipartite subdivision,
+every choice of the two sides and every permitted colouring.
+\begin{enumerate}
+\item For two colours with changes allowed within replacement paths,
+the answer is yes exactly for forests.
+\item For two colours with each replacement path monochromatic, the
+answer is yes exactly when every simple cycle of $G$ is a triangle.
+\item For three or more colours the answer is yes exactly for forests,
+even if every replacement path must be monochromatic.
+\end{enumerate}
+All answers are unchanged if one tests only positive even replacement
+lengths with all original vertices on the left.
+\end{theorem}
+
+For finite bistochastic kernels $P,F$ for red and blue write
+$T_i=t(H_i;P,F)$ for $i=7,9$. All finite spaces have positive
+point masses after deleting any null points. Operators act from
+right functions to left functions using the stated probabilities.
+A star denotes the adjoint, products denote composition, and
+$\circ$ denotes pointwise product. Use $J$ for a constant-one
+kernel between the indicated spaces. Put
+\[
+        A=PP^*,\qquad B=FF^*,\qquad C=A\circ B.
+\]
+By integration over internal labels,
+\begin{align}
+ T_7&=\int C(x,y)(AB)(x,y)\dd\mu^2(x,y)
+       =\int (BP)(CP),\label{eq:t7}\\
+ T_9&=\int(AP)(BP)(CP).\label{eq:t9}
+\end{align}
+The last integrals multiply kernel values pointwise on the same
+left and red right labels, $x,w$. The path through $z$ initially
+gives $BA$ in the first integral, equivalent to $AB$ there because
+$C$ is symmetric.
+
+For $1\le p<\infty$ use $\|\cdot\|_{\Sch_p}$ for the $\ell^p$
+norm of the singular values with the probability inner products.
+The index $\infty$ denotes operator norm. For a kernel
+$\|\cdot\|_\infty$ without $\Sch$ denotes the largest absolute entry.
+
+\begin{theorem}[Spectral conditions]\label{th:plane}
+Fix $2\le p,r\le\infty$, with reciprocal infinity zero.
+For every sequence of finite bistochastic pairs, allowing the spaces
+to vary, the implication
+\begin{equation}\label{eq:lim}
+ \|P-J\|_{\Sch_p}\to0,\qquad\|F-J\|_{\Sch_r}\to0
+               \quad\Longrightarrow\quad \liminf T_7\ge1
+\end{equation}
+holds exactly when
+\begin{equation}\label{eq:range}
+                          \frac1p+\frac1r\ge\frac12 .
+\end{equation}
+Outside this range one can have $T_7\to0$,
+$\|F^*P\|_\infty\to1$ and density tending to one for every proper
+edge subgraph of $H_7$. Both kernels can be adjacency matrices
+divided by edge density of two simple regular graphs on the same
+uniform space. Here edge density is degree divided by the
+number of vertices. Their edge sets may overlap.
+
+When $2\le p\le4$ the same criterion holds for $\liminf T_9\ge1$,
+and outside it the examples can have both $T_7,T_9\to0$.
+Simultaneous vanishing is also possible when $p,r>4$.
+The assertion about proper subgraphs concerns $H_7$ alone.
+\end{theorem}
+
+The positive estimate uses the trace norm of $AB-J$.
+The converse construction starts with two finite observations of
+a common input. One observation reveals a partition at just one coordinate and
+sets of forbidden points at the others. The second observation
+then rarely matches the distinguished cell in the required way. A separate
+finite-field construction controls how many singular values can
+remain large while preserving the failure on seven vertices.
+
+Coregliano \cite[Lemmas~6.2 and~6.3]{Cor} proves the colour
+inequality under a left weak H\"older hypothesis with right-uniform
+colouring, and gives a reduction under a colour regularity
+assumption. We do not impose the former hypothesis or any regularity
+of the left colour degrees. Our reduction concerns actual vertices,
+without extending it to fractional multiplicities. For a single
+cycle the trace test is an application of the positive semidefinite
+word criterion of Garbe and Wei \cite[Theorem~2.8]{GW}.
+We give the needed argument directly in Section~\ref{sec:sub}.
+
+\section{A common finite test for all colours}\label{sec:types}
+
+For a probability $\rho$ on a finite space let $\HH(\rho)$ be its
+Shannon entropy using natural logarithms and
+$D_{\rm KL}(\rho\Vert\pi)=\sum_z\rho(z)\log(\rho(z)/\pi(z))$ its
+relative entropy, ignoring zero numerators and taking $+\infty$ on
+failure of absolute continuity.
+
+\begin{proposition}\label{prop:types}
+For a fixed pattern with $m\ge1$ and no isolated vertices the following
+are equivalent.
+\begin{enumerate}
+\item The colour-Sidorenko inequality holds.
+\item $t(H;P)\ge1$ for all families of finite bistochastic kernels.
+\item The lower bound in condition 2 holds for bistochastic kernels
+on uniform finite spaces with each kernel constant on its positive
+support, when one group acts
+simultaneously, preserving all kernels and transitively on each
+space and on the supporting pairs of each colour.
+\item For every finite collection of pair laws $q_i$ with a common
+left marginal $\nu$ and respective right marginals $\nu_i$, there
+is a joint law $\Gamma$ on all vertex labels with these pair laws
+on every edge of the corresponding colour and
+\begin{equation}\label{eq:budget}
+ D_{\rm KL}\left(\Gamma\ \middle\Vert\
+           \nu^L\otimes\bigotimes_i\nu_i^{r_i}\right)
+       \le\sum_i m_i I_i,\qquad
+ I_i=D_{\rm KL}(q_i\Vert\nu\otimes\nu_i).
+\end{equation}
+\end{enumerate}
+Here the left alphabet is the same for all $q_i$. The right
+alphabet is fixed within each colour.
+\end{proposition}
+\begin{proof}
+Only $3\Rightarrow4\Rightarrow1$ needs proof. For rational data,
+take $N$ through common multiples of the denominators. Use all
+words of length $N$ with the indicated empirical marginal on each
+space and the uniform law on each word set. For colour $i$ take
+the indicator of ordered pairs with joint empirical law $q_i$,
+divided by its mean. This is the simultaneous version of the
+type construction in \cite[proof of Theorem~1]{Sz}.
+Coordinate permutations act transitively on every space and on
+the respective pairs. Hence the normalized kernels are bistochastic.
+Zero marginal states are immaterial.
+
+By multinomial counting the log of each word-set size is $N$ times
+the corresponding entropy plus $O(\log N)$, and the log of the
+support probability for colour $i$ is $-NI_i+O(\log N)$.
+Thus condition 3 gives a nonempty set of label assignments respecting
+all supports, with log cardinality at least
+\[
+        N\left(|L|\HH(\nu)+\sum_i r_i\HH(\nu_i)
+                  -\sum_i m_i I_i\right)-O(\log N).
+\]
+Choose an assignment uniformly from this set and read all its labels
+at a single uniformly chosen coordinate. The resulting joint law has
+exactly the prescribed pairs. Its entropy times $N$ is at least the
+log cardinality by subadditivity across coordinates and concavity
+of entropy. Each vertex occurs in an edge, so its marginal is fixed.
+Pass to a convergent subsequence in the finite simplex, obtaining
+\eqref{eq:budget}. Approximate a general common left marginal and
+each conditional law given a left state by rational probabilities.
+Compactness again applies and all information terms here are
+continuous as differences of finite entropies.
+
+For $4\Rightarrow1$ first take finite spaces and $D>0$. Choose
+\[
+  \frac{d\nu}{d\mu}(x)=\frac{\prod_i d_i(x)^{m_i/m}}{D},
+  \qquad q_i(dx,dy)=\nu(dx)\frac{W_i(x,y)}{d_i(x)}\lambda_i(dy).
+\]
+All denominators are positive $\nu$-almost everywhere.
+With $\nu_i$ the output marginal, one has
+\[
+ \E_{q_i}\log W_i
+  =I_i+\E_\nu\log d_i+D_{\rm KL}(\nu_i\Vert\lambda_i).
+\]
+The law $\Gamma$ from condition 4 uses only positive edge entries.
+Restrict the defining integral to its support, change measure to
+$\Gamma$ and apply Jensen to the logarithm. This gives a lower
+bound on $\log t(H;W)$ by the sum of expected log entries less
+the relative entropy of $\Gamma$ from the original product of
+label measures. That entropy is the left side of \eqref{eq:budget}
+plus $|L|D_{\rm KL}(\nu\Vert\mu)+\sum_i r_i D_{\rm KL}(\nu_i\Vert\lambda_i)$.
+Since $\sum_i m_i\E_\nu\log d_i=m\log D+mD_{\rm KL}(\nu\Vert\mu)$,
+\begin{equation}\label{eq:bonus}
+ \log\frac{t(H;W)}{D^m}
+ \ge(m-|L|)D_{\rm KL}(\nu\Vert\mu)
+        +\sum_i(m_i-r_i)D_{\rm KL}(\nu_i\Vert\lambda_i)\ge0.
+\end{equation}
+The coefficient signs follow from absence of isolates, and $D=0$
+is automatic.
+
+For general bounded nonnegative kernels approximate in $L^1$ by
+averages on pairs of finite partitions, using a common refinement
+on the left. Such approximations follow from density of rectangle
+simple functions. The edge integral converges by telescoping with
+the fixed height bounds. The degrees converge in $L^1$ and are
+uniformly bounded, giving convergence of $D$ by continuity on a
+compact box. This proves condition 1.
+\end{proof}
+
+In the tests of condition 3, the integral of a subpattern with
+one label fixed is constant in that label by transitivity.
+Consequently one can glue passing patterns at a single vertex,
+respecting its side and colour where relevant. Indeed each factor
+on either side is its full integral, and the common label is
+integrated once. On bistochastic kernels one may also integrate
+away any leaf without changing the integral.
+
+\section{Small patterns}
+
+For bistochastic $P,F$ the operators $A,B$ are positive semidefinite
+contractions and dominate the projection $J$ onto constants in
+positive semidefinite order. In particular $C=A\circ B\succeq J$,
+by expanding at $J$ and using the Schur product theorem.
+This theorem follows by taking tensor products of Gram vectors.
+Throughout, positivity of a kernel as a quadratic form on a
+finite space is equivalent to positive semidefiniteness of the
+matrix of its values, by diagonal congruence.
+
+\subsection{A perturbation on three points}
+
+On the uniform three-point space take
+\[
+       u_0=(1,2,-3),\quad v_0=(-5,4,1),\quad
+       u=\epsilon u_0,\quad v=\epsilon(v_0-\tau u_0).
+\]
+The two initial vectors have mean zero and inner product zero.
+For sufficiently small fixed $\epsilon>0$ and $\tau$ near zero,
+\[
+       P=J+\frac{u\otimes u}{\|u\|_2},\qquad
+       F=J+\frac{v\otimes v}{\|v\|_2}
+\]
+are strictly positive symmetric bistochastic kernels with positive
+semidefinite operators. Here $u\otimes u$ has entries $u(i)u(j)$.
+We get $A=J+u\otimes u$, $B=J+v\otimes v$ and
+$AB=J+\rho\,u\otimes v$ for $\rho=\langle u,v\rangle$.
+Expand \eqref{eq:t7} to obtain
+\[
+ T_7=1+\rho^2(1+\|u\|_2^2+\|v\|_2^2)
+                 +\rho\left(\int u^2v\right)\left(\int uv^2\right).
+\]
+At $\tau=0$ the two integrals are $\epsilon^3$ times $20/3$ and
+$18$. Since $\rho=-\tau\epsilon^2\|u_0\|_2^2$, the last term
+dominates the quadratic correction for sufficiently small
+$\tau>0$. We can first choose $\epsilon$ as small as desired.
+
+In contrast, with at most two left states $A$ and $B$ commute
+since the space perpendicular to constants has dimension at most
+one. Then $AB\succeq J$ and $\int C(AB)=\Tr(CAB)\ge1$
+by nonnegativity of the trace pairing of positive semidefinite
+operators. The same argument works whenever $A,B$ commute,
+in particular when the colours are identified.
+
+\subsection{Why these are the first failures}
+
+By Proposition~\ref{prop:types} it suffices to use finite bistochastic
+kernels. Work component by component and remove leaves and isolates
+to reach minimum degree two or the empty graph. If a left vertex
+meets every right vertex, integrate that left label first. The
+resulting density on the right labels is obtained by choosing them
+independently given the shared left label. Each remaining left
+vertex contributes the marginal density of this same law on its
+neighbours. Thus the expected log of each such factor under the
+right-label law is a nonnegative relative entropy. Jensen gives
+the lower bound one, using only its support. This covers either
+side of size at most two under the minimum degree condition.
+
+Through order six it remains only to consider three vertices on
+each side with no such universal left vertex. Then all degrees
+are two and the graph is a six-cycle. With at most two colours
+its integral is $\Tr(A^2 B)$ after renaming colours and rotating,
+allowing $B=A$. This is at least one since $A^2,B\succeq J$.
+With three different colours take three unit vectors $v_i$ with
+pairwise inner products $-1/2$ in the mean-zero plane of the
+uniform three-point space. Use $P_i=J+\epsilon v_i\otimes v_i$
+with $\epsilon>0$ sufficiently small. The integral is
+$\Tr(P_1^2 P_2^2 P_3^2)=1+\epsilon^6(-1/2)^3<1$.
+
+At order seven use at most two colours. The remaining patterns
+have side sizes three and four.
+
+\paragraph{Three left vertices.}
+The edge count is at least eight and at most nine, since no left
+vertex has degree four. With eight edges every right vertex has
+degree two and the left degrees are $3,3,2$. Replacing each
+right vertex by its pair of neighbours gives multiplicities $2,1,1$
+on the three unordered pairs. Write $M,N$ for the two kernels on
+the doubled pair after integration and $U,V$ for the others, all
+in $\{A,B\}$. The integral is $\int(M\circ N)(UV)$ with pointwise
+multiplication of the displayed factors. If $U=V$, both factors
+dominate $J$ as quadratic forms and their pairing is at least one.
+If $M=N$, use that $UV$ is entrywise nonnegative with total
+integral one. Jensen gives
+\[
+      \int M(x,y)^2(UV)(x,y)\dd\mu^2
+        \ge \left(\int M(x,y)(UV)(x,y)\dd\mu^2\right)^2\ge1
+\]
+by the six-cycle case. The remaining colouring is precisely $H_7$
+up to the stated equivalences.
+
+With nine edges a single right vertex has degree three. The other
+three right vertices represent the three different pairs on the left,
+one each, since all three left degrees are three. Condition on the
+label $y$ of the degree-three vertex. Its colour kernel $W$ changes
+the left reference measure to the probability
+$\mu_y(dx)=W(x,y)\mu(dx)$. The remaining three pair kernels include
+two equal ones, so their integral is $\Tr_{\mu_y}(M^2 N)$ with
+$M,N\in\{A,B\}$. Positive semidefiniteness of $M-J$ and $N-J$
+persists on changing measure, also if the support shrinks.
+Thus this trace is at least
+$\langle1,M^2 1\rangle_{\mu_y}\ge\langle1,M1\rangle_{\mu_y}^2\ge1$.
+No constant-row assumption after conditioning is needed.
+
+\paragraph{Four left vertices.}
+Every left vertex has degree two. Integrating it gives a kernel
+$R_{ij}=P_i^*P_j$ on the two right neighbours, where $P_i$ now
+denotes the kernel at right vertex $i$. The right degrees are
+$4,2,2$ or $3,3,2$. In the former case there are two doubled
+pairs with the same centre. For fixed centre the squared row
+integral on each pair is at least one by Jensen. In the latter
+case label the doubled pair $1,2$. The integral is
+\[
+             \int (R_{12}\circ R_{12})(R_{13}R_{32})
+               \ge\left(\int R_{12}(R_{13}R_{32})\right)^2
+               \ge1.
+\]
+Again the other path kernel is bistochastic, and the last integral
+is a six-cycle. This proves Theorem~\ref{th:small}.
+
+\section{Reflections and subdivisions}\label{sec:sub}
+
+\begin{lemma}\label{lem:reflect}
+A coloured even cycle satisfies \eqref{eq:colour} exactly when
+the circular list of right colours agrees with its reversal up
+to a rotation.
+\end{lemma}
+\begin{proof}
+For finite bistochastic kernels integration gives the trace of
+the product of the $A_i=P_iP_i^*$ in that circular order.
+In the terminology of \cite[Theorem~2.8]{GW}, cutting a reflected
+word along its axis gives a product of two palindromes, allowing
+an empty part. We include a direct argument accounting for the
+constant eigenvector.
+
+Double each letter of the circular list to get a word $w$ of
+even length $g\ge4$. A reflection of the original list gives
+an axis between letters in the doubled list, passing through
+two opposite gaps. Thus after rotation $w$ is a word followed
+by its reverse. Conversely, for a nonconstant doubled list the
+boundaries of its constant runs are preserved by any reflection.
+Each run has even length and its partition into consecutive pairs
+from either end is the same. A reflection therefore descends
+to the original list. The constant case is immediate.
+
+If $w$ has the stated axis, substitute the positive semidefinite
+square roots of the $A_i$ in its letters. The product after
+rotation is $DD^*$ with $D1=1$, so its trace is at least one.
+This suffices by Proposition~\ref{prop:types}.
+
+Suppose no such axis exists. We construct real symmetric matrices
+$M_i$ whose trace on $w$ is negative. Place the letters on the
+edges of a circle of length $g$. Consider closed walks of length
+$g$ reading $w$. Apart from full turns, all have equal numbers
+of clockwise and counterclockwise steps. Call these balanced.
+The all-ones vector does not lie in the convex hull of the vectors
+counting undirected uses of each edge by balanced walks reading $w$.
+To see this, suppose there were a distribution of these walks
+with each expected edge count one. Each vertex would have one
+expected visit, counting departures, since arrivals and departures
+balance.
+
+Say a circle vertex agrees to radius $j$ if the letter sequences
+of the two straight $j$-edge walks out of it agree. Write $m_j$
+for the number of these vertices. In any walk reading $w$
+there are exactly $m_j$ times modulo $g$ with matching forward
+and backward readings of length $j$. We show by induction that
+every reversal in every walk of positive probability occurs at
+a vertex agreeing to radius $j$. At radius one, all visits to
+agreeing vertices and every reversal count as matches. The visits
+already have expected count $m_1$, so a reversal elsewhere is
+impossible. For radius $j>1$, straighten each of the two readings
+from a given time in its initial direction. This preserves the
+word. Indeed, remove internal reversals from last to first on
+that side, changing a straight suffix of length at most $j-1$
+by reflecting it at the reversal. The induction hypothesis covers
+that radius. Thus every visit to an agreeing vertex and every
+reversal again counts. The same expectation argument proves the
+induction. At $j=g/2$ an agreeing vertex would give the excluded
+axis, yet a balanced walk must reverse.
+
+Strict separation now gives real edge weights $\alpha_e$ of sum
+zero such that their sums along the balanced walks in question are
+strictly negative. Subtracting the mean is valid since every
+count vector has sum $g$. If there are no such walks use all
+zeros. Give one edge sign $-1$ and the others $+1$. In matrix
+$M_i$, indexed by the circle vertices, put the signed value
+$T^{\alpha_e}$ in both directions of each edge of colour $i$,
+with the assigned sign, and zero elsewhere. In the trace expansion
+every full turn reading $w$ contributes $-1$, including at least
+one such turn, and every other term tends to zero as $T\to\infty$.
+Fix a sufficiently large $T$.
+
+Since identical letters occur in consecutive pairs, replacing
+each $M_i$ by its positive semidefinite absolute value leaves the
+product unchanged. Put these operators isometrically on the
+mean-zero subspace of one uniform $(g+1)$-point probability space
+and extend by zero on constants, calling the resulting operators
+$B_i$. Then $P_i=J+\epsilon B_i$ are represented by strictly positive
+symmetric bistochastic kernels for small enough $\epsilon>0$,
+and are positive semidefinite. The cycle integral is one plus
+$\epsilon^g$ times the negative trace. This proves the converse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sub}]
+Forests pass by leaf elimination. If every simple cycle of $G$
+is a triangle, distinct triangles share at most one vertex, since
+a shared edge would create a four-cycle. Thus the blocks after
+subdivision are bridges and simple cycles. Indeed an additional
+path outside a cycle connecting distinct vertices of it would
+produce another cycle sharing at least two vertices with it.
+With two colours and each replacement path monochromatic, a cycle
+consists of at most three monochromatic pieces. Colour changes can
+occur only at left vertices. The right colours form a constant list
+or two runs, hence have a reflection. Apply Lemma~\ref{lem:reflect}
+and the single-vertex gluing following Proposition~\ref{prop:types}.
+
+For necessity choose a cycle of $G$ and put all original vertices
+on the left, using only positive even path lengths. When changes
+within paths are allowed, choose the right colours on this cycle
+in four successive runs, red, blue, red, blue, with all four
+lengths distinct and with total length sufficient to allocate
+at least one right vertex to each original edge. A reflection
+would fix the four run midpoints, whereas a reflection of a circle
+has only two fixed points. When the chosen original cycle has
+at least four edges, group them into four nonempty consecutive
+parts and take one colour per part in the same order. Lengthening
+paths makes the four run sizes distinct even with monochromatic
+paths. For three colours take three nonempty parts of any cycle,
+each of a different colour. Their three midpoints would have to
+be fixed. These choices produce the desired failures on a cycle.
+
+Fix the corresponding positive symmetric kernels from
+Lemma~\ref{lem:reflect}, choosing $\epsilon$ so small that all
+nonconstant eigenvalues have modulus less than one. Replace every
+other original edge by a long even path of a single colour.
+After integration of its interior its kernel converges uniformly
+to one, by the finite-dimensional spectral theorem. On the fixed
+finite spaces the integral of the whole graph tends to the
+strictly deficient cycle integral. Sufficiently long finite paths
+therefore suffice.
+\end{proof}
+
+Each simple cycle in $H_7$ has a reflection, since its right word
+has length two or three with at most two colours. This explains
+why the test for individual cycles does not suffice beyond graphs
+whose cycles meet at most one vertex at a time.
+
+\section{A sufficient spectral condition}\label{sec:sufficient}
+
+\begin{proposition}\label{prop:trace}
+For every pair of finite bistochastic kernels,
+\[
+            T_7\ge1-6\tau,\qquad \tau=\|AB-J\|_{\Sch_1}.
+\]
+Under \eqref{eq:range},
+$\tau\le\|P-J\|_{\Sch_p}^2\|F-J\|_{\Sch_r}^2$.
+\end{proposition}
+\begin{proof}
+For any nonnegative measure $\lambda$ on two copies of the left
+space, both of whose marginals are bounded by $c\mu$, one has
+\begin{equation}\label{eq:sv}
+                  \int|K(x,y)|\dd\lambda\le c\|K\|_{\Sch_1}.
+\end{equation}
+Apply Cauchy--Schwarz to the pair of unit singular functions
+in each term of the singular value decomposition.
+The row integral $h=C1$ satisfies $h(x)=(AB)(x,x)$.
+Using the diagonal measure in \eqref{eq:sv} gives
+$\int|h-1|\dd\mu\le\tau$. The integral of $h$ over $\{h>2\}$ is
+at most $2\tau$. Remove this set in both variables of $C$ to form
+$C'$. Symmetry gives row and column integrals at most two.
+Since $\int C=\Tr AB\ge1$, we have $\int C'\ge1-4\tau$.
+Nonnegativity, \eqref{eq:t7} and \eqref{eq:sv} for $C'\mu^2$
+give $T_7\ge\int C'(AB)\ge1-6\tau$.
+
+For clarity, the finite matrix norm comparisons used here are
+\begin{align}
+ \|XY\|_{\Sch_1}&\le\|X\|_{\Sch_s}\|Y\|_{\Sch_t}
+                       &&(1/s+1/t\ge1),\label{eq:trnorm}\\
+ \|X^*Y\|_{\Sch_2}&\le\|X\|_{\Sch_s}\|Y\|_{\Sch_t}
+                       &&(1/s+1/t\ge1/2,\ s,t\ge2).\label{eq:hsnorm}
+\end{align}
+In the first line $s,t\ge1$. Increase exponents to get equality
+of the reciprocal sum, using monotonicity. The trace norm is the
+maximum absolute trace pairing with a contraction, by the singular
+value decomposition. For two matrices the absolute trace pairing
+is at most the product of the conjugate Schatten norms. Indeed
+expand both singular decompositions. The absolute products of
+the two overlaps of orthonormal systems form a matrix with row and
+column sums at most one by Cauchy--Schwarz. Weighted scalar H\"older
+gives the bound, also at an infinite exponent. Multiplication by
+a contraction cannot increase any singular value by the min--max
+principle. This proves \eqref{eq:trnorm}. Use the trace pairing
+on $XX^*$ and $YY^*$ to obtain \eqref{eq:hsnorm}. Finally apply
+\eqref{eq:trnorm} to $AB-J=(A-J)(B-J)$ with $s=p/2,t=r/2$,
+and use $A-J=(P-J)(P-J)^*$ and its blue analogue.
+\end{proof}
+
+The positive conclusion for $T_7$ follows. To see the assertion
+for $T_9$ under \eqref{eq:range} when $p\le4$, use $S=C'P$,
+$a=AP$ and $b=BP$. Then $\int S=1+o(1)$ since
+$1-4\tau\le\int C'\le\Tr AB\le1+\tau$.
+The row and column bounds imply $\|C'\|_{\Sch_\infty}\le2$
+by Cauchy--Schwarz. Since $b-J=F(F^*P-J)$, nonnegativity gives
+\[
+  \int S|b-J|\le\int(F^*C'P)|F^*P-J|
+          \le\|F^*C'P\|_{\Sch_2}\|F^*P-J\|_{\Sch_2}=o(1).
+\]
+Indeed by \eqref{eq:hsnorm} the first norm is bounded by
+$2\|F\|_{\Sch_r}\|P\|_{\Sch_p}$ and the second by
+$\|F-J\|_{\Sch_r}\|P-J\|_{\Sch_p}$. Replacing $F$ by $P$ gives
+$\int S|a-J|=o(1)$ since $2/p\ge1/2$. For nonnegative numbers
+$ab\ge1-|a-1|-|b-1|$. Restricting $CP$ to $S$ in
+\eqref{eq:t9} proves the asserted lower limit.
+
+\section{Two observations of a common input}\label{sec:inside}
+
+We construct finite uniform spaces and bistochastic $P_*,F_*$
+constant on their respective supports, for which, as $m\to\infty$,
+\begin{equation}\label{eq:inner}
+ T_7(P_*,F_*)\sim T_9(P_*,F_*)\sim m^{-1},\qquad
+                   \|F_*^*P_*\|_\infty\to1 .
+\end{equation}
+Here $m\ge2$ is a new integer parameter. We suppress the subscripts
+during the calculation.
+
+\subsection{The observations}
+
+Put $n=m^8$, $d=m^6$, $t=m^4$, $N=n-d$ and $c=n/N$.
+A single input coordinate consists of the following uniform choices.
+\begin{enumerate}
+\item A partition $\Pi$ of $[n]=\{1,\ldots,n\}$ into cells of size $d$.
+\item A cell $G$ of $\Pi$, and a subset $S$ of $G$ of size $t$.
+\item A subset $R_0$ of $[n]\setminus G$ of size $t$. Record
+$T=(G\setminus S)\cup R_0$.
+\end{enumerate}
+The numbers of choices are independent of the outcomes at earlier
+steps, so the feasible records $(\Pi,G,S,T)$ are uniform. A red
+observation in one coordinate is a uniform point of $S$.
+It is uniform on $[n]$ even given $\Pi$. Given $T$ instead,
+$S$ is uniform among $t$-sets outside $T$, by permutation invariance
+and disjointness. Thus the point has conditional density
+$c\one_{\{z\notin T\}}$ relative to the uniform law on $[n]$.
+
+Take $m$ independent input coordinates. Red reports a point from
+each $S_i$ independently. Blue chooses $j\in[m]$ uniformly and
+reports
+\[
+                    (j,\Pi_j,(T_i)_{i\ne j}).
+\]
+Both outputs are uniform on their respective possible records.
+Use their conditional densities relative to these uniform laws
+as $P,F$. Both kernels are bistochastic and constant on their
+supports, since each input has the same number of equiprobable
+outputs for each colour. Permutations of the symbols separately
+in each coordinate and permutations of coordinates give a finite
+group preserving both kernels, transitive on each output space.
+
+Let $P_1$ be the one-coordinate red kernel and $A_1=P_1P_1^*$.
+Counting points or ordered pairs in a uniform $t$-set gives
+\begin{align}
+ A_1(x,y)&=\frac n{t^2}|S(x)\cap S(y)|,\nonumber\\
+ P_1^*P_1&=\alpha I+(1-\alpha)J,\quad
+ \alpha=\frac{n-t}{t(n-1)},\nonumber\\
+ (A_1P_1)(x,z)&=1-\alpha+\gamma\one_{\{z\in S(x)\}},\quad
+                  \gamma=\alpha n/t\le1.\label{eq:alph}
+\end{align}
+Here $I$ is the identity operator, with diagonal kernel entries $n$.
+The full red kernel is the tensor power $P_1^{\otimes m}$.
+For a blue output $v$ with index $j$, conditional independence gives
+\begin{align}
+ (F^*P)(v,z)&=c^{m-1}\prod_{i\ne j}\one_{\{z_i\notin T_i\}},\nonumber\\
+ (BP)(x,z)&=\frac{c^{m-1}}m
+        \sum_{\ell=1}^m\prod_{i\ne\ell}
+                            \one_{\{z_i\notin T_i(x)\}} .
+ \label{eq:blue}
+\end{align}
+Since $\log c\le1/(m^2-1)$ we have $c^{m-1}\to1$, proving the
+last assertion in \eqref{eq:inner}.
+
+\subsection{Which coordinate is missing?}
+
+Take a blue output uniformly and draw $X,Y$ conditionally
+independently from the posterior distribution of the input given
+this output. Draw a red output $Z$ from $Y$. Since $X,Y$ have
+joint density $B$ relative to independent inputs,
+\begin{align*}
+ T_7&=\E[A(X,Y)(BP)(X,Z)],\\
+ T_9&=\E[A(X,Y)(AP)(X,Z)(BP)(X,Z)].
+\end{align*}
+Conditional on $j$ the coordinate triples are independent.
+For $i\ne j$ one has $T_i(X)=T_i(Y)$, so $Z_i\notin T_i(X)$.
+At $j$ the partitions agree. Whenever $A(X,Y)>0$ the two
+$t$-sets intersect in this coordinate, hence their cells agree.
+Then $Z_j\notin T_j(X)$ is equivalent to $Z_j\in S_j(X)$.
+On this weighted event \eqref{eq:blue} reduces to
+\begin{equation}\label{eq:detect}
+ (BP)(X,Z)=c^{m-1}
+      \left(\frac1m+\frac{m-1}{m}\one_{\{Z_j\in S_j(X)\}}\right).
+\end{equation}
+
+In one coordinate take the intersection size $L$ of two independent
+uniform $t$-sets in a population of size $M$. Then
+\[
+           \E L=t^2/M,\qquad \E L^2\le t^2/M+t^4/M^2 .
+\]
+Indeed count single points and ordered distinct pairs, using
+$t(t-1)/(M(M-1))\le t^2/M^2$. Given the input pair, a red point
+from the second set lies in the first with probability $L/t$.
+For an ordinary coordinate $M=N$. At the special coordinate the
+selected cells coincide with probability $d/n$, in which case $M=d$,
+and otherwise $L=0$. Suppressing the coordinate index, we obtain
+\[
+\begin{array}{c|cc}
+ &\E A_1(X,Y)&\E[A_1(X,Y)\one_{\{Z\in S(X)\}}]\\ \hline
+ \text{ordinary}&c&\le c(1/t+t/N)\\
+ \text{special}&1&\le 1/t+t/d .
+\end{array}
+\]
+
+For $T_7$ let $H_o,H_s$ be the ordinary and special expectations
+in the first column, and $G_s$ the special expectation in the
+second column. For $T_9$ use the same definitions with the extra
+factor $(A_1P_1)(X,Z)$. In both cases \eqref{eq:alph} yields
+\[
+ H_o=c(1+O(m^{-4})),\qquad
+ H_s=1+O(m^{-2}),\qquad G_s=O(m^{-2}).
+\]
+By independence and \eqref{eq:detect} the corresponding integral is
+\[
+          c^{m-1}H_o^{m-1}
+              \left(\frac{H_s}m+\frac{m-1}m G_s\right)\sim\frac1m .
+\]
+This proves \eqref{eq:inner}. We next arrange spectral control
+without losing the small integrals.
+
+\section{A finite geometry for the two spectra}
+
+Let \eqref{eq:range} fail. Choose positive integers $a,b$ with
+$D=a+b$ such that
+\begin{equation}\label{eq:exponents}
+                    2/p<a/D,\qquad 2/r<b/D .
+\end{equation}
+This is possible by strict inequality and density of rational numbers.
+If $p\le4$ then $a>b$, and if $p,r>4$ we can choose $a=b$.
+
+For a sufficiently large prime $q$, take the vector space
+$E=\F_q[t]_{<D}$ of polynomials of degree less than $D$ and
+its dual $L=E^*$ as the base input space. Split the field into
+sets $U,V$ differing in size by one. For red use all monic
+polynomials $f$ with $a$ distinct roots in $U$ and degree $a$.
+For blue use monic $g$ of degree $b$ with $b$ distinct roots in $V$.
+Associate the subspaces
+\[
+                  E_f=f\F_q[t]_{<b},\qquad
+                  E_g=g\F_q[t]_{<a}.
+\]
+They have dimensions $b,a$, and $E_f\oplus E_g=E$ for every such
+pair, since a nonzero element of their intersection would be
+divisible by the product $fg$ of degree $D$.
+
+A red output is $(f,u)$ with $u\in E_f^*$. From $x\in L$ choose
+$f$ uniformly and report $(f,x|_{E_f})$. Blue uses $g$ similarly.
+Use uniform reference measures and call the kernels $P_0,F_0$.
+The red support degrees are $\binom{|U|}a$ on the input side
+and $q^a$ on the output side, both of order $q^a$. The blue
+degrees are of order $q^b$. Thus these are bistochastic kernels
+constant on their supports. Every pair of outputs of different
+colours has exactly one common input by the direct sum property,
+and the two outputs from a common uniform input with independently
+chosen polynomials are independent. In particular $F_0^*P_0=J$.
+
+Write $A_0=P_0P_0^*$ and $B_0=F_0F_0^*$. The former is an average
+of orthogonal projections onto functions of $x|_{E_f}$.
+The character $x\mapsto\exp(2\pi\mathrm{i}\,x(e)/q)$ of $L$ indexed
+by $e\in E$ survives such averaging for fixed $f$ if $e\in E_f$,
+and is killed otherwise. In the latter case translate by a functional
+vanishing on $E_f$ but nonzero on $e$. The same orthogonality
+argument shows the $q^D$ characters form a basis. For nonzero $e$,
+at most $\binom{D-1}a$ of the subspaces $E_f$ contain it, by the
+number of distinct roots of $e$. The analogous bound holds for
+the $E_g$. Thus nonconstant eigenvalues are $O(q^{-a})$ and
+$O(q^{-b})$, respectively, with constants depending on $a,b$.
+For fixed finite $s\ge2$ this gives
+\begin{equation}\label{eq:base}
+ \|P_0-J\|_{\Sch_s}^s=O_s(q^{D-as/2}),\qquad
+ \|F_0-J\|_{\Sch_s}^s=O_s(q^{D-bs/2}).
+\end{equation}
+
+Distinct inputs cannot have a common red output and a common blue
+output at once. Since the diagonal entries of $A_0,B_0$ are
+$q^b,q^a$, we obtain $A_0\circ B_0=I$, the identity kernel on $L$.
+Also $B_0P_0=J$. It follows that
+\begin{equation}\label{eq:basevalues}
+ T_7(P_0,F_0)=1,\qquad
+ T_9(P_0,F_0)=\Tr A_0^2=1+O(q^{b-a}).
+\end{equation}
+The second identity uses the pairing of $A_0P_0$ with $P_0$.
+In particular we have a uniform upper bound for the nine-vertex
+integral when $a\ge b$.
+
+\section{Preserving the small density while reducing the norms}
+
+\subsection{Replacing each base vertex by a finite space}
+
+For now fix $m$ in Section~\ref{sec:inside}. Over every base input
+place a copy of its input space, and over outputs place the
+corresponding red or blue output space. On each base support edge
+$ij$ choose independently a uniform element $\sigma_{ij}$ from
+the common finite group in that section. Use the product probability
+measures and the red kernel
+\[
+       \widehat P((i,x),(j,z))
+                     =P_0(i,j)P_*(x,\sigma_{ij}z)
+\]
+on base edges and zero elsewhere, and similarly for $\widehat F$
+using blue edges. Base output spaces for the two colours are
+regarded as disjoint. Each new kernel is bistochastic and constant
+on its support.
+
+Consider a label assignment to base vertices respecting the edge
+supports. For $H_7$ the base values of $x,y$ in
+Definition~\ref{def:seven} coincide since these two vertices share
+both a red and a blue output. The base value of $z$ also coincides
+with them, since it shares a red output with one and a blue output
+with the other. Thus the base image is a star. Whenever the base
+image is a tree, all internal permutations can be removed by
+changes of variables. Start at any base vertex with the identity
+and assign transformations along the tree so that across an edge
+the transformation at the input equals the edge permutation times
+the transformation at the output. The group acts on both spaces
+and preserves the kernel under a common transformation. Use one
+transformation per base vertex even if it occurs repeatedly, still
+integrating a separate variable at each vertex of the pattern.
+Consequently, by \eqref{eq:basevalues},
+\[
+          T_7(\widehat P,\widehat F)=T_7(P_*,F_*)
+\]
+for every choice of permutations. For two outputs of different
+colours the common base input is unique, and $F_0^*P_0=J$.
+Hence on each base output pair the mixed kernel $\widehat F^*\widehat P$
+is just $F_*^*P_*$ with the two arguments permuted separately.
+Its maximum is unchanged.
+
+For $H_9$ write the extra path as $x,w',z',w$, with $w'$ a red
+output and $z'$ an input. If $z'$ has the old base input value
+or $w'$ has the base value of $w$, the base image is a tree.
+Otherwise the base edge for $w'z'$ occurs just once, even if
+$w'$ has the base value of another output of $H_7$.
+Averaging its permutation makes its internal factor one by
+transitivity on outputs and the unit row integral. The two new
+internal labels are now leaves and integrate away. The remaining
+internal integral is $T_7(P_*,F_*)$. Thus for $a\ge b$,
+\begin{align}
+ \E T_9(\widehat P,\widehat F)
+ &\le \Tr(A_0^2)
+        \max\{T_7(P_*,F_*),T_9(P_*,F_*)\}
+      =O(1/m),\label{eq:tree}
+\end{align}
+with the bound uniform for sufficiently large $q$ by
+\eqref{eq:inner} and \eqref{eq:basevalues}.
+
+\subsection{A simultaneous choice of permutations}
+
+Functions constant within each copy give exactly the base operator.
+Their orthogonal complements are preserved in both directions by
+bistochasticity of each internal block. For the red operator $R$
+on these complements, each nonzero block in orthonormal base
+coordinates has norm at most the inverse square root of the
+product of the base left and right degrees, hence $O(q^{-a})$.
+Indeed normalized adjacency in these coordinates has precisely
+this coefficient, and the internal kernel is a contraction by
+Jensen. Each such block has mean zero since a uniform group element
+averages any output function to its mean.
+
+For any fixed positive integer $l$, expand
+$\E\Tr((RR^*)^l)$ over closed walks of length $2l$ in the base
+support. Walks using an edge only once contribute zero by independence
+and the preceding mean-zero assertion. Every remaining walk uses
+at most $l$ distinct edges. There are $q^D$ initial inputs,
+$O(q^a)$ choices for each new edge and at most $2l$ choices at a
+reuse, with a bounded number of order patterns. The absolute
+trace of the internal block product is bounded by its internal
+dimension times $O_l(q^{-2al})$. Therefore
+\begin{equation}\label{eq:moment}
+                  \E\Tr((RR^*)^l)=O_{m,l}(q^{D-al}).
+\end{equation}
+Blue has the same estimate with $b$ in place of $a$.
+
+Choose $2l>\max(2D/a,2D/b)+1$. For each $m,q$ there is a choice
+satisfying both estimates up to a factor four, together with
+\eqref{eq:tree} up to the same factor when $a\ge b$. Indeed the
+three nonnegative quantities each exceed four times their
+expectation with probability at most $1/4$. For $2\le s\le2l$,
+H\"older on the singular values gives
+\[
+ \|R\|_{\Sch_s}^s\le
+      (\rank R)^{1-s/(2l)}\big[\Tr((RR^*)^l)\big]^{s/(2l)}
+      =O_{m,l}(q^{D-as/2}),
+\]
+since $\rank R=O_m(q^D)$. Combine this with \eqref{eq:base}.
+For each $m$ take $q$ large enough that the norms after subtracting
+$J$ are at most $1/m$ for red at $2D/a+1/m$ and for blue at
+$2D/b+1/m$. By monotonicity this one sequence works at every
+fixed pair satisfying \eqref{eq:exponents}, including infinite
+indices.
+
+\subsection{Proper subgraphs and simple hosts}
+
+For any bistochastic pair, a proper edge subgraph of $H_7$, after
+deletion of leaves and isolates, is empty or a single cycle.
+Indeed the three internally disjoint paths between $x,y$ give
+exactly one four-cycle and two six-cycles, and the union of any
+two of these cycles contains every edge. The possible integrals are
+\[
+              1,\qquad\Tr AB,\qquad\Tr(A^2B),\qquad\Tr(AB^2).
+\]
+They all lie between one and $\Tr AB$, by $J\preceq A^2\preceq A$
+and the analogous inequalities for $B$. Further
+\[
+        \Tr AB=\int |F^*P|^2\le\|F^*P\|_\infty
+\]
+because the mixed kernel is nonnegative with integral one. Thus
+all the proper edge subgraph densities tend to one for the pairs just obtained.
+
+For completeness write these rectangular kernels again as $P,F$
+and their spaces as $X,Z,V$. On the uniform product $X\times Z\times V$
+use the two symmetric kernels
+\[
+            P(x,z')P(x',z),\qquad F(x,v')F(x',v).
+\]
+Each is bistochastic and constant on its support.
+In an integral on these labels, the original orientation contributes
+the original density. In the other orientation the two output
+variables at each original left vertex are independent coordinates,
+so the contribution factors by colour. For $H_7$ both single-colour
+graphs are forests and the extra factor is one. For $H_9$ the
+blue graph is still a forest, and after leaf removal the red graph
+is the six-cycle $x,u,y,w,z',w',x$.
+The extra factor is $\Tr((PP^*)^3)\to1$ when $a\ge b$, because
+$6>2D/a$. The mixed kernel of the two symmetric kernels integrates
+one $X$ variable common to the two colours, and the two other
+variables integrate separately to one. Thus its maximum is unchanged.
+The singular values for each symmetric kernel, apart from added
+zeros, are pairwise products of the singular values of the
+rectangular kernel. This follows by swapping the input coordinates
+in the tensor product of the operator and its adjoint, and averaging
+the unused coordinate. For each fixed finite exponent the full
+power sum is squared. After subtracting the constant part it still
+tends to zero at every asserted exponent, and the infinite case
+follows by monotonicity.
+
+Finally tensor both kernels with the same normalized adjacency
+of a complete graph on $h$ vertices, where $h\to\infty$.
+This removes loops. Each kernel is now the normalized adjacency
+of a simple regular graph, since it is constant on its support
+and bistochastic on a uniform space. The added factor has
+nonconstant $s$-th singular power sum $(h-1)^{1-s}$ for finite
+$s>1$, and its square has maximum entry $h/(h-1)$.
+On every fixed simple pattern the extra density tends to one by
+the vanishing probability of an endpoint collision. All required
+limits persist. This proves the negative part of
+Theorem~\ref{th:plane}.
+
+\section*{Limits and origin}
+
+For the nine-vertex pattern no complete classification is claimed
+here when $p>4$ and $r\le4$. Small centred norms for two
+kernels chosen separately do not impose the algebraic relations
+between powers of the same walk. In particular, the two-colour examples leave open any
+one-kernel question that led to testing a relaxation of this kind.
+
+The common type reduction, the minimum-order argument and the
+spectral constructions arose in the original AI research and its
+internal checks. The cycle test is a specialization of a known
+trace classification. We make no claim of priority for these results.
+
+\begin{thebibliography}{9}
+
+\bibitem{Cor}
+L. N. Coregliano,
+\emph{Left-cut-percolation and induced-Sidorenko bigraphs},
+\href{https://www.ias.edu/sites/default/files/Co22.pdf}{author's
+manuscript dated 17 April 2022}, Definition~6.1, pp.~27--28,
+and Lemmas~6.2--6.3, pp.~28--29.
+
+\bibitem{GW}
+F. Garbe and F. Wei,
+\emph{A characterization for spectral and trace positivity of matrix
+words}, \href{https://arxiv.org/abs/2605.02314v2}{arXiv:2605.02314v2}
+(2026), Theorem~2.8, p.~8.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858}
+(2015), proof of Theorem~1, pp.~14--15.
+
+\end{thebibliography}
+\end{document}

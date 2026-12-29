@@ -1,0 +1,916 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Host conditions for Sidorenko inequalities on bipartite graphs without a K4 minor},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,d}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\KL}{D}
+\title{Host conditions for Sidorenko inequalities\\ on bipartite graphs without a $K_4$ minor}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+We give two sufficient conditions on a finite reversible chain
+for every bipartite graph without a $K_4$ minor to have normalized
+homomorphism density at least one. First, a bound of $65/64$ on
+the four-step return density at every starting point suffices.
+For a connected pattern on at least three vertices the proof
+corrects three pair laws simultaneously and glues the result on
+any chosen completion to a $2$-tree. Second, a comparison under walk
+bridges gives the lower bound even with any one label fixed.
+For a $2$-connected pattern on at least three vertices it gives a
+stronger estimate by a cycle basis through a specified edge when
+one endpoint label is fixed. The bridge argument applies to
+bipartite distance-regular and distance-biregular hosts
+of arbitrary diameter. We also give spectral conditions and a
+special bound for two oriented substitutions on 27 vertices.
+No conclusion for unrestricted hosts is claimed.
+\end{abstract}
+
+\section{Two conditions on the host}
+
+Can one test a property of a single finite host without specifying
+the order or the number of cycles of the pattern? We study
+Sidorenko's inequality for the full class of bipartite graphs
+without a $K_4$ minor. One difficulty is that paths can be inserted
+recursively inside other paths. In the first argument we keep
+track of pair laws at the intersections of triangles in a completion.
+In the second we integrate each network while retaining a lower
+bound depending on both terminal labels.
+
+All graphs are finite and simple unless specified otherwise.
+Let $(X,\mu)$ be a finite probability space with positive atom masses.
+A symmetric Markov density $P$ is a nonnegative symmetric kernel
+with all row integrals one. A transition from $x$ to $y$ has
+probability $P(x,y)\mu(y)$. Use $P$ also for its self-adjoint
+operator on $L^2(\mu)$, $J$ for the constant-one kernel, $f_j$
+for the density of $P^j$ under composition, and $M_j=f_j\mu^2$
+for the joint law of two stationary walk labels $j$ steps apart.
+Write
+\[
+ I_j=\int f_j\log f_j\dd\mu^2,\quad
+ I_j(x)=\int f_j(x,y)\log f_j(x,y)\dd\mu(y),\quad
+ R_j=\Tr P^j .
+\]
+Use natural logarithms with $0\log0=0$. A transition density at
+a pair need not be a probability. In particular $f_4(x,x)$ is
+the four-step return probability divided by $\mu(x)$.
+
+For a pattern $H$, let $t(H,P)$ be the integral of the product
+of the edge kernels in independent labels of law $\mu$.
+Fixing the label of $u$ at $x$ and integrating only the other
+labels gives $t_x(H,u;P)$. The cycle rank is
+$\beta(H)=|E(H)|-|V(H)|+c(H)$, with $c(H)$ the component count.
+For a regular graph host of positive degree with uniform measure
+and $P$ equal to adjacency divided by edge density,
+$t(H,P)\ge1$ is the usual Sidorenko bound at this host.
+Homomorphisms may identify vertices.
+
+\subsection{Return densities and pair laws}
+
+A $2$-tree starts from a triangle and adds a vertex at a time
+adjacent to both ends of an existing edge, with no other new edges
+at that step. A completion of $H$ to a $2$-tree is on the same
+vertices. A bag is one of the triangles. Use
+$\KL(Q\Vert\pi)=\sum Q\log(Q/\pi)$ for relative entropy,
+omitting zero numerators and taking the value $+\infty$ outside
+absolute continuity.
+
+\begin{theorem}\label{th:return}
+If
+\begin{equation}\label{eq:four}
+                            \max_x f_4(x,x)\le65/64,
+\end{equation}
+then $t(H,P)\ge1$ for every bipartite graph $H$ without a $K_4$
+minor. If $H$ is connected with $n\ge3$ vertices and $m$ edges,
+then for each completion $L$ to a $2$-tree there is a joint
+labelling law $Q$ with
+\[
+ Q_{uv}=M_{\operatorname{dist}_H(u,v)}
+       \quad(uv\in E(L)),\qquad \KL(Q\Vert\mu^n)\le m I_1 .
+\]
+In particular the same law realizes the stated pair marginals
+on all completion edges at once. Sections~\ref{sec:glue} and~3 give a
+quantitative gain and a second, bag-dependent condition.
+\end{theorem}
+
+When a group acts transitively on the states and preserves both
+$\mu$ and $P$, all the diagonal entries in
+\eqref{eq:four} equal $R_4$. In general an average over starting
+points does not furnish the assumed maximum bound.
+The threshold does not involve the pattern. We assume no common
+pointwise bound on $P$ or $f_2$.
+
+\subsection{A bridge inequality}
+
+For positive integers $a,b,l$ with $l\ge a$ and $l\equiv a\pmod2$,
+and $f_{a+b}(x,y)>0$, let $Z$ be the label at time $a$ of a
+stationary walk from $x$ to $y$ conditioned on the endpoints.
+It has density $f_a(x,z)f_b(z,y)/f_{a+b}(x,y)$.
+The second condition on $P$ is
+\begin{equation}\label{eq:bridge}
+               \E\log f_l(x,Z)\ge\log f_{l+b}(x,y)
+\end{equation}
+for all the indicated choices. Any positive walk probability
+remains positive on extending its length by two via a backtrack.
+Thus the logs are defined on the required supports.
+
+\begin{theorem}\label{th:bridge}
+Suppose \eqref{eq:bridge} holds. For every bipartite $H$ without
+a $K_4$ minor, $t(H,P)\ge1$, even with any one vertex label fixed.
+If the support of $P$ is bipartite, the lower bound is
+$2^{\beta(H)}$ in both versions.
+
+For any $2$-connected graph $B$ in the same class of order at least three
+and
+a specified edge $e=uv$, there is a basis $\cB_e$ of the cycle
+space over the field of two elements consisting of simple cycles
+through $e$ such that
+\begin{equation}\label{eq:root}
+             \log t_x(B,u;P)\ge\sum_{C\in\cB_e} I_{|C|/2}(x).
+\end{equation}
+The lengths in increasing order are coordinatewise minimal among
+bases of simple cycles through $e$. If in addition $f_j$ is
+constant on the support of $P$ for every positive odd $j$, then
+\begin{equation}\label{eq:product}
+                    t_x(B,u;P)\ge\prod_{C\in\cB_e}R_{|C|}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:distance}
+Let $G$ be a finite connected bipartite graph with an edge.
+For each starting vertex require that within each distance layer
+both the degrees and the numbers of neighbours in the preceding
+layer be constant. These constants may depend on the start.
+Take simple random walk with
+\[
+ \mu(x)=\frac{\deg x}{2|E(G)|},\qquad
+ P(x,y)=\frac{2|E(G)|\one_{\{xy\in E(G)\}}}{\deg x\deg y}.
+\]
+Then \eqref{eq:bridge} holds and every odd walk density is
+constant on edges. Thus Theorem~\ref{th:bridge} applies in full.
+In particular this includes bipartite distance-regular and
+distance-biregular hosts of arbitrary diameter.
+\end{theorem}
+
+If degrees differ across the two sides, the reference probability
+above is generally nonuniform. For a biregular graph satisfying
+the layer hypotheses of Theorem~\ref{th:distance}, one may
+instead prescribe the two sides and take uniform labels on each
+side, using adjacency divided by the bipartite edge density.
+In \eqref{eq:product} this replaces each $R_{|C|}$ by $R_{|C|}/2$.
+We prove this normalization in Section~\ref{sec:distance}.
+
+\paragraph{Context.}
+Gluing consistent laws on overlapping bags is a Markov tree
+construction, as in Conlon, Kim, Lee and Lee \cite[Theorem~1]{CKLL}.
+Our task is to obtain the three laws and control their joint cost.
+For comparison, local Sidorenko bounds at a fixed pattern can be
+formulated with cut and height restrictions on the host
+\cite[Theorem~4.1]{Lov}. Here the return bound applies to every
+pattern in the class at once. Rooted cycle bases and their
+minimum-weight versions were studied by Eppstein, McCarthy and
+Parrish \cite[Theorems~1--2]{EMP}. We show that an explicit
+selection from a series-parallel expression gives such a basis
+and simultaneously gives the factors in \eqref{eq:root}.
+Section~\ref{sec:spectrum} gives a second way to test the bridge
+condition using a small number of distinct absolute eigenvalues.
+
+\section{Completing the pattern and gluing triangles}\label{sec:glue}
+
+A series-parallel network has two distinct ordered terminals.
+Start with edges. Put two networks in series by identifying the
+second terminal of the first with the first of the second. Put
+them in parallel by identifying the two first terminals and the
+two second terminals. There are no other identifications. We count
+parallel edges with multiplicity when an expression produces them.
+
+\begin{lemma}[Choice of an external edge]\label{lem:structure}
+In a simple $2$-connected graph with at least three vertices and
+no $K_4$ minor, deleting any specified edge leaves a series-parallel
+network with the endpoints of that edge as terminals.
+\end{lemma}
+\begin{proof}
+This is a standard reduction, related to \cite[Theorems~1--2 and Corollary~4]{Duffin}.
+We include the argument. First there is a vertex of degree two away
+from the specified ends. Use induction starting with a triangle.
+A $3$-connected graph has a $K_4$ minor. Indeed deleting one vertex
+leaves a graph of minimum degree at least two, hence a cycle.
+The component off the cycle containing the deleted vertex in the
+original graph has at least three neighbours on the cycle by
+$3$-connectivity. Contract the component to one vertex and shorten each of the
+three arcs between consecutive chosen neighbours to a single edge.
+The three neighbours remain distinct and give a triangle.
+
+Otherwise take a separating pair $a,b$. Of the components remaining
+after their deletion choose one containing neither end of the specified
+edge outside the pair. This is possible since the ends are adjacent.
+Every such component meets both $a,b$ by edges. Keep the chosen
+component, the pair and the edge $ab$, adding the edge if necessary.
+This smaller graph is a minor, using a path via another component.
+It remains $2$-connected because after any single deletion a detour
+through the outside can be replaced by the edge $ab$ or by a single
+surviving endpoint. Induction with specified edge $ab$ finds the
+required vertex, whose degree is unchanged in the original graph.
+
+Suppress this degree-two vertex and keep only one edge between its
+neighbours. This is a minor and preserves $2$-connectivity down to
+the final edge, since any path through the removed vertex can use
+the new edge. Reverse the steps, keeping the specified edge throughout.
+Each step subdivides a different edge or adds a two-edge path parallel
+to an existing edge. The first added path is parallel to the specified
+edge, and any subsequent path parallel to it is put in parallel
+with the remaining network. All other steps substitute a series or
+parallel network at a leaf edge of that network.
+\end{proof}
+
+Every connected simple graph without a $K_4$ minor on at least
+three vertices has a completion to a $2$-tree. Here are the details.
+Such a graph on at least two vertices has a vertex of degree at
+most two away from any prescribed vertex. For a $2$-connected
+graph this follows by the degree-two argument just used with a
+specified incident edge. For a single edge take the other end.
+At a cut vertex take a component off the prescribed vertex
+(or any component if the prescribed vertex is the cut vertex),
+restore the cut vertex and induct on this side avoiding it.
+For three vertices complete directly. Otherwise suppress such
+a degree-two vertex, joining the neighbours if necessary, or
+remove a leaf. The resulting smaller connected graph is a minor.
+Induct and restore the removed vertex on the edge of its two
+neighbours, or on any edge incident to its one neighbour.
+
+Let $H$ be connected and bipartite, $|V(H)|=n\ge3$, with $m$ edges
+and a completion $L$ to a $2$-tree. On every edge $e=uv$ of $L$
+write $d_e=\operatorname{dist}_H(u,v)$. In a triangle of $L$ these
+three numbers obey the triangle inequalities and have even sum
+by bipartiteness. If equality holds in a triangle inequality,
+use a single stationary walk on the longest side, recording the
+joining label of the two shorter lengths. This gives all three
+pair laws and joint relative entropy equal to the sum of the two
+shorter informations $I_j$, by the chain rule.
+
+In every other triangle the distances are $a_i+a_j$ for the three
+pairs, with positive integer arm lengths $a_1,a_2,a_3$ obtained
+by taking half the corresponding triangle slacks.
+Call these triangles strict and denote their set by $\cS$.
+There is always a law with these pair marginals, by starting
+three independent arms at a common stationary centre, conditionally
+on that centre. The cost of such a law is a separate issue.
+For each strict bag $B$ choose any joint law $Q_B$ with the
+required pair marginals and set
+\[
+ \delta_B=\KL(Q_B\Vert\mu^3)-\sum_{e\in E(B)} I_{d_e},\qquad
+ s_B=\tfrac12\sum_{e\in E(B)} d_e .
+\]
+For each added edge $e\in E^+=E(L)\setminus E(H)$ let $b_e$ be
+the number of non-strict bags where it is the longest side.
+
+\begin{lemma}\label{lem:glue}
+Each $b_e\ge1$. There is a law $Q$ on all the labels with the
+given bag laws and
+\begin{equation}\label{eq:cost}
+ m I_1-\KL(Q\Vert\mu^n)=
+       \sum_{e\in E^+}(b_e-1)I_{d_e}-\sum_{B\in\cS}\delta_B .
+\end{equation}
+Moreover $\log t(H,P)\ge m I_1-\KL(Q\Vert\mu^n)$.
+\end{lemma}
+\begin{proof}
+Every cycle of length at least four in $L$ has a chord. At the
+last vertex inserted on the cycle its two earlier neighbours are
+adjacent. Every triangle is a bag by the same observation.
+Take an added edge and close a shortest path in $H$ by it.
+While there is a chord keep the smaller cycle containing the added
+edge. This ends with a triangle whose third vertex belongs to the
+original shortest path. The two distances to it add to the length
+of the added edge, proving $b_e\ge1$. Conversely the longest edge
+in every equality bag has length at least two, so is an added edge.
+
+Start with the initial triangle. For each added vertex sample its
+label by the prescribed bag law conditional on the two old ends of
+its base edge. Their distribution is already correct. This preserves
+all old laws, and arbitrary choices on zero-mass conditions cause
+no change. The relative entropy adds the cost of each new triangle
+less the cost of its base edge. In the formal sum of all three edge
+informations per triangle, subtracting one copy for each use as a
+base leaves exactly one per edge of $L$. The equality bags in fact
+omit their longest edge, and each strict bag adds $\delta_B$.
+This proves \eqref{eq:cost}. Under $Q$ every edge of $H$ has the
+law $M_1$, so its expected log kernel entry is $I_1$ and zero
+entries are avoided. Restricting the integral to the support of
+$Q$ and using Jensen after a change of measure proves the last claim.
+\end{proof}
+
+\section{Correcting three pair marginals}
+
+\begin{proposition}\label{prop:local}
+Take any three positive integer arms $a_1,a_2,a_3$ with sum $s$.
+For $i\ne j$ write $l_{ij}=a_i+a_j$, and put $d=\min_{ij}l_{ij}$.
+There is a probability law $Q$ on $X^3$ with pair laws $M_{l_{ij}}$
+and
+\begin{equation}\label{eq:local}
+          \KL(Q\Vert\mu^3)\le\sum_{i<j} I_{l_{ij}}-c(R_{2s}-1)
+\end{equation}
+in either of the following cases.
+\begin{enumerate}
+\item Condition \eqref{eq:four} holds and $c=1/4$.
+\item $\max_x f_{2d}(x,x)\le1+1/256$ and $c=1/6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $d_0=2$ in the first case and $d_0=d$ in the second, and
+\[
+ r=\max_x\|f_{d_0}(x,\cdot)-1\|_2,\qquad
+ \rho=\|P-J\|_{\op},\qquad t=R_{2s}-1 .
+\]
+By composition $r\le1/8$ in the first case and $r\le1/16$ in
+the second. The row bound $r$ persists at every later time by
+contraction, $\rho^{d_0}\le\|P^{d_0}-J\|_{\HS}\le r$, and
+$|f_m-1|\le r^2$ at all entries for $m\ge2d_0$ by Cauchy--Schwarz.
+
+Use $e=ij$ for an unordered pair with complementary vertex $k$.
+Put $F_{ij}=f_{l_{ij}}(x_i,x_j)$, $\nu_{ij}=M_{l_{ij}}$, and
+\[
+  \dd M=F_{12}F_{13}F_{23}\dd\mu^3,\qquad
+  m_e=l_{ik}+l_{jk}=l_e+2a_k,\qquad h_e=f_{m_e}-1 .
+\]
+The mass of $M$ is $1+t$. Its pair marginal is $(1+h_e)\nu_e$.
+Here $m_e\ge2d_0$, so $\|h_e\|_\infty\le r^2$.
+
+\paragraph{The squared error on a pair.}
+We claim
+\begin{equation}\label{eq:hbound}
+                  \int h_e^2\dd\nu_e\le(\rho^{2a_k}+r^2)t.
+\end{equation}
+Let $(\lambda_u,\phi_u)$ be an orthonormal real eigenbasis on
+the orthogonal complement of constants, with the eigenvalue listed
+first. For $l=l_e,m=m_e$ we have $l+m=2s$ and $m=s+a_k$.
+Thus $\int h_e^2\dd\mu^2=\sum_u\lambda_u^{2m}\le\rho^{2a_k}t$.
+The other term, $\int(F_e-1)h_e^2\dd\mu^2$, equals
+\[
+ \sum_{u,v,w}\lambda_u^l\lambda_v^m\lambda_w^m
+                  \left(\int\phi_u\phi_v\phi_w\dd\mu\right)^2 .
+\]
+Take absolute values and bound
+$|\lambda_u|^l|\lambda_v|^m$ by the weighted arithmetic mean of
+$|\lambda_u|^{2s},|\lambda_v|^{2s}$ with weights $l/(2s),m/(2s)$.
+In the first part sum in $v$ by Bessel, obtaining
+$\int\phi_u^2\phi_w^2\dd\mu$. Now
+\[
+    \sum_w|\lambda_w|^m\phi_w(x)^2
+                  \le f_{2d_0}(x,x)-1\le r^2 .
+\]
+This gives $r^2 t$ before the arithmetic weight.
+Sum in $u$ first for the other part. This proves \eqref{eq:hbound}.
+
+\paragraph{A linear correction on consistent triples.}
+Take triples $g=(g_e)$ of real functions modulo $\nu_e$-null
+sets such that the signed pair measures $g_e\nu_e$ have matching
+one-point marginals. Write $b_i(g)$ for their marginal densities
+relative to $\mu$ and $u(g)$ for the common mass. The triple $h$
+is consistent since it is the difference between the projections
+of $M$ and the prescribed measures. Set
+\[
+ Sg=\sum_e g_e-\sum_i b_i(g)+u(g),\qquad
+ (\mathcal A g)_{ij}=\int F_{ik}F_{jk}Sg\dd\mu(x_k)
+                                  \quad(\nu_{ij}\text{-a.e.}).
+\]
+This is well defined since $\mathcal A g$ gives the marginal
+densities of $(Sg)M$ relative to the $\nu_e$, and $Sg$ is defined
+$M$-almost everywhere. Thus $\mathcal A$ acts on consistent triples.
+
+Use the maximum of the three $L^\infty(\nu_e)$ norms. For the
+$L^2$ estimates use the maximum of the three $L^2(\nu_e)$ norms
+in the first case and the square root of their squared sum in the
+second. In each of these norms
+\begin{equation}\label{eq:invert}
+      \|(\mathcal A-I)g\|\le\gamma\|g\|,\qquad \gamma=4r+6r^2<1.
+\end{equation}
+To verify this, abbreviate $b_i=b_i(g)$, $u=u(g)$. Expanding gives
+\begin{align*}
+ ((\mathcal A-I)g)_{ij}
+ &=h_{ij}(g_{ij}-b_i-b_j+u)\\
+ &\quad+\int F_{ik}(F_{jk}-1)g_{ik}\dd\mu(x_k)
+         +\int F_{jk}(F_{ik}-1)g_{jk}\dd\mu(x_k)\\
+ &\quad-\int(F_{ik}F_{jk}-1)b_k\dd\mu(x_k).
+\end{align*}
+For the first line the coefficient is at most $4r^2$ separately
+on each edge by conditional expectation.
+Each operator in the second line has absolute row and column sums
+at most $r\sqrt{1+r^2}$ with the indicated input and output measures.
+For example its row sum for the first operator is
+$\int F_{ik}|F_{jk}-1|\dd\mu(x_k)$, bounded by Cauchy--Schwarz.
+For the column sum use $\int F_{ij}|F_{jk}-1|\dd\mu(x_j)$
+with $x_i,x_k$ fixed. The last line has absolute row sums at most
+$2r+r^2$ by expansion about one. The column sum at $x_k$ is
+\[
+      \int F_{ij}|F_{ik}F_{jk}-1|\dd\mu(x_i)\dd\mu(x_j)
+            \le(1+r^2)r+r\le2r+r^2 .
+\]
+Indeed bound the absolute difference by
+$F_{ik}|F_{jk}-1|+|F_{ik}-1|$ and integrate $F_{ij}F_{ik}$
+in $x_i$ to obtain a density of length at least $2d_0$.
+The row and column estimates give the same $L^2$ bounds by
+weighted Cauchy--Schwarz. For the squared-sum norm, put
+$\alpha_{ij}=\|g_{ij}\|_2$ and $\beta_i=\|b_i\|_2$.
+Since $\beta_i$ is at most either incident $\alpha$,
+$\sum_{i<j}\beta_k^2\le\sum_{i<j}\alpha_{ij}^2$ with $k$ complementary.
+Also $\sum_{i<j}(\alpha_{ik}+\alpha_{jk})^2\le4\sum_{i<j}\alpha_{ij}^2$.
+Thus the same coefficient
+$4r^2+2r\sqrt{1+r^2}+2r+r^2\le4r+6r^2$ works in all cases.
+
+\paragraph{Entropy after correction.}
+Set $g=\mathcal A^{-1}h$ on this space.
+By \eqref{eq:invert} the inverse exists with norm at most
+$1/(1-\gamma)$ in all the norms above. Thus for $v=Sg$,
+\[
+                  \|v\|_{L^\infty(M)}
+                         \le\eta=\frac{7r^2}{1-\gamma}\le7/26 .
+\]
+The nonnegative measure $Q=(1-v)M$ has exactly the three desired
+pair marginals and hence mass one. In particular $\int v\dd M=t$.
+On consistent triples define the symmetric form
+\[
+ \mathcal B(g,h)=\sum_e\int g_e h_e\dd\nu_e
+      -\sum_i\int b_i(g)b_i(h)\dd\mu+u(g)u(h).
+\]
+It is positive semidefinite. The squared norm at an edge is at
+least the average of the squared norms of the two one-point
+projections. Sum over the three edges. Also
+$\mathcal B(g,g)\le\sum_e\|g_e\|_2^2$ since every one-point norm
+dominates $|u(g)|$. Expanding one occurrence of $v$ in its
+square and taking the marginals of $v M$ gives
+\[
+       \int v^2\dd M=\mathcal B(g,\mathcal A g)=\mathcal B(g,h).
+\]
+In the first case Cauchy--Schwarz for this form and
+\eqref{eq:hbound} bound the integral by $3(r+r^2)t/(1-\gamma)$,
+since $\rho^{2a_k}\le\rho^2\le r$. In the second case order the
+arms $a_1\le a_2\le a_3$. Then $2a_2,2a_3\ge d$ and
+$\rho^d\le r$, while $\rho^{2a_1}\le1$.
+Use the squared-sum norm to get $(1+2r+3r^2)t/(1-\gamma)$.
+
+Under $Q$ the log of the edge product in $M$ has expectation
+$\sum_e I_{l_e}$, using the support where all factors are positive.
+For $|z|\le\eta$, Taylor's formula gives
+$(1-z)\log(1-z)\le-z+z^2/(2(1-\eta))$. Thus
+\[
+ \KL(Q\Vert\mu^3)-\sum_e I_{l_e}
+        \le -t+\frac{\int v^2\dd M}{2(1-\eta)} .
+\]
+The coefficient of $t$ in the error is at most
+$3(r+r^2)/(2(1-4r-13r^2))\le27/38$ in the first case
+and $(1+2r+3r^2)/(2(1-4r-13r^2))\le291/358$ in the second.
+This proves \eqref{eq:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:return}]
+For any completion as in Section~\ref{sec:glue}, apply
+Proposition~\ref{prop:local} at each strict bag. By
+Lemma~\ref{lem:glue} we obtain a common law and
+\begin{equation}\label{eq:global}
+ \log t(H,P)\ge mI_1-\KL(Q\Vert\mu^n)
+ \ge \sum_{e\in E^+}(b_e-1)I_{d_e}
+       +\sum_{B\in\cS}c_B(R_{2s_B}-1)\ge0 .
+\end{equation}
+Use $c_B=1/4$ under \eqref{eq:four}. More generally each bag can
+use either available case, choosing $1/6$ for the second condition.
+All even traces are at least one by the constant eigenfunction.
+Each connected pattern of order at least three has a completion.
+A vertex alone and a single edge have integral one, and disjoint
+components give products.
+\end{proof}
+
+\section{A family of paths and its cycle basis}
+
+For a series-parallel network $N$ take a binary expression as
+above. Define a family of simple terminal paths with one distinguished
+shortest path at every node.
+\begin{itemize}
+\item A leaf uses just its edge.
+\item In parallel take the union of the families and distinguish
+a shorter one of the two distinguished paths, breaking ties arbitrarily.
+\item In series distinguish the concatenation of the two distinguished
+paths. Extend each other path by the distinguished path of the
+opposite child.
+\end{itemize}
+Rank is additive in series and gains one in parallel, so there
+are $\beta(N)+1$ paths. Repeated lengths are counted separately.
+Write these lengths as $d_0,\ldots,d_{\beta(N)}$ with $d_0$ from
+the distinguished path. Put $K_N(x,y)$ for the edge integral
+with the two terminal labels fixed in order.
+
+\begin{lemma}\label{lem:network}
+For a bipartite network and a kernel satisfying \eqref{eq:bridge},
+\begin{equation}\label{eq:path}
+                   K_N(x,y)\ge\prod_{i=0}^{\beta(N)} f_{d_i}(x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The assertion is exact at a leaf and multiplication works in
+parallel. At a series node the distinguished lengths are $a,b$,
+with other lengths $a_i,b_j$. If $f_{a+b}(x,y)=0$ the right
+side is zero. Otherwise induction gives the lower bound
+\[
+ f_{a+b}(x,y)\,
+     \E\left[\prod_i f_{a_i}(x,Z)\prod_j f_{b_j}(Z,y)\right]
+\]
+with $Z$ given by the bridge in \eqref{eq:bridge}. By bipartiteness
+the lengths agree in parity with their respective distinguished
+lengths. Every factor is positive on the bridge support.
+Apply logarithmic Jensen to the product and \eqref{eq:bridge}
+to each factor, reversing the bridge for the right child.
+This extends the lengths exactly as in the construction.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+The selected path incidence vectors are linearly independent
+over the field of two elements. Every simple terminal path of
+length $k$ is the sum of an odd number of selected paths of
+length at most $k$.
+\end{lemma}
+\begin{proof}
+The assertions are immediate at a leaf and follow by induction
+in parallel, where a simple path uses only one child.
+In series, restrict any dependence to each child. Each
+nondistinguished path in that child has coefficient equal to
+the coefficient of just one path of the full family, hence zero
+by independence in the child. Only the distinguished concatenation
+is left, giving independence. For the other assertion decompose the
+two parts of a given path by induction. Extend each summand by the
+distinguished path on the opposite side. Since both lists are odd,
+their sum gives the desired path plus the distinguished concatenation.
+Add that concatenation once more. All paths used are no longer than
+the given path, and cancellations preserve the odd parity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:bridge}]
+Apply Lemma~\ref{lem:structure} to $B$ with reserved edge $e$,
+giving the network $B-e$ with terminals $u,v$.
+Append $e$ to each of the selected paths in $B-e$. This gives
+$\beta(B)$ simple cycles, independent by restriction to $B-e$.
+They form a basis since the cycle space has dimension $\beta(B)$,
+as seen from the fundamental cycles of a spanning tree.
+By Lemma~\ref{lem:basis} every simple cycle of length at most $k$
+through $e$ lies in the span of the selected cycles of length at
+most $k$, since an odd sum restores $e$. Comparing dimensions at
+each threshold proves coordinatewise minimality within this class
+of bases.
+
+Hold the image of $u$ fixed at $x$ and integrate the lower bound
+of Lemma~\ref{lem:network} against $P(x,y)\mu(y)$ from the
+reserved edge. For each added cycle of length $2h$, logarithmic
+Jensen gives
+\[
+ \int P(x,y)\log f_{2h-1}(x,y)\dd\mu(y)
+                   \ge\int f_h(x,z)\log f_h(x,z)\dd\mu(z) .
+\]
+Indeed average $f_h(x,z)$ using $f_{h-1}(y,z)$ inside the log.
+Whenever $P(x,y)f_{h-1}(y,z)>0$, the log argument at $z$ is
+positive. Another Jensen on the entire product proves
+\eqref{eq:root}. If odd walk densities are constant on edges,
+the common value for length $2h-1$ is its integral against
+$M_1$, equal to $R_{2h}$. This gives \eqref{eq:product}.
+Since $R_{2h}$ decreases weakly in $h$, the selected basis gives
+at least as large a product as any basis of simple cycles through
+the same edge.
+
+For bipartite support the two sides have mass $1/2$ each, by
+stationarity. The $h$-step law from any fixed point lies in a
+single side, so $I_h(x)\ge\log 2$ by relative entropy.
+In all cases $I_h(x)\ge0$. At a cut vertex integrate a component
+on the far side first with its attachment label fixed.
+Iterating this procedure reduces each connected graph to its
+$2$-connected blocks, with the edge in each block chosen incident
+to its fixed vertex, and its bridges, which integrate to one.
+Ranks add and disconnected components multiply. This proves the
+remaining claims, including isolated vertices.
+\end{proof}
+
+\section{Walk bridges from distance layers}\label{sec:distance}
+
+For fixed $x,y$ put $q(dz)=f_b(z,y)\dd\mu(z)$. A sufficient
+condition for \eqref{eq:bridge} is
+\begin{equation}\label{eq:cov}
+ f_{l+b}(x,y)\int\frac{f_a(x,z)}{f_l(x,z)}\,q(dz)
+                                  \le f_{a+b}(x,y)
+\end{equation}
+with $0/0=0$. This says that $f_l(x,\cdot)$ and
+$f_a(x,\cdot)/f_l(x,\cdot)$ have nonnegative covariance under $q$.
+Indeed the expectation of their product is $f_{a+b}(x,y)$.
+The left integral divided by $f_{a+b}(x,y)$ is the bridge
+expectation of $1/f_l(x,Z)$. Apply Jensen to its negative logarithm
+to obtain \eqref{eq:bridge}. When $a=l$, \eqref{eq:cov} always holds.
+
+\begin{proof}[Proof of Theorem~\ref{th:distance}]
+For a fixed starting vertex $x$ write $S_i$ for its nonempty
+distance layers. The function $f_j(x,\cdot)$ is constant on
+each $S_i$ by induction starting from
+$f_0(x,y)=\one_{\{y=x\}}/\mu(x)$. Average each previous row at
+the neighbours of the current endpoint using reversibility.
+The stated hypotheses make this a layer average, since every
+neighbour lies one layer closer or farther by bipartiteness.
+Writing $r_j(i)$ for the probability of distance $i$ after $j$
+steps, the common density on $S_i$ is $r_j(i)/\mu(S_i)$.
+
+Use the layer transition matrix from even distances to odd
+distances and the reverse one separately, with each list in
+increasing order. All their two-by-two minors are nonnegative.
+For distinct input distances $i<i'$ of the same parity, the
+first output distance is at most $i+1$ and the second at least
+$i'-1\ge i+1$. Thus no strictly reversed pair of transitions
+can both be positive. This also covers the extreme layers.
+
+The matrix with rows $r_0,r_{l-a}$ on even layers has nonnegative
+two-by-two minors since the first row is concentrated at zero.
+Multiply on the right by the successive layer matrices for $a$
+steps. The two-by-two Cauchy--Binet formula preserves this property,
+giving
+\[
+                r_a(i)r_l(j)\ge r_a(j)r_l(i)\qquad(i<j)
+\]
+on the final parity. Hence $f_a/f_l$ is nonincreasing in distance
+on that parity. The reachable layers are precisely those of the
+correct parity up to the walk length, by adding backtracks.
+Thus the zero convention works beyond the support.
+
+Also $f_l$ itself is nonincreasing on that parity. At distance $i$
+the possible neighbour distances are $i-1,i+1$, and at $i+2$
+they are $i+1,i+3$. Induct from $f_0$ using these averages,
+omitting nonexistent layers. On the opposite parity both functions
+are zero. Their differences on any two states therefore have
+nonnegative product. Averaging that product over two independent
+samples from $q$ gives twice the covariance. This proves
+\eqref{eq:cov}.
+
+For each odd $j$, $f_j(x,y)$ is constant for fixed $x$ and all
+neighbours $y$. Symmetry and connectedness give constancy on
+every edge, proving the rest. In the biregular case the conditional
+reference measures on the two sides are uniform. For a connected
+bipartite pattern of order $n$ with a root fixed, the other labels
+land in their forced sides with probability $2^{1-n}$. The
+side-preserving kernel normalized by bipartite edge density is
+$P/2$. Thus a rooted block integral with the full measure is
+$2^{\beta(B)}$ times the side-preserving one. There are $\beta(B)$
+factors in \eqref{eq:product}, giving the stated normalization.
+\end{proof}
+
+\section{A spectral condition with few absolute eigenvalues}
+\label{sec:spectrum}
+
+We give a separate application for connected regular graph hosts.
+The edge-value assumption below concerns just three steps.
+The notion of $1$-walk-regularity \cite[\S1]{CVKP} asks for all
+walk counts at each distance zero and one to be constant for each
+length. We impose a separate restriction on the distinct absolute
+eigenvalues.
+
+\begin{theorem}\label{th:few}
+Let $G$ be connected, simple, regular of positive degree, with
+normalized adjacency density $P$ on uniform probability.
+Assume $f_3$ is constant on edges and there are at most two distinct
+absolute eigenvalues of the transition with $0<|\lambda|<1$.
+Then \eqref{eq:cov} holds for every odd $a,l$ in its range, for
+all $b\ge1$, and all positive odd walk densities are constant
+on edges. It also holds for even $a,l$ if either
+\begin{enumerate}
+\item there are at most two distinct absolute eigenvalues less
+than one, now counting zero if present, or
+\item among pairs off the edge set, including the diagonal, $f_3$
+takes at most one distinct strictly positive value.
+\end{enumerate}
+Under either extra condition Theorem~\ref{th:bridge} applies in full.
+\end{theorem}
+
+\begin{proof}
+Let $0\le v<u<1$ include the squares of all eigenvalues strictly
+between zero and one in modulus, adding values if necessary.
+For the first extra condition include zero as $v$ if it is an
+eigenvalue. Write $K_r$ for $P^r$ on the direct sum of eigenspaces
+with absolute eigenvalue one, zero elsewhere. On a connected
+nonbipartite graph it has density one. In the bipartite case its
+density is two at pairs of the correct parity and zero otherwise.
+Indeed equality in the neighbour-average contraction forces an
+eigenfunction at $1$ to be constant and at $-1$ to alternate sign
+with constant modulus along edges. The two sides in the latter
+case have equal mass.
+
+Use $r=1,2$ below and also $r=0$ under the first extra condition,
+with $f_0$ the identity density. Define
+\[
+ \alpha_i=\frac{u^i-v^i}{u-v},\qquad
+ \beta_i=u^i-u\alpha_i,\qquad \gamma_i=1-\alpha_i-\beta_i
+ \quad(i\ge0),
+\]
+with $u^0=v^0=1$. Testing on every eigenspace gives
+\begin{equation}\label{eq:interpolate}
+        f_{r+2i}=\alpha_i f_{r+2}+\beta_i f_r+\gamma_i K_r .
+\end{equation}
+When $r\ge1$, an unlisted zero eigenvalue causes no problem.
+For $i\ge1$, $\alpha_i>0$ and $\beta_i=-uv\alpha_{i-1}\le0$.
+For $1\le i\le j$,
+\begin{equation}\label{eq:reduce}
+              f_{r+2i}=c f_{r+2j}+D f_r-C K_r,
+              \qquad c=\alpha_i/\alpha_j,\quad C,D\ge0 .
+\end{equation}
+To see the signs, $\beta_i/\alpha_i$ is nonincreasing by
+$\alpha_i^2-\alpha_{i-1}\alpha_{i+1}=(uv)^{i-1}$ for $v>0$,
+and vanishes for $v=0$. Also
+\[
+ \frac{\gamma_i}{\alpha_i}=
+   (1-u)\frac{\sum_{k=0}^{i-1}u^{-k}}
+                  {\sum_{k=0}^{i-1}(v/u)^k}-1+u
+\]
+is nondecreasing. For $v>0$ the termwise ratios $v^{-k}$ increase,
+and for $v=0$ the denominator stays one. Thus $\gamma_1=0$
+and $\gamma_j>0$ for $j\ge2$. For $i=0$ use $c=C=0,D=1$.
+
+By \eqref{eq:interpolate} at $r=1$, every odd $f_j$ has a common
+edge value, equal to $R_{j+1}$ by integration against $M_1$.
+Averaging at a fixed vertex over its neighbours therefore shows
+that every positive even power has constant diagonal density
+$R_{j+1}$ with $j$ the preceding odd integer.
+
+Fix $x,y$, take $a=r+2i$, $l=r+2j$, $j>i$, and again use
+$q(dz)=f_b(z,y)\dd\mu(z)$. The density $K_r(x,z)$ is constant
+on this support, say $\kappa$, since in a bipartite graph $y,b$
+fix the side of $z$. If $\kappa=0$ the result is immediate.
+Otherwise, when $j\ge2$, $F(z)=f_l(x,z)>0$ on this support.
+Where $f_r>0$ use backtracks, and elsewhere use
+\eqref{eq:interpolate} with $\gamma_j>0$.
+By \eqref{eq:reduce},
+\[
+         f_a/F=c-C\kappa/F+D f_r/F .
+\]
+The first two terms together are a nondecreasing function of $F$,
+so it suffices to prove nonnegative covariance of $F$ and $f_r/F$.
+When $j=1,i=0$ this reduction is immediate with the zero convention.
+
+\paragraph{Odd lengths.}
+Take $r=1$. The ratio $f_1/F$ is a positive multiple of the
+indicator of edges from $x$. On that event $F=R_{l+1}$ and
+$\E_q F=f_{l+b}(x,y)\le R_{l+1}$. Indeed for $l+b$ even,
+positive semidefiniteness and the constant diagonal bound the entry
+by $R_{l+b}$. For $l+b$ odd we have $b\ge2$ and Cauchy--Schwarz
+on the two path halves gives
+$\sqrt{R_{l+b-1}R_{l+b+1}}$. Both suffice by monotonicity of even
+traces. This gives the desired covariance.
+
+\paragraph{Even lengths under the first extra condition.}
+Take $r=0$. The ratio $f_0/F$ is a nonnegative multiple of the
+diagonal indicator and $F$ has its maximum on the diagonal by
+positive semidefiniteness and constancy there.
+
+\paragraph{Even lengths under the second extra condition.}
+Take $r=2$ when the first extra condition fails, so zero and two
+distinct nonzero absolute values below one occur. Let $M=R_2$,
+the common value of $P$ on edges, and let $s=R_4$, the value
+of $f_3$ on edges. Since $s<M$, the positive off-edge value $h$
+of $f_3$ must occur. Squaring and integrating gives
+\[
+        R_6=s^2/M+h(1-s/M),\qquad
+        \eta=\frac{s-h}{M}=\frac{R_4-R_6}{R_2-R_4}\ge v.
+\]
+The last ratio is a weighted average of squared eigenvalues with
+weights $\lambda^2(1-\lambda^2)$. Thus
+$f_3=h\one_{\{f_3>0\}}+\eta P$. Applying one step gives
+\[
+           f_4\le h+\eta f_2,\qquad
+           f_4=h+\eta f_2\quad\text{on }\{f_2>0\},
+\]
+because every neighbour of a two-step endpoint is reachable in
+three steps. On the support of $q$, \eqref{eq:interpolate} now gives
+$F\le a_0+a_1 f_2$, with equality where $f_2>0$. Here
+$a_0=\alpha_j h+\gamma_j\kappa>0$ and
+$a_1=\alpha_j\eta+\beta_j\ge0$, since
+$-\beta_j/\alpha_j=uv\alpha_{j-1}/\alpha_j\le v$
+by $\alpha_j=u\alpha_{j-1}+v^{j-1}$.
+Therefore $F$ and $f_2/F$ are both nondecreasing in $f_2$ on the
+positive support. Elsewhere the ratio is zero and $F\le a_0$.
+This proves the remaining covariance.
+\end{proof}
+
+\subsection{Two oriented substitutions}
+
+\begin{corollary}\label{cor:27}
+Under the hypotheses of Theorem~\ref{th:few} for its odd-length
+assertion, orient a triangle arbitrarily. For each arrow $x\to y$
+use a two-edge $xy$ path, a fresh vertex $z$ adjacent to $y$, and
+two $xz$ paths of lengths three and five, with all path interiors
+distinct and new. For either resulting orientation type the
+27-vertex graph $H$ satisfies
+\[
+                  t(H,P)\ge(R_6+R_8+R_{10}-2)^3\ge1 .
+\]
+\end{corollary}
+\begin{proof}
+Each replacement adds eight vertices, and its two-terminal
+kernel is $K=f_2\circ((f_3\circ f_5)P)$ with $\circ$ denoting
+pointwise product. In \eqref{eq:bridge} use just $a=3,b=1,l=5$.
+Jensen as in Lemma~\ref{lem:network} gives
+\[
+                    K\ge f_2\circ f_4\circ f_6=:B
+\]
+entrywise, also at zero entries of $f_4$ since the right side
+then vanishes. The same bound holds for the transpose because
+$B$ is symmetric. Thus the triangle integral is at least $\Tr B^3$.
+The kernel $B$ is positive semidefinite as a pointwise product
+of such kernels. In its expansion with
+$f_i=J+(f_i-J)$, each centred factor is positive semidefinite
+since $i$ is even. When paired with the constant vector on both
+sides, the linear terms vanish, the quadratic terms give
+$R_6-1,R_8-1,R_{10}-1$ by the trace pairing, and the cubic term
+is nonnegative by the Schur product theorem. Hence
+$\Tr B^3\ge\langle1,B1\rangle^3\ge(R_6+R_8+R_{10}-2)^3$ by
+the largest eigenvalue bound.
+\end{proof}
+
+\section*{Scope and origin}
+
+The two host conditions serve different purposes. The small
+return hypothesis gives one law for the edges of one chosen
+completion at a time. The bridge argument gives a pointwise
+terminal estimate, which can also be used through a fixed edge.
+No comparison to arbitrary subgraph densities in arbitrary
+diameter follows here from the rooted basis computation.
+In particular the hypotheses for the two 27-vertex examples have
+not been removed.
+
+The three-marginal correction, the moving choice of shortest paths
+and the spectral conditions arose in the original AI investigation.
+The proof of the structural reduction is shared with the draft
+\emph{Theta graph bounds and moments of reversible walks},
+version 1.0.0, Section~2. It is included here in full.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{CVKP}
+M. C\'amara, E. R. van Dam, J. H. Koolen and J. Park,
+\emph{Geometric aspects of 2-walk-regular graphs},
+\href{https://arxiv.org/abs/1304.2905}{arXiv:1304.2905v3} (2013),
+\S1.
+
+\bibitem{CKLL}
+D. Conlon, J. H. Kim, C. Lee and J. Lee,
+\emph{Sidorenko's conjecture for higher tree decompositions},
+\href{https://arxiv.org/abs/1805.02238}{arXiv:1805.02238v1}
+(2018), Theorem~1, pp.~1--2.
+
+\bibitem{Duffin}
+R. J. Duffin, \emph{Topology of series-parallel networks},
+J. Math. Anal. Appl. \textbf{10} (1965), 303--318.
+\href{https://www.sciencedirect.com/science/article/pii/0022247X65901253}{Journal article},
+Theorems~1--2 and Corollary~4.
+
+\bibitem{EMP}
+D. Eppstein, J. M. McCarthy and B. E. Parrish,
+\emph{Rooted cycle bases},
+\href{https://jgaa.info/index.php/jgaa/article/download/paper434/2531}{J. Graph Algorithms Appl.}
+\textbf{21} (2017), 663--686, Theorems~1--2 and \S4.
+
+\bibitem{Lov}
+L. Lov\'asz, \emph{Subgraph densities in signed graphons and the local
+Simonovits--Sidorenko conjecture},
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v18i1p127/pdf/}{Electron. J. Combin.}
+\textbf{18} (2011), P127, Theorem~4.1.
+\end{thebibliography}
+\end{document}

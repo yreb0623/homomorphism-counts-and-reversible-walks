@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Inequalities for the homomorphism counts of even and odd cycles},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Inequalities for the homomorphism counts\\ of even and odd cycles}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+We apply a weighted walk inequality of Sa\u{g}lam to answer
+Problem~6 of Blekherman, Raymond, Razborov and Wei
+(arXiv:2506.12151v2) in the affirmative. The argument is a single
+substitution using columns of a power of the adjacency matrix.
+We give the resulting joint tropicalization of even and odd cycle
+counts without the vertex coordinate. It has a finite description
+by inequalities and a realization by disjoint unions of blow-ups of
+odd cycles. We include the support conditions for products of counts
+that may vanish. A reduction to hosts with few automorphism orbits
+gives an upper bound for density domination exponents of odd cycles,
+extending one of the bounds of the same paper to all length pairs.
+\end{abstract}
+
+\section{A comparison across parities}
+
+For a finite simple undirected graph $G$ with $n\ge1$ vertices and
+adjacency matrix $A$, let
+\[
+ h_j(G)=\hom(C_j,G)=\Tr A^j,\qquad
+ t(C_j,G)=h_j(G)/n^j\qquad (j\ge2).
+\]
+Here $C_2$ means $K_2$, so $h_2$ counts ordered edges.
+The homomorphisms are vertex maps preserving adjacency, with no
+injectivity requirement. For a general graph $F$, use
+$t(F,G)=\hom(F,G)/n^{v(F)}$, with $v(F)$ its number of vertices.
+
+Even cycle counts are power sums of absolute eigenvalues. In odd
+powers there can be cancellation. In particular, convexity of the
+logarithms of the even counts does not by itself compare two odd
+counts. The following result uses entrywise nonnegativity to link the
+two parities.
+
+\begin{theorem}\label{th:mixed}
+Let $a$ be even, and let $j,k$ be odd, with $2\le a<j<k$.
+For every $G$,
+\begin{equation}\label{eq:mixed}
+ h_a^{k-j} h_k^{j-a}\ge h_j^{k-a}.
+\end{equation}
+The same inequality holds with each $h_b$ replaced by $t(C_b,G)$.
+In particular, for $i>r\ge1$,
+\[
+ t(C_{2r},G)^2\,t(C_{2i+1},G)^{2i-1-2r}
+ \ge t(C_{2i-1},G)^{2i+1-2r}.
+\]
+\end{theorem}
+
+\begin{proof}
+If $G$ has no edges all the counts vanish. Otherwise stack the $n$
+columns of $A^{a/2}$ to form $z$, and let $B$ be the direct sum of
+$n$ copies of $A$. For every integer $s\ge0$,
+\[
+ z^\top B^s z=\Tr(A^{a/2}A^s A^{a/2})=h_{a+s}.
+\]
+In particular $\|z\|_2^2=h_a>0$. The matrix $B$ is symmetric and
+entrywise nonnegative. Sa\u{g}lam's theorem
+\cite[Theorem~1.3]{Sag} for the nonnegative unit vector
+$u=z/\|z\|_2$ at both ends and the positive odd lengths $j-a,k-a$
+gives
+\[
+ (u^\top B^{k-a}u)^{j-a}\ge (u^\top B^{j-a}u)^{k-a}.
+\]
+Clearing $h_a$ gives \eqref{eq:mixed}. The vertex totals on both
+sides equal $j(k-a)$, so the factors of $n$ cancel. Take
+$(a,j,k)=(2r,2i-1,2i+1)$ for the last assertion.
+\end{proof}
+
+The last inequality is exactly \cite[Problem~6, p.~16]{BRRW}.
+The argument is a short consequence of a known theorem. Section~2
+includes a proof of the walk inequality to clarify which endpoint
+information it requires. The convention at length two uses simplicity.
+For a general graphon the trace of the square is its squared $L^2$
+norm, which can differ from its edge density.
+
+Blekherman and Raymond \cite[Theorems~2.15--2.16]{BR} treat the
+even and odd count profiles separately, with their even list starting
+at $C_4$. The connection between
+Problem~6 and the joint profile is proposed in \cite[\S6.3]{BRRW},
+together with candidate generating directions. Section~3 gives a
+direct proof and states explicitly how to combine those directions.
+Section~4 treats products with vanishing factors. Sections~5 and~6
+return to densities without assuming balanced vertex totals.
+
+\section{The weighted walk argument}\label{sec:walk}
+
+\begin{lemma}[Sa\u{g}lam]\label{lem:walk}
+For a real symmetric entrywise nonnegative matrix $B$, nonnegative
+vectors $x,y$ of matching size and positive integers $r<s$ of the
+same parity, let $z_r=x^\top B^r y$ and $c=\|x\|_2\|y\|_2$. Then
+\begin{equation}\label{eq:walk}
+ z_r\le z_s^{r/s}c^{1-r/s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~1.3]{Sag} after normalization. We give an
+entropy proof using the reversed transition of \cite[\S3.3]{Sag}.
+By continuity it suffices to use strictly positive
+entries. Place on $(X_0,\ldots,X_r)$ the probability proportional to
+$x_{X_0}y_{X_r}\prod_{i=1}^r B_{X_{i-1},X_i}$. Use natural logarithms
+and write
+\[
+ H_i=\HH(X_i),\quad
+ K_i=\HH(X_{i-1},X_i),\quad
+ U_i=\E\log B_{X_{i-1},X_i},
+\]
+where $\HH$ denotes Shannon entropy. Given any one vertex the two
+sides are independent, so the chain rule gives
+\begin{equation}\label{eq:ent}
+ \log z_r=\E\log(x_{X_0}y_{X_r})
+ +\sum_{i=1}^r(K_i+U_i)-\sum_{i=1}^{r-1}H_i.
+\end{equation}
+Replace edge $i$ by three steps with its pair law, its reversed pair
+law, then its pair law again. Consecutive one-point marginals match,
+so starting with the original initial marginal and using successive
+conditional probabilities defines a Markov law on the longer path.
+Both endpoint marginals persist. Their joint law may change.
+
+For positive weights $w$ and any probability $\pi$ on a finite set,
+$\log\sum w\ge\HH(\pi)+\E_\pi\log w$ by relative entropy.
+Use this with the new law. The two extra edge contributions both
+equal $K_i+U_i$ by symmetry. The extra internal entropy terms are
+$H_{i-1},H_i$. Thus
+\[
+ \log z_{r+2}-\log z_r\ge2(K_i+U_i)-H_{i-1}-H_i.
+\]
+Sum over $i$ and use \eqref{eq:ent}. The bound
+$H_0+2\E\log x_{X_0}\le2\log\|x\|_2$ follows by using weights
+$x^2$, and similarly at the other end. We obtain
+$r(\log z_{r+2}-\log z_r)\ge2\log(z_r/c)$.
+Consequently $\log(z_r/c)/r$ is nondecreasing in steps of two.
+\end{proof}
+
+If a nonnegative matrix on the endpoints decomposes as
+$D=\sum_i x_i y_i^\top$ with a finite number of nonnegative factors,
+apply the lemma to each summand and use H\"older to get
+\[
+ \sum_{u,v}D_{uv}(B^r)_{uv}\le
+ \left(\sum_{u,v}D_{uv}(B^s)_{uv}\right)^{r/s}
+ \left(\sum_i\|x_i\|_2\|y_i\|_2\right)^{1-r/s}.
+\]
+The last sum is at least $\Tr D$ by Cauchy--Schwarz. For a completely
+positive decomposition, meaning $x_i=y_i$ throughout, it equals
+$\Tr D$. Even powers of $B$ have such a decomposition by the column
+argument in Theorem~\ref{th:mixed}.
+
+\section{The joint cone of counts}
+
+Fix an integer $m\ge2$ and use the coordinates $2,\ldots,2m$.
+Let $\TT_m$ be the set of finite limits of
+$(\log_N h_j(G_N))_j$ as $N\to\infty$, along arbitrary sequences of
+real bases, with all displayed counts positive at every stage.
+We include no coordinate for the number of vertices. This set also
+equals the closure of the positive multiples of the log-count vectors.
+Indeed the categorical product of graphs has coordinatewise edges and
+multiplies homomorphism counts. For a graph $G$ and $\lambda>0$ take
+its $p$-fold product with itself and base $\exp(p/\lambda)$.
+This realizes $\lambda\log h(G)$ with arbitrarily large bases,
+and a diagonal choice handles the closure. The reverse inclusion
+follows from the change of base.
+
+\begin{theorem}\label{th:cone}
+A vector $y$ belongs to $\TT_m$ exactly when all of the following hold.
+\begin{enumerate}
+\item All $y_j$ are nonnegative. The even and the odd subsequences
+are each nondecreasing.
+\item The piecewise linear interpolant on the even indices is convex.
+The ratios $y_j/j$ for even $j$ are nonincreasing. For odd $j$,
+$2y_j\le y_{j-1}+y_{j+1}$.
+\item For every even $a$ and odd $j,k$ with $2\le a<j<k\le2m$,
+\begin{equation}\label{eq:secants}
+ (k-a)y_j\le(k-j)y_a+(j-a)y_k .
+\end{equation}
+\end{enumerate}
+Equivalently $y$ is the coordinatewise maximum of at most $2m-1$
+vectors of the form
+\begin{equation}\label{eq:rays}
+ R(t,u,v)_j=
+ \begin{cases}
+ 0& j\ \text{odd and }j<t,\\
+ u+vj & \text{otherwise},
+ \end{cases}
+ \qquad u,v\ge0,\quad t\in\{3,5,\ldots,2m+1\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Positive counts are at least one. Inserting a backtrack at the first
+edge gives an injection between closed walks with marked starting
+point at lengths $j$ and $j+2$. The even counts are even power sums
+of the eigenvalues. Cauchy--Schwarz gives log-convexity along the
+evens and the midpoint upper bound at the odds. The even ratios
+decrease weakly by monotonicity of the $\ell^p$ norms of the
+eigenvalue vector. The last condition follows from
+Theorem~\ref{th:mixed}. These inequalities pass to limits.
+
+Conversely suppose the conditions hold. We construct for each $j$ a
+vector in \eqref{eq:rays} lying below $y$ with equality at $j$.
+For even $j$ take $t=2m+1$ and the left slope $v=(y_j-y_{j-2})/2$,
+or $v=0$ for $j=2$. Then $v\ge0$, $u=y_j-jv\ge0$ by the ratio
+condition, and the line is supporting by convexity and monotonicity.
+
+For odd $j$ take
+\[
+ t=j,\qquad v=\max\left(0,\max_{\substack{a<j\\a\ {\rm even}}}
+                      \frac{y_j-y_a}{j-a}\right),\qquad u=y_j-jv .
+\]
+Write $f$ for the even interpolant. Then $y_j\le f(j)$ and $f(j)/j$
+is a convex combination of the two surrounding even ratios. Thus
+$y_j/j\le y_a/a$ for all preceding even $a$, giving $u\ge0$.
+The preceding even coordinates are respected by the choice of slope.
+For a later odd index $k$, condition~\eqref{eq:secants} bounds every
+slope in the inner maximum by $(y_k-y_j)/(k-j)$, itself nonnegative.
+For a later even index $b$ we have $y_b\ge f(j)\ge y_j$, and for
+each preceding even $a$ convexity bounds $f(j)$ by the chord from
+$a$ to $b$. Thus
+\[
+ \frac{y_j-y_a}{j-a}\le\frac{y_b-y_j}{b-j}.
+\]
+The earlier odd coordinates only require nonnegativity. Taking the
+maximum of the resulting vectors recovers $y$.
+
+Finally replace each vertex of $C_t$ by an independent set of
+$\lceil N^v\rceil$ vertices and each edge by a complete bipartite
+graph. Take the disjoint union of $\lceil N^u\rceil$ copies and
+one triangle. The number of maps from $C_j$ is
+\[
+ \lceil N^u\rceil\lceil N^v\rceil^j h_j(C_t)+h_j(C_3).
+\]
+Indeed the lift of each vertex of the domain may be chosen separately.
+The first term vanishes precisely at odd lengths below $t$. An odd
+closed walk contains an odd cycle, and backtracks extend a traversal
+of $C_t$ to every larger odd length. Thus the logarithmic limit is
+\eqref{eq:rays}. Disjoint union adds the counts because each $C_j$
+is connected, and for a fixed finite list the logarithmic limit of
+a sum is the maximum of the limits. This proves realizability.
+\end{proof}
+
+\begin{remark}\label{rem:hull}
+In using the two families of directions on p.~19 of \cite{BRRW}
+one needs the coordinatewise maximum operation as well as ordinary
+nonnegative linear combinations. For example with $m=3$ any
+ordinary linear combination of the listed directions is affine on
+even indices. The maximum of $R(7,3,0)$ and $R(7,0,1)$ has even
+coordinates $3,4,6$. Theorem~\ref{th:cone} proves the description
+directly. It avoids an out-of-range $y_1$ and an omitted comparison
+sign in the displayed system preceding Lemma~6.2 of that version.
+The double hull operation for graph profiles is discussed in
+\cite[\S2]{BR}.
+\end{remark}
+
+\section{Products that can vanish}
+
+\begin{corollary}\label{cor:zero}
+Let $p_j,q_j\ge0$ be real exponents for these coordinates. Ignore
+zero exponents and use the empty product one. Then
+\begin{equation}\label{eq:products}
+ \prod_j h_j(G)^{p_j}\ge\prod_j h_j(G)^{q_j}
+\end{equation}
+for every $G$ if and only if
+\begin{enumerate}
+\item $\sum_j(p_j-q_j)y_j\ge0$ for every $y\in\TT_m$,
+\item $q=0$ implies $p=0$, and
+\item the least odd index in $\supp p$ is at least the least odd
+index in $\supp q$, with a missing least index taken as $+\infty$.
+\end{enumerate}
+If $\sum j p_j=\sum j q_j$ then the first condition suffices and
+the resulting test applies also to the corresponding densities.
+\end{corollary}
+
+\begin{proof}
+The first condition exactly treats hosts with all counts positive.
+The edgeless graph gives the second. For the third, if the right
+side uses an odd cycle, test on its shortest such cycle. If it uses
+none, test on $K_2$.
+
+For sufficiency take a host with an edge and with positive right
+side. By the third condition and insertion of backtracks, all counts
+used on the left are positive. Apply the first condition to the
+disjoint union of the $s$-fold categorical power of $G$ and a triangle.
+Take $s$-th roots and let $s\to\infty$. On every used coordinate,
+$(h_j(G)^s+h_j(C_3))^{1/s}\to h_j(G)$ since $h_j(G)\ge1$.
+The remaining cases follow directly.
+
+For balanced vertex totals the second condition is automatic. In the
+first condition test $R(t,0,1)$ where $t$ is the least odd index of
+$\supp q$, or $2m+1$ if absent. Balance leaves just
+$-\sum_{j<t,\ j\ \mathrm{odd}} j p_j\ge0$, as required. Dividing by
+the common power of $n$ proves the assertion for densities.
+\end{proof}
+
+For example $h_2h_3\ge h_2$ passes the positive-coordinate test and
+fails on $K_2$. This illustrates the role of the support conditions.
+
+\section{A reduction using automorphism orbits}
+
+For the comparison of two odd cycle densities we need a reduction
+that retains the normalization by host order. We state it for
+products since the same construction handles several target counts.
+An arc is an ordered edge. The orbit counts below are for the full
+automorphism group. The proof uses the joint types in the proof of
+\cite[Theorem~1]{Sz}, putting all the relevant distributions in one
+graph of words.
+
+\begin{proposition}\label{prop:orb}
+Let $H_i,F_j$ form two nonempty finite lists of finite simple graphs
+with edges and no isolated vertices. Fix real $a_i,b_j>0$ and set
+\[
+ d=\sum_j b_j v(F_j)-\sum_i a_i v(H_i).
+\]
+For the inequality
+\begin{equation}\label{eq:orb}
+ \prod_i t(H_i,G)^{a_i}\ge\prod_j t(F_j,G)^{b_j}
+\end{equation}
+to hold on all hosts it is necessary and sufficient that $d\ge0$
+and that it hold on hosts without isolated vertices whose numbers
+of vertex, edge and arc orbits are at most the respective sums of
+those numbers for the graphs $F_j$.
+
+When these conditions hold and the right side is positive, let
+$\nu_{j,v}$ denote the law of the image of $v\in V(F_j)$ under a
+uniform homomorphism into $G$, and let $\mu$ be uniform on $V(G)$.
+Then
+\begin{equation}\label{eq:bonus}
+ \sum_i a_i\log t(H_i,G)-\sum_j b_j\log t(F_j,G)
+ \ \ge\ d\min_{j,v}D(\nu_{j,v}\Vert\mu),
+\end{equation}
+where $D(\nu\Vert\mu)=\sum_x\nu(x)\log(\nu(x)/\mu(x))$, with zero
+summands at zero mass.
+\end{proposition}
+
+\begin{proof}
+Adjoin arbitrarily many isolated vertices to a complete graph large
+enough for all patterns. The counts stay fixed and positive, so
+$d\ge0$ is necessary. The restricted tests are necessary as well.
+
+Assume these conditions and fix $G$ with positive right side.
+For each $j$ let $Q_j$ be the uniform homomorphism law just described
+and $q_{j,vw}$ its two-point marginal on an arc $vw$ of $F_j$.
+Take $N$ a common multiple of the counts $\hom(F_j,G)$. The vertices
+of $U_N$ are words in $V(G)^N$ with empirical law one of the
+$\nu_{j,v}$. Join two words exactly when their joint empirical law
+is one of the $q_{j,vw}$. These laws vanish on diagonal pairs and
+the list is closed under transposition, so $U_N$ is simple and
+undirected.
+
+Every vertex type occurs at the end of an arc type. Since the
+counts of letters and letter pairs are integral, a word of that
+type has a neighbor obtained by filling the other entries with the
+prescribed multiplicities. Coordinate permutations act transitively
+on each type of word and on each joint type of ordered pair.
+Each type is constant along any one corresponding orbit in $F_j$,
+where for an unoriented edge we use a joint type up to transposition.
+This gives all three upper bounds and no isolated vertices.
+
+Coordinate projection gives
+$\hom(H_i,U_N)\le\hom(H_i,G)^N$. In the other direction, arrange
+$N$ homomorphisms from $F_j$ into $G$ with empirical law exactly
+$Q_j$. Reading the images of each vertex across coordinates gives
+a homomorphism to $U_N$ from which the list is recovered. By the
+multinomial formula and Stirling's estimate,
+\begin{align*}
+ \log\hom(F_j,U_N)&\ge N\log\hom(F_j,G)-O(\log N),\\
+ \log v(U_N)&=N h+O(\log N),
+ &h&=\max_{j,v}\HH(\nu_{j,v})\le\log n.
+\end{align*}
+For the second estimate there are only finitely many types, fixed
+before $N$ increases. Applying \eqref{eq:orb} to $U_N$ first proves
+positivity for the left-hand counts in $G$. In the logarithmic
+inequality on counts the normalization contributes $+d\log v(U_N)$
+on the left. Dividing by $N$ and taking limits gives
+\[
+ \sum_i a_i\log\hom(H_i,G)-\sum_j b_j\log\hom(F_j,G)+dh\ge0 .
+\]
+Restoring $d\log n$ in place of $dh$ proves \eqref{eq:bonus} since
+$\log n-h=\min_{j,v}D(\nu_{j,v}\Vert\mu)$. This also proves
+\eqref{eq:orb}. A zero right side needs no argument.
+\end{proof}
+
+\begin{corollary}\label{cor:graphon}
+When \eqref{eq:orb} holds on all finite hosts, \eqref{eq:bonus} also
+holds for symmetric measurable $W$ with values in $[0,1]$ on the
+unit interval with Lebesgue measure $\mu$, provided every right-hand
+density is positive. Here $t(F,W)$ is the integral of
+$\prod_{uv\in E(F)} W(x_u,x_v)$ in independent vertex labels.
+Use this product divided by $t(F,W)$ as the density of the law on
+labels for $F$ and take its one-point marginals. For a marginal
+with density $f$ the divergence is $\int f\log f\,d\mu$.
+\end{corollary}
+
+\begin{proof}
+First let $W$ be constant on pairs of cells of a finite partition
+of positive cell masses. Independently sample the cell of each
+host vertex according to its mass. Given the cells, put edges
+independently on distinct pairs with the indicated probabilities.
+The homomorphism densities, the analogous densities restricting a
+specified vertex to a given cell, and the cell proportions converge
+in probability to the corresponding integrals and masses. Indeed
+the fraction of noninjective maps is $O(1/n)$ and disjoint images
+give independent terms, leaving $O(1/n)$ of all map pairs to bound
+in the variance. Take realizations with simultaneous convergence.
+Projecting each marginal and the uniform law to the cells can only
+decrease divergence by the log-sum inequality. Apply \eqref{eq:bonus}
+with these projected divergences. All right-hand densities are
+eventually positive, so \eqref{eq:orb} keeps the left-hand densities
+away from zero as well. Passing to the limit works because the
+limiting marginal densities are constant on cells.
+
+Now take symmetric step approximations in $[0,1]$ converging to $W$
+in $L^1$, for instance conditional expectations on dyadic partitions.
+Telescoping the edge products gives $L^1$ convergence also after
+integrating all but one variable. The normalizing right-hand
+integrals stay away from zero, so the marginal densities are uniformly
+bounded. Uniform continuity of $x\log x$ on that bounded interval
+with $0\log0=0$ gives convergence of divergences. The minimum is
+over a fixed finite list. The preceding lower bound again keeps the
+left-hand densities away from zero, completing the limit.
+\end{proof}
+
+For $F_1=K_2$ alone, $H_1=H$, $a_1=1$ and $b_1=e(H)$, where
+$e(H)$ counts edges, this is the degree correction in \cite[(2)]{Zhao}
+when $H$ is Sidorenko. In general the coefficient $d$ is sharp for
+the given inequality on graphons. Take $W=\one_{S\times S}$ with
+$0<\mu(S)<1$. Every density is $\mu(S)$ to the power of the number
+of vertices, since the patterns have no isolates. Every divergence
+is $-\log\mu(S)$.
+
+\section{Two odd cycle densities}
+
+\begin{theorem}\label{th:odd}
+Let $k>\ell\ge1$ be integers, $b=k-\ell$ and $T=2b+1$. Then
+\begin{equation}\label{eq:odd}
+ t(C_{2k+1},G)\ge
+ t(C_{2\ell+1},G)^{(2kT-1)/(2\ell T-1)}
+\end{equation}
+for every finite simple host of positive order.
+\end{theorem}
+
+\begin{proof}
+Use the powers $2\ell T-1$ on the left and $2kT-1$ on the right.
+Their vertex difference is
+\[
+ (2kT-1)(2\ell+1)-(2\ell T-1)(2k+1)=2b(T+1)>0.
+\]
+Since the right-hand cycle is arc-transitive,
+Proposition~\ref{prop:orb} allows us to assume $G$ has no isolates
+and is arc-transitive. Write $W=A$ as a kernel for the uniform
+probability $\mu$ on the vertices, with $W^j$ now denoting
+\emph{kernel composition} using $\mu$. Set
+\[
+ p=t(K_2,G)>0,\qquad x=t(C_{2k+1},G),\qquad y=t(C_{2\ell+1},G).
+\]
+On ordered edges, $W^{2\ell}$ is constant with value $y/p$, by
+integrating against $W$. Likewise $W^T$ takes the value
+$t(C_{T+1},G)/p$ there. Restricting the integral to these edges gives
+\[
+ x=\int W^{2\ell}(u,v) W^T(u,v)\,d\mu^2
+ \ge y\,t(C_{T+1},G)/p
+ \ge y p^T.
+\]
+The last inequality follows since the largest eigenvalue of $A/n$
+is at least $p$ by the constant test vector, and $T+1$ is even.
+Theorem~\ref{th:mixed} with $a=2$, $j=2\ell+1$ and upper odd index
+$2k+1$ gives
+\[
+ p^{2b}x^{2\ell-1}\ge y^{2k-1}.
+\]
+Raise $x\ge yp^T$ to $2b$ and this last inequality to $T$.
+Multiplication cancels the positive factor $p^{2bT}$ and gives
+$x^{2\ell T-1}\ge y^{2kT-1}$.
+\end{proof}
+
+The density domination exponent is the infimum of the powers on
+the right that work for all hosts. Theorem~\ref{th:odd} gives the
+second bound in \cite[Theorem~4.6]{BRRW} also for
+$\ell<k\le2\ell-1$. In that range the new expression is strictly
+smaller than their first bound $2(k+1)/(2\ell+1)$, since clearing
+positive denominators in the difference gives $(4\ell-2k-1)T>0$.
+For $k=\ell+1$ the expression is already anticipated conditionally
+in \cite[\S6.3, p.~18]{BRRW}. We do not determine the optimal
+exponent in general.
+
+\section*{Origin and scope}
+
+The comparison, the construction for joint counts and the orbit
+reduction arose in the original AI investigation. The short proof
+via a single direct sum was used in its internal checks and final
+exposition. This text gives the hypotheses for zero counts and
+unbalanced products explicitly. It relies on the cited work for
+context and does not claim priority.
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+G. Blekherman and A. Raymond,
+\emph{A path forward: tropicalization in extremal combinatorics},
+\href{https://arxiv.org/abs/2108.06377v2}{arXiv:2108.06377v2}
+(2022), \S2, especially Theorems~2.15 and~2.16.
+
+\bibitem{BRRW}
+G. Blekherman, A. Raymond, A. Razborov and F. Wei,
+\emph{On domination exponents for pairs of graphs},
+\href{https://arxiv.org/abs/2506.12151v2}{arXiv:2506.12151v2}
+(2025), Theorem~4.6, p.~12, and \S6.3, pp.~16--19.
+
+\bibitem{Sag}
+M. Sa\u{g}lam,
+\emph{Near log-convexity of measured heat in (discrete) time and consequences},
+\href{https://arxiv.org/abs/1808.06717}{arXiv:1808.06717} (2018),
+Theorem~1.3, p.~3.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858}
+(2015), proof of Theorem~1, pp.~14--15.
+
+\bibitem{Zhao}
+Y. Zhao, \emph{Tensor amplification and spectral transfer for Sidorenko-type
+inequalities}, \href{https://arxiv.org/abs/2607.02260v2}{arXiv:2607.02260v2}
+(2026), equation~(2), p.~2.
+\end{thebibliography}
+\end{document}

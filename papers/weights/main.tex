@@ -1,0 +1,1014 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Vertex weights and operator norms in Sidorenko inequalities},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hom}{\operatorname{hom}}
+\newcommand{\setC}{\mathcal C}
+\newcommand{\lam}{\lambda}
+\newcommand{\nn}[1]{\left\|#1\right\|_{p\to s}}
+\title{Vertex weights and operator norms\\ in Sidorenko inequalities}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Suppose a graph with \(n\) vertices and \(m>0\) edges satisfies
+Sidorenko's inequality on a class of bounded nonnegative symmetric
+kernels closed under tensor powers and normalized principal restrictions. If \(n\le2m\), the same hypothesis
+gives an inequality involving the \(L^p\)-to-\(L^{p'}\) operator norm,
+with \(p'=2m/n\), and a separate bounded nonnegative weight at each vertex.
+Consequences include necessity of an operator-norm certificate,
+an equivalence for strong Sidorenko bigraphs with fixed sides, and
+equivalence of goodness and regular-KNRS. A graph is extra-good exactly
+when it is good and \(n\le2m\), counting isolated vertices.
+Given a graphon of positive mean, a polynomial construction on
+symmetric groups compares normalized densities on one sequence
+for all fixed finite simple graphs of positive density in that
+graphon. For bipartite graphs without isolated vertices we allow
+different nonnegative kernels on the edges. When the graph is Sidorenko,
+finiteness of the weighted integral implies compactness of the
+operator of the symmetrized geometric mean. For \(m\ge n\) we
+obtain a rank-one stability estimate under an additional entropy
+hypothesis, assuming that the weighted integral and the norm of the
+resulting operator are both positive and finite.
+\end{abstract}
+
+\section{From a mean to a bilinear form}\label{sec:begin}
+
+For a finite simple graph \(H\) and a bounded nonnegative symmetric
+measurable kernel \(W\) on a probability space \((X,\mu)\), put
+\[
+  c(W)=\int W\,d\mu^2,\qquad
+  Z_H(W;\mathbf w)=
+  \int\prod_{v\in V(H)}w_v(x_v)
+       \prod_{uv\in E(H)}W(x_u,x_v)\,d\mu^{V(H)} .
+\]
+The \(w_v\) are bounded nonnegative measurable functions. Write
+\(t(H,W)\) for the value with all \(w_v=1\). Throughout
+\(m=|E(H)|\ge1\) and \(n=|V(H)|\) counts isolated vertices unless
+specified otherwise. The basic assumption is a universal inequality
+over a class \(\setC\) of kernels,
+\begin{equation}\label{eq:basic}
+              t(H,W)\ge c(W)^m\qquad(W\in\setC).
+\end{equation}
+We will ask how much more information on the right one can retain
+without changing which graphs satisfy the inequality.
+
+For \(n\le2m\) define
+\[
+  s=\frac{2m}{n},\quad \frac1p+\frac1s=1,\qquad
+  h=\Big(\prod_v w_v\Big)^{1/(2m)},\qquad
+  B(x,y)=h(x)W(x,y)h(y).
+\]
+Thus \(p=\infty\) is allowed. For a nonnegative kernel set
+\[
+ \lam(B)=\sup_{\substack{f,g\ge0\\\|f\|_p,\|g\|_p\le1}}
+                \int f(x) B(x,y) g(y)\,d\mu^2
+         =\nn{T_B},\quad
+ T_Bg(x)=\int B(x,y)g(y)\,d\mu(y).
+\]
+The identity follows by duality and positivity, including
+\(p=\infty,s=1\). Symmetry of \(B\) need not make a single test
+function optimal on both sides. For instance, with counting measure
+on two points and \(1<p<2\), the matrix interchanging the coordinates
+has \(\ell^p\)-to-\(\ell^s\) norm one, whereas the maximum of
+\(2f_1 f_2\) on the \(\ell^p\) unit sphere is \(2^{1-2/p}<1\).
+
+\begin{theorem}\label{th:principal}
+Let \(n\le2m\). Suppose \(\setC\) is closed under tensor powers on
+product probability spaces and restriction of both coordinates to the
+same measurable subset of positive mass, with the conditional
+probability on that subset. Then \eqref{eq:basic} is equivalent to
+\begin{equation}\label{eq:weighted}
+       Z_H(W;\mathbf w)\ge\lam(B)^m
+       \quad\text{for all }W\in\setC\text{ and all vertex weights}.
+\end{equation}
+If the class consists of kernels on finite spaces, it suffices to assume
+\eqref{eq:basic} on its vertex-transitive kernels on uniform spaces.
+\end{theorem}
+
+The proof uses the closure assumptions in Zhao's spectral transfer
+theorem \cite[Theorem 1.3 and Definition 2.1]{Zhao}. To accommodate
+distinct test functions, we first choose two level sets. We then
+exchange the roles of two copies of the coordinates. This turns a
+rectangle carrying a large bilinear contribution into a single set
+suitable for a principal restriction. The argument does not use a
+bipartition of \(H\).
+
+\begin{proof}
+The reverse implication uses constant weights and constant tests.
+For the forward direction take simple weights and simple test functions
+as above with \(b=\int fBg>0\). Write \(W^{\otimes k}\) for the kernel
+on \(k\) independent coordinates obtained by multiplying the \(k\)
+values of \(W\), and similarly for functions. Replacing every factor
+by its tensor power raises the integral to its \(k\)th power.
+Partition \(X^k\) into the common level sets of the tensor powers of
+all vertex weights and of \(f,g\). A function with \(r\) values gives
+at most \((k+1)^r\) product values, by multiplicities. Thus there are
+at most \((k+1)^C\) pairs of cells, with \(C\) independent of \(k\).
+
+Some pair \(U,V\) contributes at least \(b^k/(k+1)^C\) to the tensor
+bilinear integral. Let \(z=\mu^k(U)\mu^k(V)>0\), let \(M\) be the
+mass of \(W^{\otimes k}\) on \(U\times V\), and write \(h_U,h_V\)
+for the values of \(h^{\otimes k}\). The test norms give
+\begin{equation}\label{eq:rect}
+          b^k/(k+1)^C\le z^{-1/p}h_U h_V M .
+\end{equation}
+Now in \(X^{2k}\) take \(S=(U\times V)\cup(V\times U)\).
+Its mass \(u\) is at most \(2z\). The mass of \(W^{\otimes 2k}\)
+on \(S^2\) is at least \(M^2\), by symmetry and just the contribution
+from \(U\times V\) to \(V\times U\). This holds also if the cells
+coincide. Each \(w_v^{\otimes 2k}\) is constant on \(S\), because
+the two half-products are exchanged. The product of the vertex
+weights when all labels are in \(S\) is \((h_Uh_V)^{2m}\).
+By nonnegativity and \eqref{eq:basic} on the restriction,
+\[
+ Z_H(W;\mathbf w)^{2k}
+ \ge(h_Uh_V)^{2m}u^{n-2m}M^{2m}
+ \ge 2^{n-2m}\big(b^k/(k+1)^C\big)^{2m},
+\]
+using \(n-2m=-2m/p\) and \eqref{eq:rect}. Take \(2k\)th roots,
+let \(k\to\infty\), approximate weights and tests increasingly by
+nonnegative simple functions and then take the supremum.
+If \(b=0\) the tested bound is automatic.
+
+On a finite alphabet we may partition by the multiplicities of the
+letters themselves, still using polynomially many cells for fixed
+alphabet size. Restricted to \(S\) all words have the same mass.
+Permuting coordinates within each half and interchanging the halves
+acts transitively on \(S\) and simultaneously preserves the kernel.
+Only the stated uniform transitive tests are needed.
+\end{proof}
+
+\begin{corollary}\label{cor:certificate}
+For a bipartite graph \(H\) with \(n\le2m\), the following are equivalent.
+\begin{enumerate}
+\item For every nonempty finite simple \(G\) with adjacency matrix \(A\)
+and \(N\) vertices,
+\(\Hom(H,G)\ge N^n(2|E(G)|/N^2)^m\).
+\item For every such \(G\),
+\(\Hom(H,G)\ge\|A\|_{\ell^p\to\ell^s}^{\,m}\), with counting measure.
+\item Inequality \eqref{eq:weighted} holds on all bounded nonnegative
+symmetric kernels with arbitrary bounded nonnegative vertex weights.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For a kernel valued in \([0,1]\), generate a simple graph by choosing
+independent labels for its vertices and then, conditionally independently,
+edges with the corresponding probabilities. For any fixed simple
+pattern the proportion of maps with collisions and the proportion of
+pairs of maps sharing an image vertex are both \(O(1/N)\).
+The injective maps have the desired mean and disjoint maps use
+independent data, so the normalized count converges in probability to
+the kernel density. Apply this to \(H,K_2\) simultaneously. Scaling
+gives \eqref{eq:basic} on all bounded kernels from 1, whence 3.
+On the uniform space of \(N\) points, the probability-space bilinear
+norm of \(A\) is \(N^{-2/s}\) times its counting-measure norm, and
+\(2m/s=n\). Thus 3 implies 2. Test the latter against constants for 1.
+\end{proof}
+
+We use \emph{Sidorenko} for condition 1. When \(n\le m\), condition 2 is
+the certificate of Li, Lin, Liu and Zhang \cite[Definition 2.2]{LLLZ}.
+Their Theorem 1.1 establishes equivalence for spectral-radius bounds,
+and Lemma 2.3 derives one of those bounds from the certificate.
+The corollary supplies necessity of the certificate as a universal
+property of \(H\), a point relevant to Remark 1 on p.~7 of that
+preprint. It does not equate the two numerical lower bounds for
+a single host. For \(G=K_2\) and \(m>n\), the matrix norm to the
+power \(m\) is one, while the edge-spectral expression
+\(\rho(A)^{2m-n}(2|E(G)|)^{n-m}\) equals \(2^{n-m}\).
+Here \(\rho\) denotes spectral radius.
+
+
+\section{Two different label spaces}\label{sec:two}
+
+Fix a bipartition \(H=(L,R;E)\), with \(a=|L|,\ b=|R|\).
+Labels on the two sides now come from probability spaces \((X,\mu)\)
+and \((Y,\nu)\), respectively. Put the same bounded nonnegative
+measurable kernel \(K(x,y)\) on every edge oriented from \(L\)
+to \(R\). No symmetry is assumed. Write \(t_{L,R}\) and
+\(Z_{L,R}\) for the corresponding unweighted and weighted integrals.
+The fixed-side inequality asks for
+\(t_{L,R}(H,K)\ge(\int K)^m\). It is important to specify the sides.
+For instance, swapping the sides gives a second bigraph \(H^{\rm op}\).
+The symmetric Sidorenko property for \(H\) is equivalent to the
+fixed-side property for the disjoint union of these two bigraphs.
+Indeed on \(X\times Y\) use the symmetric kernel
+\[
+  W((x,y),(x',y'))=K(x,y')K(x',y).
+\]
+The integral factors as \(t_{L,R}(H,K)t_{R,L}(H^{\rm op},K)\),
+and the mean is \((\int K)^2\). Conversely use a symmetric \(K\)
+on one space for both sides. In the reversed bigraph, labels in \(R\)
+come from \(X\) and labels in \(L\) from \(Y\). This pairing of orientations also
+appears in \cite[p.~6]{Zhao}. It supplies no separate lower bound
+for one orientation alone.
+
+\begin{theorem}\label{th:fixed}
+Assume \(m\ge\max(a,b)\). Write
+\[
+ h_L=\Big(\prod_{v\in L}w_v\Big)^{1/m},\quad
+ h_R=\Big(\prod_{v\in R}w_v\Big)^{1/m},\qquad
+ 1/p_L=1-a/m,\quad 1/p_R=1-b/m .
+\]
+On any class closed under tensor powers and separate positive-mass
+restrictions to the left and right, the fixed-side inequality is
+equivalent to
+\[
+ Z_{L,R}(H,K;\mathbf w)\ \ge\
+ \left(\sup_{\substack{f,g\ge0\\\|f\|_{p_L},\,\|g\|_{p_R}\le1}}
+ \int f(x)h_L(x)K(x,y)h_R(y)g(y)\,d\mu(x)d\nu(y)\right)^m
+\]
+for all vertex weights. A zero reciprocal means infinite exponent.
+\end{theorem}
+\begin{proof}
+For simple weights and tests let the integral inside the supremum
+be \(J>0\). The level sets of the tensor products as in
+Theorem~\ref{th:principal} give a rectangle with side masses \(u,v\)
+and kernel mass \(M\), with constant values \(l,r\) of the corresponding
+tensor powers of \(h_L,h_R\), such that
+\(J^k/(k+1)^C\le u^{-1/p_L}v^{-1/p_R}lrM\).
+Restrict the two sides separately. This gives
+\[
+ Z_{L,R}(H,K;\mathbf w)^k
+ \ge (lr)^m u^a v^b\left(\frac{M}{uv}\right)^m
+ =\big(u^{-1/p_L}v^{-1/p_R}lrM\big)^m.
+\]
+Taking roots and limits, then increasing simple approximations, proves
+the assertion. The reverse uses constants.
+\end{proof}
+
+\begin{corollary}\label{cor:strong}
+With the definition in Coregliano \cite[Definition 2.1 and Remark 2.2]{Cor},
+a bigraph is strong Sidorenko if and only if it satisfies the fixed-side
+inequality for all kernels and \(m\ge\max(a,b)\).
+\end{corollary}
+\begin{proof}
+That definition uses the displayed weighted inequality with \(f=g=1\).
+For necessity, take all weights equal to one, then take \(K=1\)
+and put the same indicator of mass \(z\in(0,1)\) at every left vertex,
+with right weights one. This gives \(z^a\ge z^m\). Exchange sides for
+\(b\le m\). The theorem gives sufficiency.
+\end{proof}
+
+Thus the size constraint is automatic without isolated vertices.
+The terminology differs in \cite[p.~2]{ZhaoGroup}, where strong
+Sidorenko refers to the unweighted fixed-side condition.
+For the relation with the earlier formulation using additional
+global weights, see \cite[Appendix B]{Cor}. The size condition
+\(m\ge\max(a,b)\), including equality, is condition (A) in
+\cite[pp.~572--574]{KT} in their notation. Compare (1.3) and
+Proposition~1.1 there.
+In our theorem one can test with
+\(f=(F/\int F)^{1-a/m}\) and \(g=(G/\int G)^{1-b/m}\)
+for nonnegative functions of positive finite integrals, taking
+zero powers to be one.
+
+\section{Doubly nonnegative kernels}\label{sec:dnn}
+
+For this section use Lebesgue probability on the unit interval.
+A graphon takes values in \([0,1]\) and is symmetric.
+Call a bounded nonnegative symmetric kernel \emph{doubly nonnegative}
+if its integral operator is positive semidefinite on \(L^2\).
+The same definition on finite probability spaces uses the weighted
+quadratic form. Following Sidorenko \cite[(1.3)]{Sid},
+a graph \(H\) is \emph{good} if \eqref{eq:basic} holds on the whole
+doubly nonnegative class. It is \emph{extra-good} if
+\[
+          Z_H(W;\mathbf w)\ge \left(\int h(x)W(x,y)h(y)\,d\mu^2\right)^m
+\]
+for that class and arbitrary bounded nonnegative vertex weights,
+where \(h=(\prod_v w_v)^{1/(2m)}\) for all \(m>0\).
+
+For \(0\le d\le1\), a graphon is \(d\)-regular if its row integrals
+equal \(d\) almost
+everywhere and \(d\)-locally dense if
+\(\int_{A^2}W\ge d\,\mu(A)^2\) for all measurable \(A\).
+The regular-KNRS condition \cite[Definition 5.4]{Zhao} asks that
+\(t(H,W)\ge d^m\) for all \(d\in[0,1]\) and graphons satisfying
+both conditions with this same \(d\).
+
+\begin{theorem}\label{th:good}
+For any \(H\) the following are equivalent.
+\begin{enumerate}
+\item \(H\) is good.
+\item \(H\) is regular-KNRS.
+\item Inequality \eqref{eq:basic} holds for all finite uniform
+vertex-transitive doubly nonnegative kernels.
+\item It holds for doubly nonnegative kernels on every finite symmetric
+group \(S_k\) with uniform probability, of the form
+\(W(\sigma,\tau)=a(\sigma^{-1}\tau)\).
+\end{enumerate}
+Moreover \(H\) is extra-good if and only if it is good and \(n\le2m\).
+\end{theorem}
+\begin{proof}
+For a \(d\)-regular graphon, local density at \(d\) is equivalent
+to positive semidefiniteness. We give the argument
+of \cite[Corollary 2.15]{BSW} and \cite[Lemma 5.5]{Zhao} in the
+form needed here. Local density gives
+\(\int b W b\ge d(\int b)^2\) for bounded nonnegative \(b\).
+Indeed rescale to \(0\le b\le1\), and in each cell of a dyadic
+partition take a measurable subset of measure the integral of \(b\)
+over the cell. Its union over cells has indicator giving the same
+quadratic form as \(b\) for the partition average of \(W\).
+The \(L^1\) approximation error tends to zero. With \(J=1\),
+\(W-dJ\) has row sums zero. Adding a constant to a bounded real
+test function leaves its quadratic form for \(W-dJ\) unchanged,
+so one can make the test nonnegative. By density, \(W-dJ\) and
+hence \(W\) are positive semidefinite. Conversely, if \(W\) is
+positive semidefinite, then \(W-dJ\) is zero on constants and equals
+\(W\) on the invariant mean-zero subspace. Testing on indicators
+proves local density.
+
+This proves \(1\Rightarrow2\). A finite uniform vertex-transitive
+kernel has constant row sums. Rescale by a positive constant into
+\([0,1]\) and represent its points by equal intervals. The previous
+paragraph gives \(2\Rightarrow3\), and left translations give
+\(3\Rightarrow4\).
+
+For \(4\Rightarrow1\), remove isolated vertices, writing \(n_0\)
+for the number left. Take a finite doubly nonnegative kernel \(W\)
+of mean \(c>0\), with no zero-mass points. Partition \(X^k\) into
+types, the sets of words with each letter multiplicity fixed.
+Their number \(N_k\le(k+1)^{|X|}\) is polynomial in \(k\).
+Write \(M_{AB}\) for the mass of \(W^{\otimes k}\) between types
+\(A,B\). The tensor kernel remains positive semidefinite.
+Cauchy--Schwarz for its quadratic form gives
+\(M_{AB}^2\le M_{AA}M_{BB}\). Since the total is \(c^k\),
+some \(A\) has \(M_{AA}\ge c^k/N_k^2\).
+Conditional probability on this type is uniform even when the
+alphabet weights are unequal. Fix \(x_0\in A\). The coordinate
+permutations act transitively, so a uniform \(\sigma\in S_k\)
+gives a uniform \(\sigma x_0\). The pullback
+\[
+ W^{\otimes k}(\sigma x_0,\tau x_0)
+   =W^{\otimes k}(x_0,\sigma^{-1}\tau x_0)
+\]
+is of the required form. We kept the entire principal submatrix,
+so positive semidefiniteness passes to this pullback.
+Writing \(z=\mu^k(A)\), condition 4 implies
+\[
+ t(H,W)^k\ge z^{n_0}\left(\frac{M_{AA}}{z^2}\right)^m
+          \ge c^{km}N_k^{-2m},
+\]
+as \(n_0\le2m\). Taking \(k\)th roots proves the finite case.
+A zero mean is immediate. Dyadic partition averages preserve
+nonnegativity and positive semidefiniteness, because the averaged
+quadratic form is the old one tested on the averaged function.
+They converge in \(L^1\) with a common height bound, sufficient to
+pass each density to the limit by telescoping.
+
+For \(n\le2m\) apply Theorem~\ref{th:principal} in the finite doubly
+nonnegative class, which is closed under the two operations.
+Take constant tests. Approximate the kernel and all vertex functions
+by their common dyadic averages to get the extra-good inequality
+on the interval. The roots in \(h\) pass to the limit by uniform
+continuity on bounded intervals and convergence in measure.
+The same approximation with fixed simple test functions, followed
+by truncation of tests, gives the entire operator bound.
+Conversely take vertex weights one for goodness. If \(n>2m\), take
+\(W=1\) and all vertex weights equal to an indicator of measure
+\(z\in(0,1)\). The required \(z^n\ge z^{2m}\) fails.
+\end{proof}
+
+The universal tests are unchanged if one requires a Gram representation
+\(W(x,y)=\int h_0(x,z)h_0(y,z)\,dz\) with a bounded real \(h_0\),
+as in \cite{Sid}. Such a representation implies positive semidefiniteness.
+Conversely each finite positive semidefinite matrix is a real Gram
+matrix. For its interval representation, place the Gram coordinates
+on equal intervals and multiply by the square root of their number.
+The finite approximations above therefore suffice for the universal
+implications. No pointwise converse about the existence of a bounded
+factor for an arbitrary kernel is needed.
+
+Sidorenko \cite[p.~3 and \S6]{Sid} raises the possible passage from good
+to extra-good and treats, among other cases, vertex-transitive good
+graphs. Zhao \cite[Lemma 5.5 and Theorem 5.6]{Zhao} notes the
+regular-KNRS implication for good graphs and gives a forcing
+equivalence for good graphs that are not matchings. Here the converse
+for the lower bound itself follows from the principal submatrix on a
+type. The function \(a\) in condition 4 need not be constant on conjugacy
+classes.
+
+\begin{corollary}\label{cor:weightedknrs}
+Every Sidorenko graph satisfies the weighted-KNRS inequality of
+\cite[Definition 2]{Li}, including the trivial endpoint \(d=0\)
+here. For \(0\le d\le1\), any \(d\)-locally dense graphon and
+bounded nonnegative vertex weights,
+\[
+  Z_H(W;\mathbf w)\ge d^m
+   \left(\int \Big(\prod_v w_v\Big)^{1/n}\,d\mu\right)^n .
+\]
+The same holds for regular-KNRS graphs when the host is also doubly
+nonnegative.
+\end{corollary}
+\begin{proof}
+First remove isolated vertices. With \(n\) now the remaining order,
+let \(A=\int h^s>0\), the zero case being automatic.
+Test \eqref{eq:weighted} with \(f=g=h^{s-1}A^{-1/p}\), taking
+\(f=g=1\) if \(s=1\). These functions have unit norm.
+The nonnegative-function version of local density gives
+\(\lam(B)\ge d A^{2-2/p}=d A^{2/s}\).
+Take \(m\)th powers and use \(2m/s=n\). For a regular-KNRS graph
+and doubly nonnegative \(W\), use Theorem~\ref{th:good} and the
+operator bound obtained in its proof. To restore isolated vertices,
+multiply by their individual weight integrals and apply H\"older to
+the geometric mean, grouping the non-isolated vertices together.
+\end{proof}
+
+
+\section{One polynomial construction for every fixed pattern}\label{sec:poly}
+
+Zhao \cite[Question 6.1]{Zhao} asks which constructions, with an
+associated scale, compare the logarithms of normalized densities,
+and when the same choice works for many graphs. We give a construction
+with a regular output. It uses fixed partitions of a representative
+on the interval. By polynomial we mean polynomial in the cell averages
+for that representation. We give no classification of all such
+constructions.
+
+\begin{theorem}\label{th:poly}
+Let \(W\) be a graphon on the interval of positive mean \(c\), let
+\(d\nu=(W\one/c)\,d\mu\), and put
+\(R_H(W)=t(H,W)/c^m\). There are regular kernels
+\[
+    V_k(\sigma,\tau)=a_k(\sigma^{-1}\tau),\qquad
+    0<a_k\le1,\qquad a_k(g)=a_k(g^{-1}),
+\]
+on the uniform symmetric groups \(S_{2k}\). They preserve positive
+semidefiniteness whenever it holds for \(W\). Each entry is a
+homogeneous polynomial of degree \(2k(k+1)\) in finitely many
+dyadic cell averages of \(W\), with nonnegative rational coefficients.
+For every fixed finite simple \(H\) with \(t(H,W)>0\),
+\begin{equation}\label{eq:poly}
+ \limsup_{k\to\infty}\frac1{2k}\log R_H(V_k)
+ \le\log R_H(W)-(2m-n_0)D(\nu\Vert\mu),
+\end{equation}
+where \(n_0\) counts non-isolated vertices and
+\(D(\nu\Vert\mu)=\int (W\one/c)\log(W\one/c)\,d\mu\) with
+\(0\log0=0\). The sequence and scale \(2k\) are independent of \(H\).
+\end{theorem}
+
+\begin{proof}
+Use the largest power of two \(r_k\le1+\log_2 k\) and the dyadic
+partition into \(r_k\) equal intervals. Let \(W_k\) equal \(1-1/k\)
+times the cell average kernel plus the constant \(c/k\).
+Regard \(W_k\) as a matrix on the ordered alphabet of the cells,
+with uniform measure \(\mu_k\). It takes values in \([c/k,1]\),
+has mean \(c\) and converges on the interval to \(W\) in \(L^1\).
+Positive semidefiniteness is retained as in Section~\ref{sec:dnn}.
+
+Put \(F_k=W_k^{\otimes 2k}\) and \(\sigma_k=\mu_k^{2k}\).
+For each type \(C\) of length \(2k\) let \(x_C\) be its unique
+nondecreasing word. Define
+\begin{equation}\label{eq:output}
+ M_C=\int_{C^2}F_k\,d\sigma_k^2,\qquad
+ U_C(\sigma,\tau)=F_k(\sigma x_C,\tau x_C),\qquad
+ V_k=\sum_C M_C^k U_C .
+\end{equation}
+The construction requires no choice comparing the \(M_C\)'s.
+Each \(W_k\) entry is a nonnegative rational linear combination of
+cell averages, including the contribution from \(c\).
+The asserted degree follows by multiplication.
+Also \(\sum_C M_C^k\le\sum_C M_C\le c^{2k}\le1\).
+All entries of the output are positive. It is symmetric, invariant
+under simultaneous left multiplication and therefore regular.
+Each summand preserves positive semidefiniteness, as does the sum.
+
+For the estimates only, put \(Q_C=M_C/c^{2k}\) and use a star
+subscript for a maximizing type \(C_*\).
+If \(N_k\le(k+1)^{r_k}\) is the number of types of length \(k\),
+some pair \(A,B\) of these types carries mass at least \(c^k/N_k^2\)
+for \(W_k^{\otimes k}\).
+Concatenating \(A,B\) in either order gives words of the same
+length-\(2k\) type. The kernel mass from \(A\times B\) to
+\(B\times A\) in the larger space is at least \(c^{2k}/N_k^4\)
+by symmetry. Hence
+\begin{equation}\label{eq:max}
+     Q_*\ge N_k^{-4},\qquad \log N_k=O(\log^2(k+1)).
+\end{equation}
+Write \(\nu_k\) for a marginal of \(W_k\,d\mu_k^2/c\)
+and \(\theta_C\) for the empirical letter law of type \(C\).
+The probability that both words in \(2k\) independent pair samples
+have type \(C\) is \(Q_C\). Keeping just one word gives
+\[
+ Q_C\le\nu_k^{2k}(C)\le \exp(-2kD(\theta_C\Vert\nu_k)).
+\]
+Indeed on \(C\) the ratio of the probabilities of a word under
+\(\nu_k^{2k}\) and \(\theta_C^{2k}\) is exactly the exponential
+displayed. Likewise \(z_C=\sigma_k(C)\le
+\exp(-2kD(\theta_C\Vert\mu_k))\).
+
+If \(Q_C\ge e^{-\sqrt k}\), Pinsker and \eqref{eq:max} give
+\(\|\theta_C-\theta_*\|_1=O(k^{-1/4})\) uniformly for large \(k\).
+Two ordered representatives differ in at most
+\(2k r_k\|\theta_C-\theta_*\|_1\) coordinates, by adding the distances
+between corresponding cumulative count boundaries. A permutation
+preserves this number of discrepancies. Thus at most twice this many
+factors change between \(U_C(\sigma,\tau)\) and \(U_*(\sigma,\tau)\).
+Their log ratio is bounded in absolute value by
+\(O(k^{3/4}r_k\log(k/c))=o(k)\), uniformly in \(\sigma,\tau\).
+For \(Q_C<e^{-\sqrt k}\),
+\((M_C/M_*)^k\le\exp(-k^{3/2}+4k\log N_k)\).
+Even after division by \(U_*\ge(c/k)^{2k}\) this makes the sum of
+the latter contributions negligible, since \(U_C\le1\) and there
+are at most \((2k+1)^{r_k}\) types. For the former, use \(M_C\le M_*\).
+Together these estimates give pointwise
+\begin{equation}\label{eq:sandwich}
+      M_*^k U_*\le V_k\le \exp(o(k)) M_*^k U_* ,
+\end{equation}
+with uniform error for this fixed \(W\).
+
+By \eqref{eq:max}, \(D(\theta_*\Vert\nu_k)\to0\).
+Push the two distributions to any fixed coarser dyadic partition.
+The pushforward of \(\nu_k\) converges to that of \(\nu\), so the
+same holds for \(\theta_*\) by Pinsker. By data processing the lower
+limit of \(D(\theta_*\Vert\mu_k)\) is at least the relative entropy
+of \(\nu\) against \(\mu\) on that partition. As the partition
+refines this tends to \(D(\nu\Vert\mu)\), by boundedness of \(W\one/c\),
+\(L^1\) convergence of its conditional averages and uniform continuity
+of \(x\log x\) on the bounded range. Consequently
+\[
+            \limsup_k \frac{\log z_*}{2k}\le-D(\nu\Vert\mu).
+\]
+A uniform permutation gives a uniform word of type \(C_*\).
+Restricting the non-isolated vertices to this type shows
+\[
+ c(U_*)=z_*^{-2}c^{2k}Q_*,\qquad
+ t(H,U_*)\le z_*^{-n_0}t(H,W_k)^{2k}.
+\]
+The scalar \(M_*^k\) cancels from the normalized ratios in
+\eqref{eq:sandwich}. Hence
+\[
+ \frac{\log R_H(V_k)}{2k}\le
+   \log R_H(W_k)+(2m-n_0)\frac{\log z_*}{2k}
+    -\frac{m}{2k}\log Q_*+o_H(1).
+\]
+Use \(2m\ge n_0\), \eqref{eq:max} and convergence of each fixed
+density by bounded telescoping. This proves \eqref{eq:poly}.
+\end{proof}
+
+The scale in the comparison differs from the polynomial degree.
+For an irregular input the entropy correction is strictly positive
+when the pattern after deletion of isolated vertices is not a matching. The construction makes no uniform rate claim as
+the pattern varies. It does not require that \(H\) satisfy a lower
+bound. If one does assume goodness on a doubly nonnegative input,
+the correction is the degree entropy term familiar from
+\cite[Theorem 3.2]{Zhao}.
+
+
+\section{A different kernel on each edge}\label{sec:mixed}
+
+Let \(H=(L,R;E)\) now be bipartite with no isolated vertices.
+All labels lie in one probability space \((X,\mu)\). For each edge
+\(e=ij\) oriented from \(L\) to \(R\), allow a different nonnegative
+measurable \(W_e(x_i,x_j)\), without any symmetry. The vertex and
+edge weights may be unbounded, but are finite-valued almost everywhere.
+Put
+\begin{align}
+ A(\mathbf x)&=\prod_v w_v(x_v)\prod_{ij\in E}W_{ij}(x_i,x_j),
+       \qquad Z=\int A\,d\mu^n,\nonumber\\
+ B(x,y)&=\left(\prod_v w_v(x)w_v(y)
+       \prod_{e\in E}W_e(x,y)W_e(y,x)\right)^{1/(2m)}.
+       \label{eq:mixedB}
+\end{align}
+The symmetrization uses both directions of every edge weight.
+Use the same \(p,s\) as in Section~\ref{sec:begin}, allowing infinite
+values for the bilinear supremum and \(Z\).
+
+\begin{theorem}\label{th:mixed}
+The graph \(H\) is Sidorenko if and only if for every choice of these
+weights
+\begin{equation}\label{eq:mix}
+                          Z\ge\lam(B)^m .
+\end{equation}
+When \(H\) is Sidorenko and \(Z<\infty\), the operator
+\(T_B:L^p\to L^s\) is compact.
+\end{theorem}
+
+We use the entropy characterization underlying
+\cite[Theorem 4 and Corollary 9.1]{Sz}. We include the finite argument
+since the distinction between individual and averaged costs for the
+two orientations matters for stability.
+
+\begin{lemma}\label{lem:two}
+Suppose \(H\) is Sidorenko. Let \(q\) be a probability law on a
+finite \(X^2\) with marginals \(\alpha,\beta\).
+There exist laws \(K,K'\) on \(X^{V(H)}\) having respective marginals
+\(q,q^\top\) on every oriented edge, with
+\begin{equation}\label{eq:two}
+ \frac{D(K\Vert\alpha^L\otimes\beta^R)
+          +D(K'\Vert\beta^L\otimes\alpha^R)}2
+   \le mD(q\Vert\alpha\otimes\beta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finite symmetric pair law \(r\) with common marginal \(\nu\),
+there is a single labelling law \(Q\) with all edge marginals \(r\)
+and \(D(Q\Vert\nu^n)\le mD(r\Vert\nu^2)\).
+Indeed assume \(r\) is rational and use words of length \(N\) a
+multiple of its denominator. Use uniform distribution on the type
+of \(\nu\), and the symmetric indicator kernel for the joint type \(r\).
+The numbers of words and ordered admissible pairs have logarithms
+\(N\HH(\nu)+O(\log N)\) and \(N\HH(r)+O(\log N)\) by the multinomial
+formula, with \(\HH\) Shannon entropy. The kernel version of
+Sidorenko's inequality from Corollary~\ref{cor:certificate} allows
+diagonal entries. It gives at least
+\[
+ \exp\big(N[n\HH(\nu)-m D(r\Vert\nu^2)]-O_H(\log N)\big)
+\]
+admissible assignments of words, with fixed alphabet.
+Choose one uniformly and inspect a uniform coordinate. The coordinate
+law has the desired edge marginals and its entropy is at least the log
+count divided by \(N\), by subadditivity and concavity. Pass to a
+subsequence, using \(D(Q\Vert\nu^n)=n\HH(\nu)-\HH(Q)\) when the
+vertex marginals are \(\nu\). Every vertex is incident to an edge.
+Rational approximation retaining symmetry and continuity of entropy
+give the claim for general \(r\), even with zero entries.
+
+Apply this to the symmetric law
+\[
+       r((x,y),(x',y'))=q(x,y')q(x',y)
+\]
+on two copies of \(X^2\). Its marginal is \(\alpha\otimes\beta\) and
+its mutual information is \(2D(q\Vert\alpha\otimes\beta)\).
+Project onto the first coordinate on \(L\) and the second on \(R\),
+and separately onto the unused coordinates. These projections give
+\(K,K'\). Relative entropy against the product reference dominates
+the sum for the two projections by subadditivity. This proves
+\eqref{eq:two}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mixed}]
+Necessity of the Sidorenko property follows by specializing to one
+symmetric adjacency kernel, unit weights and constant tests.
+Conversely work first on a finite space with positive atom masses.
+For a law \(q\) supported where \(B>0\), both projected laws of
+Lemma~\ref{lem:two} see \(A>0\) almost surely. Hence \(Z>0\).
+Let \(\Gamma\) have density \(A/Z\) relative to \(\mu^n\).
+Averaging \(\E_K\log A,\E_{K'}\log A\) gives \(m\E_q\log B\),
+since vertex marginals are interchanged. Changing the reference in
+\eqref{eq:two} to \(\mu^n\), then using the definition of \(\Gamma\),
+gives
+\begin{align}
+ \log Z\ge{}&m\E_q\log B-mD(q\Vert\alpha\otimes\beta)
+    -\tfrac n2[D(\alpha\Vert\mu)+D(\beta\Vert\mu)]\nonumber\\
+    &+\tfrac12[D(K\Vert\Gamma)+D(K'\Vert\Gamma)].\label{eq:remainder}
+\end{align}
+For nonnegative unit \(L^p\) tests \(f,g\) with \(b=\int fBg>0\),
+take \(dq=f(x)B(x,y)g(y)\,d\mu^2/b\). Relative entropy with respect
+to \(f^p\mu\) gives \(\E_\alpha\log f\le D(\alpha\Vert\mu)/p\),
+and likewise for \(g\). For \(p=\infty\) use \(f,g\le1\).
+On expanding \(\log b\) under \(q\), we get
+\[
+ \log b\le \E_q\log B-D(q\Vert\alpha\otimes\beta)
+     -\frac1s[D(\alpha\Vert\mu)+D(\beta\Vert\mu)] .
+\]
+Since \(m/s=n/2\), we have proved
+\begin{equation}\label{eq:hell}
+ \log Z-m\log b
+       \ge\tfrac12[D(K\Vert\Gamma)+D(K'\Vert\Gamma)] .
+\end{equation}
+Taking the supremum proves \eqref{eq:mix}. If \(B=0\), the bound is
+immediate.
+
+For bounded weights on any probability space approximate them
+simultaneously by averages on a common finite partition, in \(L^1\)
+with the same bounds. Finite combinations of rectangle indicators
+give such approximations by refinement. The integral \(Z\) converges
+by telescoping, and \(B\) converges in \(L^s\) by boundedness and
+convergence in measure. Since \(\nn{T_K}\le\|K\|_{L^s(\mu^2)}\) by
+H\"older on the product, \eqref{eq:mix} passes to this case.
+For arbitrary weights truncate them all from above and apply monotone
+convergence to \(Z\) and to each tested bilinear form.
+
+For compactness, let \(E_M\) be the symmetric set of pairs at which
+some vertex weight at either endpoint or some edge weight in either
+direction exceeds \(M\). Restrict all edge kernels to \(E_M\).
+Equation \eqref{eq:mix} gives
+\[
+ \lam(B\one_{E_M})^m
+ \le\int A(\mathbf x)\prod_{ij\in E}\one_{E_M}(x_i,x_j)\,d\mu^n
+ \longrightarrow0
+\]
+by dominated convergence since \(m>0\) and \(Z<\infty\).
+The remaining kernel is bounded and hence approximable by finite
+partition averages in \(L^s\). Its operator is compact, and the
+tail tends to zero in operator norm.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+For connected \(H\) with \(m\ge n\) the exponent \(p\) of the test
+functions cannot be decreased for arbitrary integrable kernels.
+Take disjoint blocks of masses \(w_j=2^{-j}\), \(j\ge1\).
+Use a single kernel equal to \(j^{-2}w_j^{-n/m}\) inside block \(j\)
+and zero between blocks, with all vertex weights one. It is integrable
+and \(Z=\sum_j j^{-2m}<\infty\) by connectedness.
+For \(1\le r<p\) testing on both sides by \(w_j^{-1/r}\) times
+the block indicator yields \(j^{-2} w_j^{2-2/r-n/m}\), unbounded
+since the exponent of \(w_j\) is negative.
+This is a statement about the unrestricted kernel class.
+\end{remark}
+
+
+\section{Near equality under an information hypothesis}\label{sec:stability}
+
+Keep the assumptions of Section~\ref{sec:mixed} and suppose \(m\ge n\),
+so \(1<p\le2\le s<\infty\). Make the following additional hypothesis.
+There are an integer \(R_0\ge1\) and a number \(\gamma>0\) such that for
+each finite symmetric pair law \(r\), with common marginal \(\nu\),
+there is a labelling law \(L_0\) with edge marginals \(r\) and
+\begin{equation}\label{eq:gain}
+ mD(r\Vert\nu^2)-D(L_0\Vert\nu^n)\ge\gamma I_{R_0}(r).
+\end{equation}
+Here \(I_j(r)\) is the relative entropy, against \(\nu^2\), of the
+stationary \(j\)-step endpoint law of the transition \(r(x,y)/\nu(x)\)
+on the support of \(\nu\). The expression on the left is an entropy
+surplus. This assumption implies the Sidorenko property. Indeed for
+any nonempty simple host with at least one edge take \(r\) uniform on
+its oriented edges and \(\mu\) uniform on its vertices. Writing
+\(d=2|E(G)|/|V(G)|^2\), we have \(D(r\Vert\mu^2)=-\log d\).
+Changing the vertex reference in \eqref{eq:gain} gives
+\[
+ D(L_0\Vert\mu^n)
+ \le -m\log d-(2m-n)D(\nu\Vert\mu)\le-m\log d .
+\]
+As \(L_0\) is supported on homomorphisms, its relative entropy is
+at least minus the log of their probability under \(\mu^n\).
+An edgeless host is immediate. For an example satisfying
+\eqref{eq:gain}, take an even cycle \(C_{2l}\). With endpoints
+sampled from the \(l\)-step law, generate two stationary walks of
+length \(l\) independently conditional on the endpoints. The cost
+of each path is \(lD(r\Vert\nu^2)\), with the common endpoint cost
+\(I_l(r)\) counted only once in the joint law.
+
+\begin{theorem}\label{th:stability}
+Under \eqref{eq:gain}, let \(0<Z<\infty\), \(\lambda=\lam(B)>0\)
+and \(\Delta=\log(Z/\lambda^m)\), with \(B\) given by \eqref{eq:mixedB}.
+Then
+\begin{equation}\label{eq:stab}
+ \inf_{\substack{u\ge0\\\|u\|_s=1}}
+      \nn{T_{B/\lambda-u\otimes u}}
+   \le C_{H,R_0,\gamma}\Delta^{\,1/[m+2R_0(m-n+1)]}.
+\end{equation}
+In particular, for bounded weights, equality in \eqref{eq:mix} in
+this range holds exactly when there is a nonnegative unit \(L^s\)
+function \(u\) with
+\begin{equation}\label{eq:equality}
+ B=\lambda u\otimes u,\qquad
+ A(\mathbf x)=\lambda^m\prod_v u(x_v)^s\quad\text{a.e.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First take a finite probability space with positive atom masses.
+Divide every edge weight by \(\lambda\), so the new \(B\) has
+\(\lam(B)=1\), the new \(Z\) is \(e^\Delta\) and \(\Gamma\) is
+unchanged. Choose nonnegative maximizing \(f,g\) of unit \(L^p\)
+norm. Apply \eqref{eq:hell} with \(b=1\).
+Write \(d_H(\alpha,\beta)=\|\sqrt{\alpha}-\sqrt{\beta}\|_2\)
+for Hellinger distance between probability vectors. Its square is
+bounded by relative entropy, by Jensen applied to the log affinity.
+Project both comparisons with \(\Gamma\) onto the same edge. Data
+processing, the triangle inequality through that edge marginal of
+\(\Gamma\), and \eqref{eq:hell} yield \(d_H(q,q^\top)^2\le4\Delta\).
+Since \(\|\sqrt{fg}\|_p\le1\), the symmetric maximum satisfies
+\begin{equation}\label{eq:sym}
+  1\ge b_0=\max_{\substack{h\ge0\\\|h\|_p=1}}\int hBh
+    \ge\int\sqrt{fg}\,B\sqrt{fg}
+    =\sum_{x,y}\sqrt{q(x,y)q(y,x)}\ge1-2\Delta .
+\end{equation}
+This is the step allowing the two extremizing functions to be replaced
+by one. We may assume \(\Delta\le1/4\), since otherwise the triangle
+inequality suffices for \eqref{eq:stab}.
+
+Take an optimizer \(h\) in \eqref{eq:sym} and set \(U=B/b_0\).
+Allowing signed functions leaves the same maximum by nonnegativity
+of \(B\). Differentiating on the \(L^p\) unit sphere gives
+\(T_Uh=h^{p-1}\), including at zero coordinates since \(p>1\).
+Consequently the symmetric probability
+\(dr=h(x)U(x,y)h(y)\,d\mu^2\) has marginal \(d\nu=h^p\,d\mu\).
+Use the law \(L_0\) of \eqref{eq:gain}. Put \(A_0=A/b_0^m\), \(Z_0=Z/b_0^m\).
+The edge conditions and symmetry imply
+\[
+ \E_{L_0}\log A_0=m\E_r\log U,\qquad
+ \E_r\log U=D(r\Vert\nu^2)+(2/s)D(\nu\Vert\mu).
+\]
+For the second identity use \(d\nu=h^p\,d\mu\) and expand
+the log of the density on its support. For the first, the geometric
+mean over orientations in \eqref{eq:mixedB} has identical expectations
+in both directions, and each vertex has marginal \(\nu\).
+In particular all logged weights are positive on the relevant supports.
+Changing reference in \(D(L_0\Vert\Gamma)\) now gives
+\begin{equation}\label{eq:pathinfo}
+ \gamma I_{R_0}(r)+D(L_0\Vert\Gamma)
+ \le\log Z_0=\Delta-m\log b_0\le(1+4m)\Delta .
+\end{equation}
+
+Fix signed unit tests \(F,G\) in \(L^p(\mu)\) and a number \(M\ge1\).
+Let \(S=\{|F|>Mh\}\cup\{|G|>Mh\}\) and let \(E_*\) consist of pairs
+with an endpoint in \(S\). Then \(\nu(S)\le2M^{-p}\) and
+\(r(E_*)\le4M^{-p}\). Apply \eqref{eq:mix} after restricting all
+the edge weights for \(A_0\) to \(E_*\), and again on the complement.
+These two contributions are disjoint since \(m>0\). The restrictions
+are symmetric as sets, so the associated kernels are the corresponding
+restrictions of \(U\). Testing the latter on \(h,h\) gives
+\[
+ \lam(U\one_{E_*})^m
+ \le Z_0-(1-r(E_*))^m\le C_m(\Delta+M^{-p}).
+\]
+For \(u=h^{p-1}\), \(\|u\|_s=1\). The kernel
+\((u\otimes u)\one_{E_*}\) has norm at most \(2\nu(S)^{1/s}\)
+by splitting according to the two endpoints. This fits the same
+bound after taking \(m\)th roots, since \(s\le m\).
+
+Outside \(S\) use \(a=F/h\) and \(b=G/h\), extending by zero on
+\(S\) and where \(h=0\). At zeroes of \(h\) outside \(S\), both
+tests vanish. These new tests are bounded by \(M\), have \(L^p(\nu)\)
+norm at most one, and have \(L^2(\nu)\) norm at most \(M^{1-p/2}\).
+Let \(P\) be the transition of \(r\) acting on \(L^2(\nu)\) and
+\(T=P-J\), with \(J\) projection onto constants. The bilinear
+integral for \(U-u\otimes u\) over \(E_*^c\) is
+\(\langle a,Tb\rangle_\nu\). Since \(T^{R_0}=P^{R_0}-J\),
+rowwise Pinsker and the spectral power-mean inequality yield
+\[
+ \|T^{R_0}b\|_2\le M\sqrt{2I_{R_0}(r)},\qquad
+ \|Tb\|_2\le\|b\|_2^{1-1/R_0}\|T^{R_0}b\|_2^{1/R_0}.
+\]
+The second estimate is just equality for \(R_0=1\).
+Combining the two regions by \eqref{eq:pathinfo},
+\[
+ \nn{T_{U-u\otimes u}}
+ \le C\left(\Delta^{1/m}+M^{-p/m}
+    +M^{2-p+p/(2R_0)}\Delta^{1/(2R_0)}\right).
+\]
+For \(d_0=m+2R_0(m-n+1)\), set \(M=\Delta^{-m/(p d_0)}\)
+if \(\Delta>0\). As \(m(2/p-1)=m-n\), the last two terms are
+both \(\Delta^{1/d_0}\). If \(\Delta=0\) send \(M\) to infinity.
+Use \(B=b_0 U\) and \(1-b_0\le2\Delta\) to conclude the finite case.
+
+For general spaces the bounded approximation in the proof of
+Theorem~\ref{th:mixed} gives convergence of both the mass and
+the operators in norm. Step operators have the same norm as on their
+finite spaces of cells, by first averaging the input. The lifted
+finite rank-one comparisons are available in the original space.
+For unbounded weights truncate all weights at \(M\). The aggregate
+kernel difference is pointwise between zero and \(B\one_{E_M}\)
+with \(E_M\) as in that proof. Thus operator convergence follows
+from the same tail estimate, while \(Z\) converges monotonically.
+The normalization and logarithm pass to the limit in the stated
+positive finite range. Distance to the rank-one set is 1-Lipschitz,
+so \eqref{eq:stab} follows.
+
+This set of positive unit rank-one operators is closed. If
+\(T_{u_i\otimes u_i}\) is Cauchy with \(u_i\ge0,\ \|u_i\|_s=1\),
+testing a difference on \(u_j^{s-1}\) gives
+\[
+ \|u_j-c_{ij}u_i\|_s\le\nn{T_{u_j\otimes u_j-u_i\otimes u_i}},
+       \qquad c_{ij}=\int u_i u_j^{s-1}\ge0.
+\]
+The same upper bound holds for \(|1-c_{ij}|\), so the \(u_i\)
+are Cauchy in \(L^s\). Their limit gives the limiting operator by
+H\"older. Testing on rectangles identifies the kernels almost
+everywhere. Equality in \eqref{eq:mix} therefore gives
+\(B=\lambda u\otimes u\) after undoing the normalization.
+
+For bounded weights \(u\) is essentially bounded. With \(\nu=u^s\mu\),
+\(\log u\) is absolutely integrable under \(\nu\).
+All the log weights are bounded above, and their sum in
+\eqref{eq:mixedB} is integrable against \(\nu^2\), so each is
+absolutely integrable there. Thus
+\[
+ \E_{\nu^n}\log A=m\log\lambda+2m\int\log u\,d\nu,\qquad
+ D(\nu^n\Vert\Gamma)=\log Z-m\log\lambda=0 .
+\]
+This proves the second identity in \eqref{eq:equality}. Conversely,
+integration gives equality from the two identities.
+\end{proof}
+
+Under the same information hypothesis, with unit vertex weights
+and one nonzero symmetric kernel \(W\), the rank-one conclusion in the finite equality case becomes
+\(W=\lambda u\otimes u\). Indeed in this specialization \(B=W\),
+and the operator comparison extends to unbounded weights.
+For such a kernel
+\[
+ t(H,W)=\lambda^m\prod_v\int u^{\deg v}\,d\mu .
+\]
+Since the average degree is \(s\), H\"older gives product at least
+one, with equality precisely if all degrees are equal or \(u\)
+is constant on its positive support. To see the strict case, apply
+H\"older to the geometric mean of the functions \(u^{\deg v}\).
+Equality requires proportionality of these functions, forcing the
+claim for any two different degrees. Infinite moments cannot give
+finite equality since every factor is positive.
+
+The stability statement uses \eqref{eq:gain}. We have not shown that
+every Sidorenko graph with \(m\ge n\) admits this gain or that the
+stability exponent is optimal. The proof for different edge weights
+uses all hosts in the entropy reduction. We do not infer that part
+for an arbitrary restricted class in Theorem~\ref{th:principal}.
+
+
+\section*{Origin and scope}
+
+The level-set argument, the symmetric-group constructions and the
+entropy stability argument arose in the original AI research, including
+its internal proof checks. The comparisons with prior work refer to
+the versions below. The changes of orientation and the fixed-side
+entropy criterion are known tools. In the unrestricted setting several
+weighted conclusions can equally be obtained from those tools.
+Our arguments do not establish priority or assert that a question
+raised in any cited version was still open at the time of writing.
+
+\begin{thebibliography}{99}
+
+\bibitem{BSW}
+D. Brada\v c, B. Sudakov and Y. Wigderson,
+\emph{Counting subgraphs in locally dense graphs},
+\href{https://arxiv.org/abs/2406.12418}{arXiv:2406.12418} (2024),
+Corollary 2.15.
+
+\bibitem{Cor}
+L. N. Coregliano,
+\emph{Left-cut-percolation and induced-Sidorenko bigraphs},
+\href{https://arxiv.org/abs/2205.14703v2}{arXiv:2205.14703v2}
+(2022), pp.~9--10 and Appendix B.
+
+\bibitem{KT}
+B. Kaskosz and L. Thoma,
+\emph{Lower bounds for integral functionals generated by bipartite graphs},
+Czechoslovak Math. J. \textbf{69} (2019), 571--592.
+\href{https://dml.cz/handle/10338.dmlcz/147745}{Journal record}.
+
+\bibitem{Li}
+R. Li,
+\emph{Some advances on the Kohayakawa--Nagle--R\"odl--Schacht conjecture},
+\href{https://arxiv.org/abs/2612.09732v1}{arXiv:2612.09732v1} (2026),
+Definition 2, p.~6.
+
+\bibitem{LLLZ}
+Y. Li, W. Lin, H. Liu and S. Zhang,
+\emph{Spectral Sidorenko inequalities and edge-spectral supersaturation},
+\href{https://arxiv.org/abs/2605.26614v2}{arXiv:2605.26614v2}
+(2026), pp.~2, 6--7.
+
+\bibitem{Sid}
+A. Sidorenko,
+\emph{Inequalities for doubly nonnegative functions},
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i1p32/pdf}{Electron. J. Combin.}
+\textbf{28} (2021), P1.32, pp.~1--3 and \S6.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858}
+(2015), pp.~14--15, 23.
+
+\bibitem{ZhaoGroup}
+Y. Zhao, \emph{Conjugacy class averages and Sidorenko's conjecture},
+\href{https://arxiv.org/abs/2606.15368v1}{arXiv:2606.15368v1}
+(2026), p.~2.
+
+\bibitem{Zhao}
+Y. Zhao,
+\emph{Tensor amplification and spectral transfer for Sidorenko-type
+inequalities}, \href{https://arxiv.org/abs/2607.02260v2}{arXiv:2607.02260v2}
+(2026), pp.~2, 4--6, 9--10.
+
+\end{thebibliography}
+\end{document}

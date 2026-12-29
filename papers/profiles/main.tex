@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which moments of star densities can be finite?},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\StarProfile}{\mathcal L}
+\newcommand{\IndexPairs}{\mathcal I}
+\newcommand{\dd}{\,d}
+\newcommand{\FF}{\mathbb F}
+\title{Which moments of star densities can be finite?}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Take independent steps from a common random centre of a reversible
+Markov chain. For integers $a,b\ge2$, record whether the law of $a$
+leaves has a density with finite $b$-th moment. Which sets of pairs
+can occur? We show that a symmetric down-set occurs exactly when
+no excluded moment is bounded by a power of a finite product of the
+included moments on all finite chains. Every attainable set occurs
+with a one-step density bounded below by $1/4$.
+On a line $a+b=D$ one can prescribe finiteness independently up to
+symmetry, including all pairs below the line and none above it.
+Every symmetric down-set omitting $(4,6)$ also occurs, including
+sets with infinite rows. These results concern Problem 3 of
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy (arXiv:2206.04493v2).
+They leave open whether every symmetric down-set occurs.
+\end{abstract}
+
+\section{The question and the results}
+
+Suppose the two endpoints of a two-step walk have a density
+in every finite $L^p$. Must a third observation from the middle
+state have a comparable joint density with the first two?
+Even the third moment can be infinite. A further example has all
+finite moments for three leaves but an infinite fourth moment
+for four leaves. Both examples can have a strictly positive
+one-step density. The issue is joint observation, since every
+individual leaf has the stationary distribution.
+
+Let $P$ be a reversible Markov transition on a standard Borel
+probability space $(X,\mu)$. Thus $\mu(dx)P(x,dy)$ is symmetric.
+The $a$-leaf law is
+\[
+            \sigma_a=\int P(x,\cdot)^{\otimes a}\dd\mu(x).
+\]
+The steps are independent conditional on the centre. By reversibility
+$\sigma_2$ is the stationary two-step endpoint law.
+For $(a,b)\in\IndexPairs=\{2,3,\ldots\}^2$, put
+\[
+ T_{a,b}(P)=
+ \begin{cases}
+   \displaystyle\int s_a^b\dd\mu^a,&
+     \sigma_a=s_a\mu^a,\\
+   \infty,&\sigma_a\not\ll\mu^a,
+ \end{cases}
+ \qquad
+ \StarProfile(P)=\{(a,b)\in\IndexPairs:T_{a,b}(P)<\infty\}.
+\]
+All moment integrals may take the value infinity.
+For a pair $e=(a,b)$ also write $T_e=T_{a,b}$.
+We call $\StarProfile(P)$ the profile. This is the part with both
+indices at least two of the profile in
+Kunszenti-Kov\'acs, Lov\'asz and Szegedy \cite[Problem~3, p.~63]{KLS},
+abbreviated KLS. The restriction matters. One leaf always has
+density one. Existence of a density for $a$ leaves is a genuine
+condition even at the first moment. For example the identity
+transition on an atomless space gives a singular two-leaf law.
+
+If $P(x,dy)=W(x,y)\mu(dy)$ we also write $T_{a,b}(W)$.
+Here $W$ is a regular density, meaning a symmetric nonnegative
+kernel with row integrals one. A finite regular density is such
+a kernel on a finite probability space with positive point masses.
+For a finite simple graph $H$ put
+\[
+ t(H,W)=\int\prod_{uv\in E(H)}W(x_u,x_v)\dd\mu^{V(H)} .
+\]
+Denote its numbers of vertices and edges by $v(H)$ and $e(H)$.
+Integrating the $b$ independent centres first gives
+$T_{a,b}(W)=t(K_{a,b},W)$, where $K_{a,b}$ is the complete
+bipartite graph with part sizes $a,b$. In particular the indices
+are interchangeable. This symmetry also holds with a singular
+one-step law. In either case $\StarProfile(P)$ is a symmetric down-set,
+that is, it is invariant under transposition and contains with
+each pair all coordinatewise smaller pairs in $\IndexPairs$.
+
+\begin{theorem}[Finite inequalities]\label{th:ideal}
+For a symmetric down-set $S\subseteq\IndexPairs$, the following are equivalent.
+\begin{enumerate}
+\item $S=\StarProfile(P)$ for some reversible transition.
+\item $S=\StarProfile(W)$ for some regular density $W\ge1/4$ on a countable
+probability space. One may instead use Lebesgue measure on the unit
+interval.
+\item For every $e\in\IndexPairs\setminus S$ there is no finite $F\subseteq S$
+and positive integer $C$ such that
+\begin{equation}\label{eq:bound}
+                T_e(U)\le\prod_{f\in F}T_f(U)^C
+\end{equation}
+for all finite regular densities $U$.
+\end{enumerate}
+\end{theorem}
+
+The empty product is one. Since each moment is at least one, one
+may equally allow arbitrary finite nonnegative powers on the right.
+This is a criterion by inequalities on finite spaces of unbounded
+size. It does not give a decision procedure. The next two theorems
+give explicit families that pass the criterion.
+
+\begin{theorem}[One line]\label{th:line}
+Let $D\ge4$ be an integer. Choose any subset $A$ of the pairs
+$2\le a\le b$ with $a+b=D$. There is a regular density $W\ge1/4$
+as in Theorem~\ref{th:ideal} such that, for $2\le a\le b$,
+\[
+       (a,b)\in\StarProfile(W)
+           \quad\Longleftrightarrow\quad a+b<D
+                             \ \text{or}\ (a,b)\in A .
+\]
+\end{theorem}
+
+\begin{theorem}[Unbounded rows]\label{th:strip}
+Every symmetric down-set $S\subseteq\IndexPairs$ with $(4,6)\notin S$
+is the profile of a regular density $W\ge1/4$ as in
+Theorem~\ref{th:ideal}.
+\end{theorem}
+
+For the first example above choose $S$ to consist of pairs with
+smaller index two. For the second take all pairs with smaller
+index two or three. Membership for all integer moments implies
+membership for all finite real moments of the same density by
+inclusion of probability-space norms.
+
+\paragraph{Relation to prior work.}
+KLS \cite[p.~26, Lemma~6.9 and Theorem~6.10, pp.~46--48]{KLS}
+give the density condition, approximation and symmetry underlying
+the question. We include the needed range of these facts below.
+The spherical orthogonality example of \cite[Problem~3]{KLS}
+has the boundary $a+b\le d$ in dimension $d$. In fact the reciprocal
+determinant calculation of \cite[Lemmas~3 and~5, pp.~5, 9]{Orth}
+gives the moment condition $b<d-a+1$ for $2\le a<d$.
+When $a\ge d$ the sampled leaves lie in a hyperplane, an event
+of probability zero under independent spherical sampling. Theorem~\ref{th:line} uses
+orthogonality over finite fields and two further changes of scale
+to separate pairs of the \emph{same} sum.
+For the unbounded rows a different approach works. Very small
+differences of moments from one are enough if they have sufficiently
+different orders of magnitude. Tensor powers amplify their
+logarithms before assembling a single space.
+
+\section{From all chains to finite inequalities}\label{sec:ideal}
+
+\begin{lemma}\label{lem:approx}
+Let $E_n$ be conditional expectations on refining finite measurable
+partitions into positive-mass cells generating the sigma-field modulo
+null sets. Then for $a,b\ge2$ integral,
+\[
+       T_{a,b}(E_nPE_n)\le T_{a,b}(P),\qquad
+       T_{a,b}(E_nPE_n)\longrightarrow T_{a,b}(P).
+\]
+In particular $T_{a,b}(P)=T_{b,a}(P)$. These quantities are
+nondecreasing in each integer index.
+\end{lemma}
+\begin{proof}
+In a composition $AB$, the step of $A$ is followed by that of $B$,
+as seen by applying $A$ to the function $Bf$. For any such partition
+projection $E$, the transition $EPE$ has a bounded symmetric
+density constant on cell pairs, and the corresponding moments are
+those of a finite chain on the cells. The two transitions $EP$
+and $PE$ also have bounded densities, transposes of one another.
+Indeed the output of $EP$ from a cell of mass $z$ is dominated
+by $\mu/z$ by stationarity.
+
+Use $s_j^K$ for the leaf density of a transition $K$ with a density,
+including the nonsymmetric cases. Averaging at the output contracts
+each norm, and interchanging the two parts of the complete
+bipartite integral transposes the kernel. Thus
+\[
+ T_{b,a}(EPE)\le \|s_b^{EP}\|_a^a
+                  =\|s_a^{PE}\|_b^b\le T_{a,b}(P).
+\]
+For the last step $s_a^{PE}$ is the average of the original leaf
+law on the product cells. If the original density exists, apply
+Jensen there. Otherwise the upper bound is infinite. Interchange
+the indices on the far left by symmetry of the bounded density.
+
+The projections tend strongly to the identity on $L^2$, so
+$E_nPE_n\to P$ strongly. On a fixed box, the leaf probabilities
+converge by applying these operators to the individual indicators,
+multiplying the resulting functions bounded by one, and integrating.
+If the lower limit of $T_{a,b}(E_nPE_n)$ is finite, take a
+subsequence attaining it and a further weakly convergent subsequence
+of the leaf densities in $L^b$. Testing on boxes identifies its
+limit as a density of $\sigma_a$. Weak lower semicontinuity gives
+the reverse bound on the lower limit. This also treats the case
+of infinite $T_{a,b}(P)$ by contradiction. Finite-stage symmetry
+now gives symmetry for $P$. Projection of leaves and Jensen give
+monotonicity in the number of leaves. Increasing the exponent
+increases the moment since the mean is one.
+\end{proof}
+
+We record a bound for nonnegative weights on a complete bipartite
+graph. It is the familiar weak H\"older inequality in this case
+\cite[Definition~2.7 and Theorem~2.9(ii), p.~6]{Hatami}.
+
+\begin{lemma}\label{lem:holder}
+Let $B$ be a bipartite graph with parts of sizes $u,v\ge1$.
+For a bounded regular density $U$,
+\[
+ t(B,U)\le t(K_{u,v},U)^{e(B)/(uv)} .
+\]
+If either part has size one, both counts are one.
+\end{lemma}
+\begin{proof}
+Place a bounded nonnegative kernel $H_{ij}$ at each edge of
+$K_{u,v}$. For fixed $x_1,\ldots,x_u$, integrate the $v$ variables
+$y_j$ separately. Apply H\"older with exponent $v$ to the resulting
+$v$ factors in the $x$ variables. In the $v$-th power integral for
+column $j$, introduce $v$ independent copies of $y_j$ and integrate
+out the $x_i$ first. Apply H\"older with exponent $u$ to these
+$u$ factors in the new $y$ variables. This gives
+\[
+ \int \prod_{i,j}H_{ij}(x_i,y_j)\dd\mu^u(x)\dd\mu^v(y)
+       \le\prod_{i,j}t(K_{u,v},H_{ij})^{1/(uv)}
+\]
+where the kernel in each count is read left to right. Use $U$ on
+the edges of $B$ and one elsewhere. If one side has a single vertex,
+leaf integration gives both counts directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ideal}]
+For the implication from 1 to 3, apply any proposed
+\eqref{eq:bound} on the finite partition spaces of
+Lemma~\ref{lem:approx}. Such partitions exhausting a standard
+Borel space exist by countable generation. If $F\subseteq\StarProfile(P)$
+the right side is bounded, forcing $T_e(P)<\infty$.
+
+We next prove 3 implies 2. If $S=\IndexPairs$, take $W=1$. Otherwise,
+list the excluded indices $e_n=(a_n,b_n)$, $n\ge1$, with each
+appearing infinitely often. Let $F_n$ be the part of $S$ with
+both indices at most $n$. Put $t_n=2^{-n-2}$. For each $n$ use
+a violation of \eqref{eq:bound} at $e_n$ with $F=F_n$ and
+$C=a_nb_n+1$. The product of two regular densities on independent
+coordinates is regular and its moments multiply, by the formula
+for complete bipartite counts. Thus by taking a sufficiently high
+tensor power of the violating density we can choose a finite
+regular density $U_n$ satisfying, with natural logarithms,
+\begin{equation}\label{eq:large}
+ \begin{split}
+   L_n&=\sum_{f\in F_n}\log T_f(U_n),\\
+   \log T_{e_n}(U_n)&>(a_nb_n+1)L_n
+                 +(2a_n+2b_n+2)|\log t_n|.
+ \end{split}
+\end{equation}
+Indeed the original strict logarithmic gap is multiplied by
+the tensor exponent. This works also for empty $F_n$.
+
+Give the finite space for $U_n$ total mass $t_n$, keeping its
+relative masses. Take the disjoint union of these spaces with one
+more atom of the remaining mass. Inside block $n$ put
+$V=\exp(-L_n)U_n$, with $V$ zero on the remaining pairs.
+There is no factor $1/t_n$ in this definition. The row integrals
+are at most $1/2$. Set
+\begin{equation}\label{eq:correct}
+       d=1-V\one,\qquad
+       W(x,y)=V(x,y)+\frac{d(x)d(y)}{\int d\dd\mu},
+ \qquad V\one(x)=\int V(x,y)\dd\mu(y).
+\end{equation}
+Then $W$ is regular and $1/4\le W-V\le2$.
+The logarithm of the contribution to $t(K_{a_n,b_n},V)$
+with all labels in block $n$ is
+\[
+              (a_n+b_n)\log t_n-a_nb_n L_n+\log T_{e_n}(U_n)>0
+\]
+by \eqref{eq:large}. For each excluded pair infinitely many
+disjoint assignments of blocks therefore give contributions
+at least one. Its moment for $W$ is infinite.
+
+For an included pair $(a,b)$, expand the product for $K_{a,b}$
+with kernel $V+2$. Consider a connected component $D$ with an edge
+formed by the factors $V$, with part sizes $i\le a$ and $j\le b$.
+All vertices of $D$ must use one block. Its contribution in
+block $n$ is
+\[
+            t_n^{v(D)}\exp(-e(D)L_n)t(D,U_n).
+\]
+For $i,j\ge2$ we have $(i,j)\in F_n$ eventually. By
+Lemma~\ref{lem:holder}, $t(D,U_n)\le T_{i,j}(U_n)\le\exp(L_n)$
+for such $n$. For a side of size one, $t(D,U_n)=1$.
+Thus the contributions are eventually bounded by $t_n^{v(D)}$,
+a summable sequence. Different connected components integrate
+independently and isolated vertices cost nothing. All expansion
+terms are finite. It follows that $\StarProfile(W)=S$.
+
+Replacing each atom by an interval of its mass preserves all
+these integrals. Finally, 2 implies 1 directly.
+\end{proof}
+
+A similar test works for the finiteness of a graph count that
+need not itself be a star moment.
+
+\begin{corollary}\label{cor:arbitrary}
+Let $S\subseteq\IndexPairs$ be a symmetric down-set and $H$ any finite
+simple graph. The following are equivalent.
+\begin{enumerate}
+\item For every regular density $W\ge1/4$ on a countable probability
+space, $S\subseteq\StarProfile(W)$ implies $t(H,W)<\infty$.
+\item For some finite $F\subseteq S$ and positive integer $C$,
+\begin{equation}\label{eq:any}
+                 t(H,U)\le\prod_{f\in F}T_f(U)^C
+\end{equation}
+for every finite regular density $U$.
+\end{enumerate}
+If 2 holds, the same bound holds for all regular densities on
+standard Borel probability spaces.
+\end{corollary}
+\begin{proof}
+An edgeless $H$ has count one. Otherwise if 2 fails, repeat the
+construction of \eqref{eq:large} with fixed target $t(H,U_n)$,
+using $e(H)$ and $v(H)$ in place of $a_nb_n$ and $a_n+b_n$.
+In particular the target count is positive for each chosen
+violation and also multiplies under tensor products. Placing all
+vertices in the same block suffices for a lower bound even if $H$
+is disconnected. The proof for included moments is unchanged.
+This contradicts 1. Conversely, take successive partition averages
+of $W$ along an exhausting sequence. They converge almost everywhere
+to $W$. The product converges almost everywhere since each edge
+uses distinct coordinates. Fatou and Lemma~\ref{lem:approx}
+pass \eqref{eq:any} to $W$.
+\end{proof}
+
+\section{Separating pairs with the same sum}\label{sec:line}
+
+\subsection{Orthogonality on projective points}
+
+Let $q$ tend to infinity through primes and fix an integer $d\ge2$.
+Use uniform probability on the one-dimensional subspaces of
+$\FF_q^d$. Give two points kernel value $1/u$ if their standard
+dot product is zero and value zero otherwise, where
+\[
+                       u=\frac{q^{d-1}-1}{q^d-1}.
+\]
+Here orthogonality can be tested using any nonzero representatives.
+Count a point orthogonal to itself in its own neighbourhood.
+The resulting $P_{q,d}$ is a symmetric regular density, since
+the orthogonal complement of every point has dimension $d-1$.
+
+\begin{lemma}\label{lem:projective}
+For fixed integers $2\le i\le j$, $i\le d$, the following estimates
+hold as $q\to\infty$, with constants allowed to depend on $i,j,d$.
+\begin{align*}
+ i+j\le d &\quad\Longrightarrow\quad
+            T_{i,j}(P_{q,d})=1+O(1/q),\\
+ i+j=d+1 &\quad\Longrightarrow\quad
+            1+c_{i,j,d}\le T_{i,j}(P_{q,d})=O(1),\\
+ i+j=d+2 &\quad\Longrightarrow\quad
+            T_{i,j}(P_{q,d})\asymp q,
+\end{align*}
+where $c_{i,j,d}>0$ and the second line holds for all sufficiently
+large primes.
+\end{lemma}
+\begin{proof}
+If $i$ independent uniform samples span a space of dimension $i-l$,
+the $i$-leaf density on that tuple is
+\[
+             u^{-i}\frac{q^{d-i+l}-1}{q^d-1}.
+\]
+It is $O(q^l)$ and is $(1+O(1/q))q^l$ if $d-i+l\ge1$.
+For $l\ge1$, the probability of this dimension is
+$O(q^{-l(d-i+l)})$. Indeed, choose the $i-l$ samples giving a basis,
+then require all other samples to lie in their span and sum the
+bounds over the possible choices. For $l=1$ the event that the first
+$i-1$ samples are linearly independent and the last belongs to their
+span already has probability $(1+O(1/q))q^{-(d-i+1)}$.
+The first $i-1$ samples are independent in the linear sense with
+probability $1-O(1/q)$, by the same sequential span bound.
+
+The contribution at $l\ge1$ to the moment is therefore at most
+a constant times $q^{l(i+j-d-l)}$, with a matching lower bound
+for $l=1$. If $i+j\le d+1$ then $i<d$ and $l=0$ contributes
+$1+O(1/q)$. If $i+j=d+2$ then $l=1$ gives order $q$
+and all other contributions are bounded. This includes $i=j=d=2$.
+\end{proof}
+
+\subsection{Selecting one point on the line}
+
+Fix $2\le a\le b$ with $a+b=D$ and put $d=D-2$. We construct finite
+regular densities $W_q$ for which
+\begin{equation}\label{eq:select}
+ \begin{split}
+    T_{a,b}(W_q)&\longrightarrow\infty,\\
+    T_{i,j}(W_q)&=O(1)
+     \quad(2\le i\le j,\ i+j\le D,\ (i,j)\ne(a,b)).
+ \end{split}
+\end{equation}
+Choose $z>0$ sufficiently small and put
+\[
+  \tau=\frac{1+za^2-z/2}{D-1},\qquad
+          \epsilon=\tau-z,\qquad s=z(b-a).
+\]
+At $z=0$ one has $\tau=\epsilon=1/(D-1)$, so by finiteness we
+may ensure $\tau,\epsilon>0$, $s\ge0$ and
+\begin{equation}\label{eq:negative}
+           zij-\tau(i+j-1)<0
+          \qquad(2\le i\le j,\ i+j\le D).
+\end{equation}
+
+Take the identity transition on $m=\lfloor q^\tau\rfloor$
+equiprobable points, of density $I_m(x,y)=m\one_{\{x=y\}}$.
+For $U=P_{q,d}\otimes I_m$, the factor
+$T_{i,j}(I_m)=m^{ij-i-j+1}$ gives
+\[
+           q^{-\epsilon ij}T_{i,j}(U)
+                 \asymp q^{zij-\tau(i+j-1)}T_{i,j}(P_{q,d}).
+\]
+All indices considered here have $i\le D/2\le d$.
+Give the first copy of the space for $U$ mass $q^{-s}/4$ and the
+second copy mass $1/4$, with the rest on an exterior point. Put
+$V=q^{-\epsilon}U$ across the two copies, symmetrically, and
+zero elsewhere. Its row integrals are at most $1/4$.
+Set $W_q=V+(d_V\otimes d_V)/\int d_V\dd\mu$, with $d_V=1-V\one$
+as in \eqref{eq:correct}.
+
+For $i+j=D$, the contribution for $K_{i,j}$ using only $V$
+and placing the $i$ vertices in the first copy is of the order
+of $q$ to the power
+\begin{align*}
+  1+zij-\tau(D-1)-si
+     &=1-\tau(D-1)+zi(2a-i)\\
+     &=z/2-z(i-a)^2.
+\end{align*}
+This is strictly positive at $i=a$ and strictly negative at every
+other integer $i$. The reverse assignment replaces $-si$ by $-sj$,
+which gives no increase, including when $a=b$ and the copy masses
+agree. For $i+j<D$, Lemma~\ref{lem:projective}
+and \eqref{eq:negative} give bounded contributions.
+
+We must check every term after the row correction. For an allowed
+pair in the second line of \eqref{eq:select}, expand the product
+with kernel $V+2$. A nontrivial connected component $B$ of chosen
+$V$-edges has part sizes $u\le v$ after reordering. We have
+$u+v\le D$ and equality requires the original pair of sizes.
+The two parts must occupy opposite copies. If $u=1$ then
+$t(B,U)=1$, and the scaling only decreases the contribution.
+Otherwise Lemma~\ref{lem:holder} bounds either contribution by
+\[
+       q^{-su}\big(q^{-\epsilon uv}T_{u,v}(U)\big)^{e(B)/(uv)}.
+\]
+If the expression in parentheses is at most one this is bounded.
+Otherwise raise it to power one instead, giving the same bound
+up to a fixed factor as in the complete case above.
+Thus every component, and hence every term, is bounded.
+This proves \eqref{eq:select}.
+
+\begin{proof}[Proof of Theorem~\ref{th:line}]
+Let $S$ consist of all the pairs prescribed to be finite, including
+their transposes. It is a symmetric down-set. For any excluded pair
+of sum $D$, \eqref{eq:select} refutes every proposed bound
+\eqref{eq:bound}. If the sum is greater than $D$, reduce the two
+indices without going below two to obtain sum $D+1$. Now use
+$P_{q,D}$. By Lemma~\ref{lem:projective} all included moments
+tend to one, while the target stays at least $1+c$ for a fixed $c>0$,
+by monotonicity. This again excludes every finite product
+bound. Theorem~\ref{th:ideal} realizes the entire prescription.
+\end{proof}
+
+\section{Small deviations and unbounded rows}\label{sec:strip}
+
+For any fixed finite set $F$ of included indices, it suffices
+for an excluded $e$ to have a sequence of finite regular densities
+$W_N$ with
+\begin{equation}\label{eq:ratio}
+      \log T_e(W_N)>0,\qquad
+      \log T_f(W_N)=o(\log T_e(W_N))\quad(f\in F).
+\end{equation}
+Indeed no fixed power on the right of \eqref{eq:bound} then works.
+The logarithms can all tend to zero. We shall only need to
+compare these rates for fixed indices.
+
+\subsection{Two small atoms}
+
+Let $s\ge t\ge1$, possibly depending on the integer $N$ tending to
+infinity. On each of two separate two-point probability spaces
+take a centred indicator, $X$ of an event of mass $N^{-s}$ and
+$Y$ of an event of mass $N^{-t}$. The rectangular kernel
+\[
+               B(x,y)=1+N X(x)Y(y)
+\]
+is nonnegative because the negative part of the added term is
+bounded by $N^{1-t}$. Both marginal integrals are one.
+With independent coordinates on the product of the two spaces,
+\[
+             W_N((x,y),(x',y'))=B(x,y')B(x',y)
+\]
+is a symmetric regular density. With the first index on the row
+side of a rectangular kernel, independence gives
+\[
+             T_{i,j}(W_N)=t(K_{i,j},B)t(K_{j,i},B).
+\]
+
+\begin{lemma}\label{lem:rates}
+For $2\le i\le j$ fixed, put
+\[
+ L(u,v)=uv-su-tv,\qquad
+ L_*=\max_{\substack{2\le u\le i\\u\le v\le j}}L(u,v).
+\]
+If $L_*<0$ for all sufficiently large $N$, then
+$\log T_{i,j}(W_N)\asymp_{i,j} N^{L_*}$. If $L(i,j)<0$
+eventually, one always has
+$\log T_{i,j}(W_N)\ge c_{i,j}N^{L(i,j)}$ eventually, for some
+$c_{i,j}>0$.
+\end{lemma}
+\begin{proof}
+For each fixed integer $l\ge2$, writing $p=N^{-s}$, we have
+\[
+             \E X^l=p(1-p)^l+(1-p)(-p)^l
+                           =p(1+O_l(p)).
+\]
+This is positive for large $N$ also for odd $l$. The corresponding
+statement holds for $Y$. Expand the edge product with factors
+$1+N X(x)Y(y)$. Each chosen subgraph with a vertex of degree one
+contributes zero. Every other nonempty term is eventually positive
+and of order $N^{e-su-tv}$ if it uses $e$ edges, $u$ row vertices
+and $v$ column vertices after deleting isolates. Each part size
+is at least two. For fixed sizes the full rectangle gives the
+largest exponent, and its term occurs in the expansion.
+Across the two orientations one can place the smaller part on
+the row side for the upper bound, since $s\ge t$. Sorting the part
+sizes gives $u\le i$ and $v\le j$, and every such sorted rectangle
+actually occurs in the first orientation. This proves
+\[
+             t(K_{i,j},B)+t(K_{j,i},B)-2
+                          \asymp_{i,j} N^{L_*}.
+\]
+The constants are uniform in $s,t$ in the specified range.
+When $L_*<0$ the two counts lie in a fixed interval $[1,C]$, so
+their logarithms are comparable to their excesses above one.
+For the last assertion keep only the term for the full $i$ by $j$
+rectangle and use $\log(1+cx)\ge x\log(1+c)$ for $0\le x\le1$.
+\end{proof}
+
+\subsection{Separating an excluded pair}
+
+\begin{proof}[Proof of Theorem~\ref{th:strip}]
+Fix a pair $(m,n)\notin S$ with $2\le m\le n$.
+For now we seek \eqref{eq:ratio} at this very pair.
+If $(i,j)\in S$ with $i\le j$, every rectangle
+$2\le u\le i$, $u\le v\le j$ also belongs to $S$.
+It must satisfy $u<m$ or $v<n$. We give parameters making
+the exponent of each such fixed rectangle smaller than the
+target exponent by enough to make its contribution negligible.
+
+\paragraph{The rows $m=2,3$.}
+Take $s=n-1/2$, $t=m-1$. Then $L(m,n)=n-ms<0$.
+For $u\ge m$ and $v<n$, decreasing $u$ to $m$ and increasing
+$v$ to $n-1$ gives the upper bound $L(m,n)-1$.
+The only smaller row is $u=2$ when $m=3$, and
+$L(2,v)=-2s=L(3,n)-1/2$. This works for any fixed $v$.
+
+\paragraph{The pairs $(4,4),(4,5),(4,6)$.}
+Put $\delta=1/\sqrt{\log N}$. We have
+$\delta v\to0$ for each fixed $v$ but $N^\delta\to\infty$.
+For $n=4,5$ take $s=t=3-\delta$. The maximum for $u=2$
+is $-8+4\delta$, attained at $v=2$ for large $N$.
+For $u=3$ the exponent is $-9+(3+v)\delta$.
+The targets have
+\[
+               L(4,4)=-8+8\delta,\qquad
+               L(4,5)=-7+9\delta .
+\]
+When the second is the target, the only remaining competing
+rectangle with $u\ge4$ is $(4,4)$. All these comparisons give
+a ratio tending to zero after exponentiation with base $N$.
+
+For $(4,6)$ use $s=4$, $t=3-\delta$, giving
+$L(4,6)=-10+6\delta$. For $u=2$ the maximum is $-10+2\delta$,
+and $L(3,v)=-12+v\delta$. For $4\le u\le v\le5$ the maximum
+is $L(5,5)=-10+5\delta$. The last gap of $\delta$ is still
+sufficient.
+
+\paragraph{The pair $(5,5)$ when also $(4,6)\notin S$.}
+Choose $s=t=3$. The target has exponent $-5$.
+The competing rows $u=2,3$ give at most $-8,-9$, respectively.
+When $u=4$, the condition on $(4,6)$ gives $v\le5$, so the
+exponent is at most $-7$. There are no further possibilities.
+
+In each case Lemma~\ref{lem:rates} proves \eqref{eq:ratio}
+simultaneously for any fixed finite $F\subseteq S$.
+Any remaining excluded pair in sorted order has smaller index
+at least four and larger index at least six. Monotonicity allows
+the lower bound for the excluded $(4,6)$ to be used instead.
+Thus condition 3 of Theorem~\ref{th:ideal} holds for every excluded
+pair and the theorem follows.
+\end{proof}
+
+\section*{Limits and origin}
+
+We have not decided which further inequalities \eqref{eq:bound}
+hold. For instance, the unbounded-row argument does not determine
+whether all finite moments of four leaves are compatible with an
+infinite fifth moment of five leaves. Finiteness at every finite
+exponent gives no uniform bound here as the exponent grows.
+The reduction to a density preserves the indicated integer profile,
+without asserting that singularities of the original transition
+or its first-moment cases are reproduced.
+
+The finite-product criterion and both constructions arose in the
+original AI investigation and its internal checks. The approximation
+and complete bipartite comparison are included to make the deduction
+independent of endpoint conventions. The problem numbers refer to
+the indicated preprint. No assertion of priority is made.
+
+\begin{thebibliography}{9}
+
+\bibitem{Hatami}
+H. Hatami, \emph{Graph norms and Sidorenko's conjecture},
+\href{https://arxiv.org/abs/0806.0047v1}{arXiv:0806.0047v1}
+(2008), p.~6.
+
+\bibitem{Orth}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Random homomorphisms into the orthogonality graph},
+\href{https://arxiv.org/abs/2105.03657v1}{arXiv:2105.03657v1}
+(2021), pp.~5 and~9.
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(2023), p.~26, pp.~45--48 and Problem~3 on p.~63.
+
+\end{thebibliography}
+\end{document}

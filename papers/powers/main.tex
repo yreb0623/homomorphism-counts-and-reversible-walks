@@ -1,0 +1,1352 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds from walk densities and the limits of cycle comparisons},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\title{Lower bounds from walk densities\\ and the limits of cycle comparisons}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+For four bipartite patterns we give sufficient lower bounds on
+longer walk densities, only on the supports of certain shorter walks,
+for the normalized homomorphism count to be at least one.
+No upper bound on the return densities is imposed. For two of the patterns, and a larger family
+obtained by adding paths to an even cycle, there is an obstruction
+to comparison with that cycle. On connected arc-transitive simple
+graphs the normalized count of the pattern can tend to infinity
+yet grow more slowly than every positive power of the normalized
+count of its unique shortest cycle. The nonconstant walk norm
+can tend to zero on the same sequence. This gives no failure of
+the ordinary lower bound, which remains open here for the four
+patterns on unrestricted hosts.
+\end{abstract}
+
+\section{Four patterns and two kinds of lower bound}
+
+If each edge of a cycle is replaced by a path, integration over
+the path interiors gives a product of walk densities around the
+cycle. What if a second, longer path is added across each of some
+arcs? A short arc and its longer replacement use the same endpoints.
+It is tempting to keep the contribution of the original cycle
+as a lower bound. We give conditions under which a fixed fraction
+of its excess survives. We then show how much can be lost without
+such conditions, even on highly symmetric hosts.
+
+All graphs are finite and simple. We use regular hosts $G$ with
+$N$ vertices and positive degree $d$. Use uniform probability
+on the vertices and the walk density $P_G$ given by adjacency divided
+by $d/N$. More generally let $P$ be a symmetric nonnegative kernel
+on a finite probability space $(X,\mu)$ of positive point masses,
+with row integrals one. A step from $x$ to $y$ has probability
+$P(x,y)\mu(y)$. Put
+\[
+ t(H,P)=\int\prod_{uv\in E(H)}P(x_u,x_v)\dd\mu^{V(H)},\qquad
+ f_j=P^j,\qquad R_j=\Tr P^j .
+\]
+Products of operators use $\mu$ and the trace integrates the
+diagonal. Thus $P^0=I$ has kernel $\one_{\{x=y\}}/\mu(x)$.
+Use $\circ$ for pointwise multiplication. Let $J$ be the kernel
+one, the projection onto constants, and use $\|\cdot\|_{\op}$ for
+the $L^2$ operator norm. For even $g\ge4$, $R_g=t(C_g,P)\ge1$
+by the eigenvalue one. For $P=P_G$, the normalized count $t(H,P)$
+is the number of homomorphisms divided by $N^{v(H)}(d/N)^{e(H)}$,
+where $v(H),e(H)$ count vertices and edges. The ordinary Sidorenko
+bound at this host is $t(H,P_G)\ge1$.
+
+\subsection{What is sufficient on the support of a shorter walk}
+
+In every construction all path interiors are new and disjoint.
+The following four test graphs also occur in the companion draft
+\emph{Order bounds for Sidorenko's inequality in bipartite graphs
+with no $K_4$ minor}, version 1.0.0, Definition 1.1.
+All identities needed here follow by path integration.
+
+For an oriented triangle, replace each arrow $x\to y$ by a
+two-edge path from $x$ to $y$, a new vertex $z$ adjacent to $y$,
+and two paths of lengths three and five from $x$ to $z$.
+The cyclic and transitive orientations give two graphs of order
+$3+3(1+1+2+4)=27$. Set
+\[
+        F=f_2,\qquad L=(f_3\circ f_5)P,\qquad K=F\circ L .
+\]
+An arrow contributes $K(x,y)$, with the single $zy$ edge used once.
+A cyclic traversal uses three forward arrows or two forward and
+one reversed, giving counts
+\[
+                     \Tr K^3,\qquad \Tr(K^\top K^2)
+\]
+where transposition interchanges the arguments.
+
+For a third graph $H_{10}$, take a ten-cycle split into arcs of
+lengths $3,3,3,1$. Add a path of length nine across each three-edge
+arc. For a fourth $H_{12}$ take a twelve-cycle split into arcs
+of lengths $3,4,5$ and add paths of lengths $11,10,9$ across them,
+respectively. Their orders are $34$ and $39$. Integrating the paths gives
+\[
+ t(H_{10},P)=\Tr(P A^3),\quad A=f_3\circ f_9,\qquad
+ t(H_{12},P)=\Tr(B_3 B_4 B_5),\quad B_i=f_i\circ f_{14-i}.
+\]
+These are bipartite graphs by the path parities. Each of the four
+graphs can be built from a cycle by edge subdivision and duplication,
+permitting intermediate parallel edges.
+
+\begin{theorem}\label{th:four}
+The following assertions hold separately for every $P$ as above.
+\begin{enumerate}
+\item If $f_5(x,z)\ge\max\{4/9,1/(2f_6(x,x))\}$ whenever
+$f_3(x,z)>0$, both 27-vertex counts are at least one.
+In particular it suffices to have $f_5\ge1/2$ on $\{f_3>0\}$.
+\item If $f_9\ge3/8$ on $\{f_3>0\}$, then
+$t(H_{10},P)\ge1+(R_{10}-1)/1000$.
+\item If $f_{14-i}\ge7/10$ on $\{f_i>0\}$ for each $i=3,4,5$,
+then $t(H_{12},P)\ge1+(31/800)(R_{12}-1)$.
+\end{enumerate}
+\end{theorem}
+
+These are conditions on densities with respect to the stationary
+measure. They impose no upper bound on entries or on the cycle
+counts. We make no optimality claim for any of the constants.
+The first assertion admits a refinement after changing the
+reference measure, given in Section~\ref{sec:arrow}.
+
+\subsection{An obstruction to any positive power}
+
+Let $C$ be a cycle of length $g=2s\ge6$. Choose one or more
+edge-disjoint arcs of lengths $1\le a_i\le s$ on $C$.
+They can share endpoints. Add one path of length $l_i$ across
+each chosen arc, where
+\begin{equation}\label{eq:lengths}
+      l_i\ge g+2-a_i,\qquad l_i\equiv a_i\pmod 2,\qquad
+      h=\min_i l_i \ \text{is odd and } h<g .
+\end{equation}
+Call the result $H$. Every simple cycle either uses one arc and
+its added path, or goes once around the original circle, choosing
+one path at each doubled arc. This includes two complementary
+semicircles. Each replacement increases the length by at least two,
+so $C$ is the unique shortest cycle. Both $H_{10}$ and $H_{12}$
+satisfy \eqref{eq:lengths} with $h=9$.
+
+\begin{theorem}\label{th:power}
+For every such $H$ there is a sequence of finite connected
+regular simple graphs $G$ of positive degree, transitive on
+ordered edges, along which, with $P=P_G$,
+\[
+    \|P-J\|_{\op}\longrightarrow0,\qquad
+    t(H,P)\longrightarrow\infty,\qquad
+    \frac{\log t(H,P)}{\log R_g}\longrightarrow0,
+       \qquad R_g\longrightarrow\infty .
+\]
+In particular $t(H,P)/R_g^\alpha\to0$ for every fixed $\alpha>0$.
+\end{theorem}
+
+The second theorem rules out an unconditional lower bound by even
+a small fixed positive power of the shortest cycle count for these
+patterns. The normalized pattern count itself grows on the examples.
+The theorem is not a counterexample to the ordinary lower bound,
+and it has no such conclusion for the two oriented constructions.
+
+\paragraph{Background and method.}
+Domination exponents for homomorphism densities as in
+\cite[p.~3]{BRRW} use densities without the division by the
+edge density to the number of edges. That division matters here,
+and the host restriction matters as well.
+The reciprocal path inequality in Section~\ref{sec:common}
+is a regular case of Li's estimate \cite[Lemma~5.3, (10)]{Li}.
+We keep quadratic terms in three path weights and control a
+cubic remainder after truncation. A separate argument deals with
+the nonsymmetric kernel $K$.
+
+For the obstruction we combine two walks. A walk on matrices can make a particular cycle frequent.
+A second walk on a vector space makes an added path unlikely on
+selected occurrences of that cycle. For a different finite-field construction with symmetric matrix
+increments see Li and Xu \cite[\S4.1]{LX}. For background on graphs
+without short odd cycles see Alon and Kahale \cite[\S5.1]{AK}. Our inner increments are unrestricted
+outer products of two independent vectors. The estimates below
+control every subgraph as well as the edge distribution of a cycle.
+The final passage to ordered-edge transitivity uses joint types,
+as in Szegedy \cite[proof of Theorem~1]{Sz}. We include the
+spectral argument, related to \cite[Theorem~3.10]{BKLM}.
+
+\section{Three equal arcs}\label{sec:common}
+
+All integrations involving two variables use $\mu^2$ unless
+specified otherwise. In a ratio with a nonnegative numerator
+we omit pairs where the numerator vanishes.
+For $a\ge1$ let $M_a$ be the probability with density $f_a$.
+
+\begin{lemma}\label{lem:recip}
+For integers $l\ge a\ge1$ of equal parity,
+$\int (1/f_l)\dd M_a\le1$.
+Consequently, if $g$ is even and $g\ge2a$, $X_0=f_{g-a}$ satisfies
+\begin{equation}\label{eq:slack}
+   \int X_0\dd M_a=R_g,\qquad
+   \int\frac{(X_0-1)^2}{X_0}\dd M_a\le R_g-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In one variable set $S=P^{(l-a)/2}$. We have $f_l=S^2 f_a$.
+For $\epsilon>0$, Jensen and self-adjointness give
+\[
+ \int\frac{f_a}{f_l+\epsilon}
+    \le\int f_a S\left(\frac1{Sf_a+\epsilon}\right)
+    =\int\frac{Sf_a}{Sf_a+\epsilon}\le1 .
+\]
+Let $\epsilon\downarrow0$. In particular $f_l>0$ on the support
+of $M_a$. This estimate also follows for strictly positive $P$
+by scaling it into $[0,1]$ and using \cite[Lemma~5.3, (10), p.~21]{Li}
+on the corresponding interval kernel. The degree factors cancel
+the scaling since the row integrals are constant.
+The first equality of \eqref{eq:slack} is the trace pairing and
+the inequality follows by expansion.
+\end{proof}
+
+We give two bounds for three consecutive arcs with the same
+multiplicative weight. The other part of the cycle may have length
+zero. The second bound asks only for an inverse square root moment.
+
+\begin{proposition}\label{prop:common}
+Let $a\ge1$, $b\ge0$ be integers of the same parity, $g=3a+b$,
+$F=f_a$, $X_0=f_{2a+b}$, $M=M_a$, $r=R_g-1$. Let $G$ be a
+symmetric nonnegative kernel and $A=F\circ G$.
+The following hypotheses in each row imply the corresponding bound.
+All pointwise conditions are on $\{F>0\}$.
+\[
+\begin{array}{c|c|c}
+ \text{lower bound on }G&\text{integral hypothesis}
+                 &\text{conclusion}\\ \hline
+ 3/8&\int G^{-1}\dd M\le1 & \Tr(P^b A^3)\ge1+r/1000\\
+ 1/2&\int G^{-1/2}\dd M\le1 & \Tr(P^b A^3)\ge1+r/50
+\end{array}
+\]
+Both statements also hold with $P^b=I$ and $F$ any symmetric
+positive semidefinite Markov density with $X_0=F^2$,
+$M=F\mu^2$, $r=\Tr F^3-1$, provided $\int (1/X_0)\dd M\le1$.
+\end{proposition}
+
+\begin{proof}
+Write $d$ for the lower bound on $G$. We will use the two sets
+of parameters in the following order.
+\[
+\begin{array}{c|ccccc|c}
+ d & U&\theta&\alpha_+&\alpha_-&c&\phi(y)\\ \hline
+ 3/8 & 8/5&1&1/5&5/24&83/1000&1-1/y\\
+ 1/2 & 9/5&4/5&7/32&1/6&1/6&2(1-1/\sqrt y)
+\end{array}
+\]
+Thus $\int\phi(G)\dd M\ge0$. In either setting $r\ge0$ and
+\eqref{eq:slack} holds with $R_g$ replaced by $1+r$.
+For the second setting use $\int X_0\dd M=\Tr F^3$ and
+nonnegativity of the eigenvalues of $F$.
+
+\paragraph{Keeping the quadratic terms.}
+Put $u=\min(G,U)-1$, $V=F\circ u$, $A_0=F+V$ and
+\[
+                 L_0=\int X_0 u\dd M,\qquad v=\int u\dd M.
+\]
+Write $D=P^b$ in the first setting and $D=I$ in the second.
+Here $D$ commutes with $F$ and $X_0=DF^2$.
+In the expansion with $A=A_0+(A-A_0)$ all factors are entrywise
+nonnegative. In the three terms with just one difference use
+$A_0\ge dF$ entrywise on the two other factors. This gives
+\begin{align}
+ \Tr(DA^3)&\ge\Tr(DA_0^3)+3d^2\int X_0(G-U)_+\dd M,\label{eq:cutoff}\\
+ \Tr(DA_0^3)&=1+r+3L_0+Q+\Tr(DV^3),\nonumber\\
+ Q&=2\Tr(DFV^2)+\Tr(DVFV).\nonumber
+\end{align}
+For a real $w$ use $w_+=\max(w,0)$ and $w_-=\max(-w,0)$.
+
+We claim that
+\begin{equation}\label{eq:quadratic}
+                Q\ge3v^2-3\theta(L_0-v)-3\theta^2 r/4.
+\end{equation}
+In an orthonormal eigenbasis of $P$ starting with the constant
+one, average the coefficients of $V_{ij}^2$ and $V_{ji}^2$,
+since $V$ is symmetric. For eigenvalues $x,y$ the resulting
+coefficient is
+\[
+        x^{a+b}+y^{a+b}+\tfrac12(x^a y^b+x^b y^a)\ge0 .
+\]
+Indeed $(|x|^a-|y|^a)(|x|^b-|y|^b)\ge0$ and $a+b$ is even.
+A zeroth power is one even at zero.
+Keep just the diagonal terms. The constant term gives $3v^2$.
+On each remaining eigenvalue $\lambda_i$ use
+\[
+ \left(\lambda_i^{(a+b)/2}V_{ii}
+               +\tfrac{\theta}{2}\lambda_i^{g/2}\right)^2\ge0 .
+\]
+The sums of $\lambda_i^{2a+b}V_{ii}$ and of $\lambda_i^g$
+over these indices are $L_0-v$ and $r$, respectively. This proves
+\eqref{eq:quadratic}. In the second setting diagonalize $F$,
+use $Q=3\Tr FV^2$ and use the same square with
+$\sqrt{\lambda_i}$ and $\lambda_i^{3/2}$ for its two powers.
+
+\paragraph{The cubic term.}
+Set $q(w)=\alpha_+ w_+^2+\alpha_- w_-^2$.
+For any three numbers $w_i\in[d-1,U-1]$,
+\begin{equation}\label{eq:cubic}
+                        w_1w_2w_3\ge-\sum_i q(w_i).
+\end{equation}
+For three negative numbers use the arithmetic mean of their
+absolute cubes and $(1-d)/3=\alpha_-$. For one negative number
+of magnitude $n$ and two nonnegative $p,q'$ use
+\[
+ npq'-\alpha_+(p^2+{q'}^2)
+       \le (U-1)^2(n-2\alpha_+)_+\le\alpha_- n^2.
+\]
+For the last inequality, $(n-2\alpha_+)/n^2$ is increasing from
+$2\alpha_+$ to $1-d$ in both rows. At the upper endpoints the
+comparisons are $81/1000\le125/1536$ and $1/25\le1/24$.
+Integrate \eqref{eq:cubic} against the edge product with successive
+kernels $F,F,F,D$ around a cycle. Each of the first three endpoint
+pairs has measure $X_0\dd M$. The identity kernel just identifies
+the last and first labels when there is no gap.
+Thus $\Tr(DV^3)\ge-3\int X_0 q(u)\dd M$.
+
+\paragraph{The scalar estimate.}
+For $x>0$ and $y\ge d$, put
+\[
+ w=\min(y,U)-1,\quad
+ B=(1-\theta)w-q(w)+d^2(y-U)_+,\qquad
+ z=\phi(y)-\theta w .
+\]
+We verify
+\begin{equation}\label{eq:scalar}
+                 xB+c\frac{(x-1)^2}{x}\ge z .
+\end{equation}
+It is sufficient that $B\ge z+z^2/(4c)$, since then the
+difference is at least
+$(\sqrt x\, z/(2\sqrt c)+\sqrt c(x-1)/\sqrt x)^2$.
+It is also sufficient that $B\ge-c$ and $z\le-2c$, by expansion.
+
+In the first row suppose $y\le8/5$ and put $t=1/y$.
+If $t\ge3/2$, then $z=2-t-1/t\le-1/6<-2c$ and
+$B\ge-125/1536>-c$. Otherwise
+\[
+ B-z-z^2/(4c)=w^2\left(t-\alpha-\tfrac{250}{83}(t-1)^2\right),
+\]
+where $\alpha=1/5$ on $[5/8,1]$ and $5/24$ on $[1,3/2]$.
+The quadratic in parentheses is concave and positive at the
+endpoints of each interval. At $t=5/8$ it is $19/13280$.
+For $y\ge8/5$ one has $B=9y/64-297/1000$ and $z=2/5-1/y$.
+Writing $k=250/83$ gives
+\[
+ y^2(B-z-kz^2)=
+ \tfrac9{64}y^3-\left(\tfrac{697}{1000}+\tfrac4{25}k\right)y^2
+                     +(1+\tfrac45 k)y-k .
+\]
+Its derivative is positive. Indeed $3<k<3013/1000$ gives
+discriminant less than
+$4(118/100)^2-12(9/64)(17/5)<0$, and the leading coefficient
+is positive. The already checked value at $8/5$ suffices.
+
+In the second row set $t=\sqrt y$. For $1/2\le y\le9/5$,
+\begin{align*}
+ B-z-\tfrac32 z^2
+ &=\frac{w^2}{t^2(t+1)^2}
+    \left[t(t+2)-\alpha t^2(t+1)^2
+                    -\tfrac32\{2-\tfrac45 t(t+1)\}^2\right] .
+\end{align*}
+Use $\alpha=1/6$ for $t\le1$ and $7/32$ for $t\ge1$.
+The expression in brackets is concave as a function of $t(t+1)$,
+since $t(t+2)=t(t+1)+t$ and $t$ is concave in this argument.
+It is positive at the endpoints even on the enlarged intervals
+$[7/10,1]$ and $[1,27/20]$, respectively. For example at $7/10$
+the comparison is
+$189/100>(119/100)^2/6+(3/2)(2-(4/5)(119/100))^2$.
+For $y\ge9/5$ we have $B=t^2/4-43/100$, $z=34/25-2/t$.
+With $v_0=t-2\ge-2/3$,
+\[
+ t^2(B-z-\tfrac32 z^2)
+     =v_0^4/4+2v_0^3+(3589v_0^2-244v_0+156)/2500 .
+\]
+For $v_0\ge0$ the last quadratic has negative discriminant.
+For $v_0<0$ use $2v_0+3589/2500>0$. This completes
+\eqref{eq:scalar}.
+
+\paragraph{Conclusion.}
+Combining the three estimates in the expansion gives
+\[
+ \Tr(DA^3)\ge1+(1-3\theta^2/4)r+3v^2
+                 +3\int\big(\theta u+X_0 B(G)\big)\dd M .
+\]
+By \eqref{eq:scalar} at $x=X_0$ and $y=G$, the integral is at
+least $\int\phi(G)\dd M-cr\ge-cr$, using \eqref{eq:slack}.
+The values of $1-3\theta^2/4-3c$ are $1/1000$ and $1/50$.
+\end{proof}
+
+Theorem~\ref{th:four}, part 2, follows from the first row with
+$a=3$, $b=1$, $G=f_9$, using Lemma~\ref{lem:recip}.
+
+\section{Two orientations and a change of measure}\label{sec:arrow}
+
+Return to $F=f_2$, $L=(f_3\circ f_5)P$, $K=F\circ L$.
+Let $G=\sqrt{L\circ L^\top}$ with pointwise square root.
+Each oriented count is unchanged by reversing all three arrows,
+by transposition and cyclic invariance of trace. Apply
+Cauchy--Schwarz to the geometric mean of the corresponding
+two edge products. We get
+\begin{equation}\label{eq:geometric}
+ \min\{\Tr K^3,\Tr(K^\top K^2)\}\ge \Tr((F\circ G)^3).
+\end{equation}
+
+A first sufficient condition is $G\ge1/2$ on $\{F>0\}$. Indeed
+$L(x,y)$ is the mean of $f_3(x,z)f_5(x,z)$ against
+$P(y,z)\dd\mu(z)$. For $F(x,y)>0$, the contributing $z$ have
+$f_3(x,z)>0$ and then $f_5(x,z)>0$ by adding a backtrack.
+Jensen, $f_2P=f_3$, Cauchy--Schwarz and Lemma~\ref{lem:recip}
+give
+\[
+        \int \frac F{\sqrt L}
+        \le\int \sqrt{\frac{f_3}{f_5}}
+        \le\left(\int\frac{f_3}{f_5}\right)^{1/2}\le1 .
+\]
+The transpose has the same integral, so
+$\int F/\sqrt G\le1$ by Cauchy--Schwarz.
+Proposition~\ref{prop:common}, second row with $a=2,b=0$,
+yields $1+(R_6-1)/50$ as a lower bound in \eqref{eq:geometric}
+under this condition.
+
+To use just the five-step lower bound in Theorem~\ref{th:four},
+we need to absorb a further factor into the reference kernel.
+Put
+\[
+ B=f_2\circ f_4,\quad c_x=f_6(x,x)=\int f_3(x,z)^2\dd\mu(z)\ge1,
+ \qquad c=\int c_x\dd\mu(x)=R_6.
+\]
+Use the probability $\pi(dx)=c_x\mu(dx)/c$ and the density
+\[
+                 R(x,y)=\frac{c B(x,y)}{c_x c_y}.
+\]
+This is symmetric and Markov relative to $\pi$, since the
+$\mu$-row integral of $B$ is $c_x$.
+
+\begin{proposition}\label{prop:arrow}
+Under the hypothesis in part 1 of Theorem~\ref{th:four},
+\[
+       \Tr_\mu((F\circ G)^3)\ge
+                     1+(\Tr_\pi R^3-1)/50\ge1 .
+\]
+The subscripts indicate the probabilities used in composition and trace.
+\end{proposition}
+\begin{proof}
+On $\{B>0\}$ put $U(x,y)=L(x,y)/f_4(x,y)$ and
+\[
+              W(x,y)=\sqrt{c_xc_y U(x,y)U(y,x)}.
+\]
+Set $W=1$ elsewhere. If $f_4=0$ then $L=0$ at that pair.
+Hence everywhere
+\[
+      (R\circ W)(x,y)=\frac{c}{\sqrt{c_xc_y}}(F\circ G)(x,y).
+\]
+The product of the three prefactors on a triangle cancels the
+change of measure, giving
+$\Tr_\pi((R\circ W)^3)=\Tr_\mu((F\circ G)^3)$.
+
+For $B(x,y)>0$, $U(x,y)$ is the mean of $f_5(x,z)$ under the
+density $P(y,z)f_3(x,z)/f_4(x,y)$ against $\mu(z)$.
+It is at least $1/(2c_x)$, so $W\ge1/2$. We show
+\begin{equation}\label{eq:negmoment}
+                    \int\frac R{\sqrt W}\dd\pi^2\le1 .
+\end{equation}
+For real $x,y\ge0$ with $x=0$ or $y\ge4/9$, put $u=x-1$,
+$w=y-1$. The scalar bound we need is
+\begin{equation}\label{eq:row}
+ \frac{x^2}{\sqrt y}\le
+    1+2u-\tfrac12 w+\tfrac32u^2-\tfrac95uw+\tfrac95w^2 ,
+\end{equation}
+using zero when $x=y=0$. At $x=0$ the right side is
+$1/2+13w/10+9w^2/5>0$. Otherwise write $t=\sqrt y\ge2/3$,
+$A=3/2-1/t$ and $C=(t+2)/(2t(t+1)^2)$.
+Since $1/t=1-w/2+Cw^2$, the difference of the two sides,
+right minus left, is
+\[
+       Au^2-A\frac{6t/5+2}{t+1}uw+(9/5-C)w^2.
+\]
+Here $0\le A\le3/2$, the ratio is at most $42/25$, and
+$C\le18/25$ by monotonicity. The bound
+$(3/2)(42/25)^2/4<9/5-18/25$ proves nonnegativity.
+
+Apply \eqref{eq:row} with the values of $f_3(x,z),f_5(x,z)$
+in each fixed row $x$. Both row means are one and
+\[
+ \int(f_3(x,z)-1)(f_5(x,z)-1)\dd\mu(z)
+    =f_8(x,x)-1\ge f_{10}(x,x)-1
+    =\int(f_5(x,z)-1)^2\dd\mu(z)
+\]
+since $P^8-P^{10}$ is positive semidefinite. Jensen for
+the conditional mean defining $U$ and $f_2P=f_3$ now give
+\begin{align*}
+ \int_{\{y:B(x,y)>0\}}\frac{B(x,y)}{\sqrt{U(x,y)}}\dd\mu(y)
+ &\le \int\frac{f_3(x,z)^2}{\sqrt{f_5(x,z)}}\dd\mu(z)\\
+ &\le1+\tfrac32(c_x-1)\le c_x^{3/2}.
+\end{align*}
+Use $R\dd\pi^2=B\dd\mu^2/c$, Cauchy--Schwarz with the transpose
+and this row estimate to bound the left side of \eqref{eq:negmoment}
+by
+\[
+     \frac1c\int_{\{B>0\}}\frac{B(x,y)}
+                     {\sqrt{c_x U(x,y)}}\dd\mu^2
+             \le \frac1c\int c_x\dd\mu(x)=1 .
+\]
+
+Finally we need positivity of the operator $R$ and a reciprocal
+bound for $R^2$ formed with $\pi$. Let
+\[
+ g_x(z_1,z_2)=\frac{\sqrt c}{c_x}P(x,z_1)f_2(x,z_2),\qquad
+ m=\int g_x\dd\pi(x).
+\]
+Then $R(x,y)=\int g_xg_y\dd\mu^2$ and $\int m^2\dd\mu^2=1$.
+Use $\nu=m^2\mu^2$ on the support of $m$. A point with $m=0$
+contributes nothing since all $g_x$ there vanish. The kernel
+$S(x,z)=g_x(z)/m(z)$ from $\pi$ to $\nu$ has both marginal
+integrals one, the row identity following from
+$\int g_xm\dd\mu^2=1$. As operators $R=SS^*$ is positive
+semidefinite. Apply Jensen in the first variable with $R^2=S(S^*R)$
+to get
+\[
+ \int\frac{R}{R^2+\epsilon}\dd\pi^2
+         \le\int\frac{S^*R}{S^*R+\epsilon}\dd(\nu\otimes\pi)\le1 .
+\]
+Letting $\epsilon\downarrow0$ supplies the remaining hypothesis
+of Proposition~\ref{prop:common} for the second setting, with
+$F,G$ there replaced by $R,W$. Its second row proves the result.
+\end{proof}
+
+Together with \eqref{eq:geometric} this proves part 1 of
+Theorem~\ref{th:four}. No constancy of $c_x$ was used.
+
+\section{Three arcs of different lengths}\label{sec:different}
+
+The next bound permits different weights on the three arcs and
+allows equal lengths as well. There is no gap in the cycle.
+
+\begin{proposition}\label{prop:three}
+Let $s\ge2$ be an integer and let $a_1,a_2,a_3$ be positive
+integers at most $s$ with sum $2s$. Write $F_i=f_{a_i}$,
+$D_i=f_{2s-a_i}$, $M_i=F_i\mu^2$, $r=R_{2s}-1$.
+For symmetric nonnegative kernels $G_i$ assume
+\[
+       G_i\ge7/10\ \text{on }\{F_i>0\},\qquad
+                           \int (1/G_i)\dd M_i\le1 .
+\]
+For $A_i=F_i\circ G_i$,
+\[
+                        \Tr(A_1 A_2 A_3)\ge1+31r/800 .
+\]
+\end{proposition}
+\begin{proof}
+Put $u_i=\min(G_i,7/5)-1$, $V_i=F_i\circ u_i$, and set
+\[
+       v_i=\int u_i\dd M_i,\qquad L_i=\int D_i u_i\dd M_i,\qquad
+       Y_i=V_iP^{s-a_i},\qquad Y=\sum_i Y_i .
+\]
+Use the real Hilbert--Schmidt inner product $\langle U,V\rangle
+=\Tr(U^\top V)$ below. For distinct $i,j,k$,
+\[
+   \langle Y_i,Y_j\rangle
+         =\Tr(V_i V_j P^{a_k}),\qquad
+   \langle P^s-J,Y_i\rangle=L_i-v_i .
+\]
+In the first identity, $s-a_i+s-a_j=a_k$.
+Transposition and cyclic invariance give the same value in
+the other order. Also
+\[
+ \|Y_i\|_{\HS}^2=\Tr(V_i^2 P^{2s-2a_i})
+                   \le\int D_i u_i^2\dd M_i .
+\]
+Indeed use the nonnegative measure on three labels with factors
+$F_i(x,y),F_i(y,z),P^{2s-2a_i}(z,x)$. Bound
+$u_i(x,y)u_i(y,z)$ by the average of the squares. Both
+pair measures are $D_i\dd M_i$. This also works for $a_i=s$
+with the identity density in the third factor.
+
+Set $\theta=13/20$. Since $\|P^s-J\|_{\HS}^2=r$, expanding
+$\|Y+\theta(P^s-J)\|_{\HS}^2\ge0$ gives
+\[
+ \sum_{i<j}\langle Y_i,Y_j\rangle\ge
+   -\theta\sum_i(L_i-v_i)-\tfrac12\theta^2r
+                   -\tfrac12\sum_i\int D_i u_i^2\dd M_i.
+\]
+For $w_i\in[-3/10,2/5]$ the cubic inequality \eqref{eq:cubic}
+holds with $q(w)=3w_+^2/20+w_-^2/10$. For one negative factor
+use its magnitude at most $3/10$ and bound the other product
+by the average of squares. For three negative factors use the
+mean of absolute cubes. Integration against the cycle measure
+therefore gives
+\[
+                 \Tr(V_1V_2V_3)\ge-\sum_i\int D_i q(u_i)\dd M_i .
+\]
+The factors $F_i+V_i$ are at least $7F_i/10$. In restoring the
+upper tails keep just the three terms using one tail. Thus, with
+$w=\min(y,7/5)-1$ and
+\[
+ B(y)=(1-\theta)w-\tfrac12 w^2-q(w)
+                         +\tfrac{49}{100}(y-7/5)_+ ,
+\]
+the expansion yields
+\[
+ \Tr(A_1A_2A_3)\ge 1+(1-\theta^2/2)r+
+                  \sum_i\int\big(\theta u_i+D_i B(G_i)\big)\dd M_i .
+\]
+
+For $y\ge7/10$ put $z=1-1/y-\theta w$. We claim $B(y)\ge z+z^2$.
+If $y\le7/5$, set $t=1/y$. Then
+\[
+     B(y)-z-z^2=w^2\{t-\alpha-(t-13/20)^2\},
+\]
+where $\alpha=3/5$ on $1\le t\le10/7$ and $13/20$ on
+$5/7\le t\le1$. Both quadratic polynomials are concave with
+positive endpoint values. For $y\ge7/5$ we have
+$B(y)=49y/100-13/20$ and $z=37/50-1/y$. Writing $t=y-3/2$ gives
+\[
+ y^2(B(y)-z-z^2)
+          =(9800t^3+5348t^2-506t+283)/20000>0 .
+\]
+Indeed $t\ge-1/10$ gives $5348+9800t\ge4368$ and
+$4368t^2-506t+283>0$ by its discriminant.
+
+As in \eqref{eq:scalar} with $c=1/4$, for every $x>0$
+we obtain $x B(y)+(x-1)^2/(4x)\ge z$. Use $x=D_i$, $y=G_i$
+on the support of $M_i$. The reciprocal hypothesis and
+\eqref{eq:slack} make each of the three integrals at least $-r/4$.
+Finally $1-\theta^2/2-3/4=31/800$.
+\end{proof}
+
+Take $s=6$ and arc lengths $3,4,5$. For the respective added lengths
+$11,10,9$ the integral conditions follow from Lemma~\ref{lem:recip}.
+This proves part 3 of Theorem~\ref{th:four}.
+
+\section{A matrix walk and counts on subgraphs}\label{sec:inner}
+
+We turn to Theorem~\ref{th:power} and fix $H,C,g=2s,h$ as
+in \eqref{eq:lengths}. In particular $s+2\le h<g$, so $s\ge3$.
+We will use finite additive groups with uniform measure.
+For a walk with independent identically distributed increments,
+write its transition density as a function of the difference.
+Thus $K^l(z)$ means the $l$-step density at difference $z$,
+and $K^l(0)=\Tr K^l$. The walks in the next two sections will
+be combined in Section~\ref{sec:combine}.
+
+Put $D=s+1$ and let $r$ grow through powers of two.
+On the additive group of $D$ by $D$ matrices over $\FF_r$,
+take an increment $xy^\top$ with $x,y$ independent uniform column
+vectors of length $D$. Denote the density by $K$, reusing the letter
+from the first part in this new setting. The density is symmetric.
+Conditional on a nonzero increment, the increment is uniform on
+rank-one matrices, since each has exactly $r-1$ nonzero vector
+factorizations. This is the walk on the bilinear forms graph
+\cite[\S1, p.~2]{GK} with a holding probability.
+
+\begin{lemma}\label{lem:matrix}
+With $T=K^g(0)$ one has
+\begin{equation}\label{eq:inner}
+     T\asymp_H r,\qquad \int K(z)\big(K^{g-1}(z)\big)^2\dd z=O_H(r^2).
+\end{equation}
+For every subgraph $B$ of $H$,
+\begin{equation}\label{eq:innergraph}
+ t(B,K)\le
+  \begin{cases}
+      C_H r &\text{if }C\subseteq B,\\
+      1+O_H(1/r)&\text{otherwise}.
+  \end{cases}
+\end{equation}
+The integral uses uniform probability on matrices.
+\end{lemma}
+\begin{proof}
+For $\rank z=b$ the $l$-step density satisfies
+\begin{equation}\label{eq:rank}
+ K^l(z)\le C_D r^{(2D-l-b)_+^2/4},\qquad
+ K^l(z)=1+O_D(1/r)\quad\text{if }l+b\ge2D .
+\end{equation}
+It vanishes for $b>l$. Indeed the sum of $l$ increments is
+$XY^\top$ for independent uniform $D$ by $l$ matrices $X,Y$.
+Conditional on $X$, the columns of the product are independent
+uniform vectors in the image of $X$. If this image has codimension
+$j$, the conditional density at $z$ is $r^{Dj}$ when the image
+contains that of $z$, zero otherwise.
+There are at most $C_D r^{j(D-b-j)}$ possible subspaces of this
+codimension containing the image of $z$. One can count ordered
+independent $j$-tuples in the annihilator of the latter image
+and divide by the number of ordered bases per subspace.
+The probability that all $l$ columns of $X$ lie in a given
+subspace is $r^{-lj}$. Thus the total for $j$ is at most
+$C_D r^{j(2D-l-b-j)}$. Maximizing the exponent over real $j\ge0$
+gives the upper bound. When $l+b\ge2D$, all $j\ge1$ together
+contribute $O_D(1/r)$ and the full-rank probability is
+$\prod_{i=0}^{D-1}(1-r^{i-l})=1+O_D(1/r)$.
+
+At $l=g=2D-2$ and $z=0$ the upper bound is $O_D(r)$.
+There are $(r^D-1)/(r-1)$ hyperplanes. Conditional on all columns
+lying in a given one, they span it with probability $1-O_D(1/r)$.
+The cases of exact image a hyperplane therefore give the matching
+lower bound. At $l=g-1$ the density is $O_D(r)$ on rank one
+and $O_D(r^{9/4})$ at zero. A single increment is zero with
+probability $2r^{-D}-r^{-2D}$. This gives the second assertion
+of \eqref{eq:inner}, since $D\ge4$.
+
+For \eqref{eq:innergraph} remove leaves and isolates, which does
+not change the count. The interior of any arc, added path or
+intervening gap has no further attachment points. Hence a remaining
+route between successive endpoints is used in full.
+If there is no circuit going around the original circle, each
+remaining cycle consists of a single arc and its added path.
+These cycles can be joined at cut vertices or by bridges.
+Integrate at an end block with the attachment label fixed.
+A bridge contributes one and a cycle of length $a_i+l_i\ge g+2$
+contributes $K^{a_i+l_i}(0)=1+O_D(1/r)$ by translation invariance
+and \eqref{eq:rank}. Iteration proves the required upper bound.
+
+Otherwise choose a circuit going around the circle, using the
+shorter route whenever available. Its length $g'$ equals $g$
+if $C\subseteq B$ and is at least $g+2$ otherwise.
+All further complete paths are longer partners of selected
+short arcs. For such a pair write $a=a_i$, $l=l_i$ and $p=g/a$.
+In the edge-product measure of this circuit the integral of the
+$p$-th power of the factor from the longer path is
+\[
+                   \int K^a(z)K^{g'-a}(z)(K^l(z))^p\dd z .
+\]
+Only ranks $a-b$, $0\le b\le a$, can contribute.
+The fraction of matrices of that rank is
+$O_D(r^{-(D-a+b)^2})$, by choosing their image and bounding
+the number of columns in it. Explicitly, for dimension $u=a-b$
+there are $O_D(r^{u(D-u)})$ possible images and at most $r^{Du}$
+column lists per image. For $g'=g$ the power of $r$ in the
+resulting upper bound from \eqref{eq:rank} is at most
+\begin{align*}
+ &-(D-a+b)^2+
+   \tfrac14\left((2D-2a+b)^2+(2+b)^2+p b^2\right)\\
+ &\hspace{4em}=1-(s-a)b(1-b/(2a))\le1 .
+\end{align*}
+Here $l\ge2D-a$. For $g'\ge g+2$ the term $(2+b)^2$ can be
+replaced by $b^2$, reducing the bound by $b+1$.
+Thus ranks with $b\ge1$ now contribute $O_H(1/r)$.
+For $b=0$ both $K^{g'-a}$ and $K^l$ equal $1+O_D(1/r)$ on
+that rank, and $\int K^a=1$ suffices.
+
+The bare circuit has the same respective upper bounds by
+\eqref{eq:rank}. Since the short arcs are edge-disjoint, the sum
+of the reciprocal exponents $a_i/g$ for the remaining paths
+is at most one. Apply H\"older in the circuit measure with the
+remaining weight, if any, on the constant one. This proves
+\eqref{eq:innergraph} without any independence assumption on
+the different endpoint pairs.
+\end{proof}
+
+\section{A walk with a small odd return}\label{sec:outer}
+
+Fix an integer $k\ge1$. Take $q=2^{8kn}$ for integers $n\to\infty$
+and $t=q^{1-1/(8k)}$. Thus $t$ is an integer and $t/q\to0$
+for fixed $k$. We construct a walk $Q_1$ on $X_1=\FF_q^h$ with
+many disjoint marked triples among its possible increments.
+
+Let $L$ be a nonzero linear functional from $\FF_q$ to $\FF_2$
+over the latter field. Choose $S$ consisting of all $q/2$ elements
+with $L(z)=1$ and any $t$ nonzero elements with $L(z)=0$.
+For each of these latter elements $w$, choose two unused elements
+$z,z+w$ of the first kind. Indeed there are $q/4$ disjoint pairs
+for fixed $w$ and fewer than $2t$ elements have already been used.
+This works for all sufficiently large $q$. Each triple
+$\{w,z,z+w\}$ consists of the nonzero elements of a subgroup of
+order four.
+
+For $a\in\FF_q$ write $v(a)=(1,a,\ldots,a^{h-1})^\top$.
+For nonzero multipliers $\xi_a\in\FF_q$ take the uniform increment
+from
+\[
+            \mathcal S=\{\xi_a z v(a):a\in\FF_q,\ z\in S\}.
+\]
+For comparison, the three-coordinate construction attributed to
+Kopparty in \cite[p.~4]{LMC} uses a trace constraint and vectors
+of the form $xy(1,y,y^2)$ with $y\ne0$. Here the multipliers
+will be chosen independently over directions before fixing a
+single realization, and $S$ allows the extra marked increments.
+
+All the vectors defining $\mathcal S$ are distinct and nonzero. Set
+$d=|\mathcal S|=q(q/2+t)$. Mark the images of the chosen triples
+in each direction. The $qt$ marked triples are disjoint. The
+corresponding subgroups meet only at zero. Negation is the identity
+in the additive group, so the walk is symmetric.
+
+\begin{lemma}\label{lem:odd}
+For all sufficiently large $q$ one can choose the multipliers so
+that, uniformly in nonzero $x\in X_1$,
+\begin{equation}\label{eq:outer}
+      Q_1^h(0)=O_h(t/q),\qquad
+      Q_1^h(x)=1+O_h(q^{-1/4}).
+\end{equation}
+For every $l>h$, $Q_1^l(x)=1+O_h(q^{-1/4})$ uniformly including
+zero, and $\|Q_1-J\|_{\op}\to0$.
+\end{lemma}
+\begin{proof}
+Any at most $h$ different directions are linearly independent
+by the Vandermonde determinant. In a sequence of $h$ steps using
+$j$ fixed different directions, a prescribed total therefore fixes
+the sum of the coefficients in each direction. The number of
+choices for a fixed order of directions is at most $q^{h-j}$.
+
+For total zero some direction occurs an odd number of times,
+since $h$ is odd. It cannot occur just once. The unscaled coefficients
+in this direction sum to zero, so at least one must be of the
+second kind, with $L(z)=0$. Mark its location and solve for the
+coefficient at a different occurrence. One free choice has been
+reduced from $q$ to $t$. There are $O_h(q^j)$ direction lists with
+$j$ distinct directions. Multiplication of the resulting count by
+$q^h/d^h$, to obtain the density, proves the bound at zero.
+
+For a fixed nonzero $x$ the number of ordered $j$-tuples of
+distinct directions spanning $x$ is $O_h(q^{j-1})$ when $j<h$.
+For $j=h-1$ the vector of coefficients of
+$\prod_{i=1}^{h-1}(Z-a_i)$, in increasing order of degree,
+annihilates the chosen directions. Its pairing with $x$ is a
+nonzero polynomial in the $a_i$, since its coefficients as
+functions of the $a_i$ are, up to sign, nonzero elementary
+symmetric polynomials of distinct degrees, including one.
+It has $O_h(q^{h-2})$ zeros. For clarity, a nonzero polynomial
+of total degree $d_0$ in $l$ variables has at most $d_0 q^{l-1}$
+zeros over the field. Induct in the last variable of degree $u$,
+bounding the exceptional tuples where its leading coefficient
+vanishes by $(d_0-u)q^{l-2}$, and using the univariate bound
+elsewhere. For $j<h-1$ each tuple has at least a constant times
+$q^{h-1-j}$ completions by distinct directions. This proves the
+estimate and bounds the contribution of repeated directions to
+the density at $x$ by $O_h(1/q)$.
+
+Choose the $\xi_a$ independently and uniformly among nonzero
+elements. For $h$ distinct directions the coefficients required
+to reach $x$ are unique. There are $q^h+O_h(q^{h-1})$ ordered
+lists for which all required coefficients are nonzero, using
+the span bound with $h-1$ directions for the exceptions.
+For each such list the probability that the steps are available
+is $(|S|/(q-1))^h$. Hence the expected density contribution of
+these lists is
+\[
+       \frac{q^h}{d^h}\big(q^h+O_h(q^{h-1})\big)
+                     \left(\frac{|S|}{q-1}\right)^h=1+O_h(1/q).
+\]
+Changing one multiplier affects $O_h(q^{h-1})$ lists, each by
+at most $q^h/d^h$, for a total change $O_h(1/q)$.
+Expose the multipliers successively. Each conditional expectation
+difference has mean zero given the past and absolute value at
+most $b=C_h/q$. Its conditional exponential moment at real $z$
+is at most $\cosh(zb)\le\exp(z^2b^2/2)$ by convexity and the
+power series. Iteration and the exponential Markov inequality
+give probability at most $2\exp(-c_h\sqrt q)$ for deviation by
+more than $q^{-1/4}$. A union bound over all nonzero $x$ proves
+the simultaneous assertion.
+
+After at least one more step the probability of sampling the
+exceptional zero argument in the convolution is at most $1/d$,
+since this is the largest one-step probability and averaging
+cannot increase it. This gives the longer-walk bound. Finally
+$\|Q_1^h-J\|_{\HS}\to0$ by \eqref{eq:outer}, including the
+contribution at zero of measure $q^{-h}$. Self-adjointness
+gives the norm conclusion.
+\end{proof}
+
+Use $Q=Q_1^{\otimes k}$ on $X=X_1^k$. A \emph{colour} is a
+product of one marked triple in each coordinate. Denote the
+number of colours by $m_0$, the probability of one prescribed
+colour by $\eta$ and that of any colour by $\tau$. Thus
+\[
+      m_0=(qt)^k,\qquad \eta=(3/d)^k,\qquad
+      \tau=m_0\eta\asymp_k q^{-1/8}.
+\]
+The remaining increments are uncoloured.
+Write $Q_c$ for the density of a uniform increment in colour $c$.
+In each coordinate this is the walk adding a uniform nonzero
+element of a group of order four. For every $x$ of colour $c$,
+\begin{equation}\label{eq:triple}
+                  Q_c^{g-1}(x)=Q_c^g(0)\asymp_{k,H}q^{hk} .
+\end{equation}
+Indeed the $(g-1)$-step probabilities are equal and positive
+on its three nonzero elements in each coordinate. Taking a final
+step averages these same probabilities. The density normalization
+multiplies by $|X|=q^{hk}$.
+
+\section{Counting the cycle and the larger graph}\label{sec:combine}
+
+Keep $k$ fixed and take a fixed power of two $L_0\ge1$.
+Use the matrix walk of Section~\ref{sec:inner} with
+\[
+                    r=q^{(2g-2-h)k}/L_0 ,
+\]
+a power of two for all sufficiently large $q$.
+Over the outer space $X$ take one copy of the matrix space for
+each colour. Use uniform probability $\nu$ on the whole product.
+The outer increment follows $Q$. If it has colour $c$, use a
+matrix increment with law given by $K$ in the corresponding
+coordinate and refresh every other matrix independently and
+uniformly. On uncoloured steps refresh all matrices.
+This gives a symmetric translation-invariant Markov density $P$.
+Write $x,z$ for the differences on the outer and matrix spaces.
+For $l\ge1$,
+\begin{equation}\label{eq:mix}
+       P^l(x,z)=Q^l(x)+
+            \sum_c\eta^l Q_c^l(x)(K^l(z_c)-1).
+\end{equation}
+Indeed any matrix coordinate refreshed even once ends uniformly.
+Only a walk using the same colour at every step can retain a
+nonuniform matrix component.
+
+Let $M$ be the stationary one-step law of $P$,
+$R=\Tr P^g$, and $\Gamma$ the probability proportional to the
+edge product of $C$ under independent labels. Its one-edge marginal
+is the same for each edge, in either orientation. It is
+\[
+     \dd\sigma=\frac{P^{g-1}}R\dd M,\qquad
+     D_0=D(\sigma\Vert M)=\int\log\!\left(\frac{\dd\sigma}{\dd M}\right)
+                                                  \dd\sigma .
+\]
+Here and below relative entropies use natural logarithms, with
+zero terms omitted. The vertex laws are $\nu$ by translation
+invariance. The extra cost $D_0$ accounts for a change of edge
+law required in the final transfer.
+
+\begin{lemma}\label{lem:cost}
+Write $A=\eta^{g-1}Q_c^g(0)$, independent of $c$, and
+$b=A(T-1)$ with $T$ from Lemma~\ref{lem:matrix}.
+For $q\to\infty$ at fixed $k,L_0$,
+\begin{align}
+ b&\asymp_{k,H}1/L_0,\qquad
+ R=1+b\tau+O_{k,H}(q^{-1/4}),\label{eq:mass}\\
+ D_0&=O_{k,H}(q^{-1/2}+\tau/L_0^2).\label{eq:cost}
+\end{align}
+The operator norms off constants of the transitions with pair
+laws $M$ and $\sigma$ both tend to zero.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:triple},
+$A\asymp_{k,H} q^{-(2g-2-h)k}$. Thus \eqref{eq:inner}
+gives the stated bound on $b$. Evaluating \eqref{eq:mix} at zero
+for $l=g$ gives
+$R=Q^g(0)+\tau b$. Since $g>h$, Lemma~\ref{lem:odd} proves
+\eqref{eq:mass}.
+
+Every coordinate of an outer one-step difference is nonzero.
+On such differences at most one colour can contribute to
+\eqref{eq:mix} at $g-1$. Indeed in each coordinate the sum of
+steps of a given triple lies in its order-four subgroup, and
+a nonzero sum belongs to that triple. Moreover $g-1\ge h$,
+so $Q^{g-1}(x)=1+O_{k,H}(q^{-1/4})$ on all one-step differences,
+even if $g-1=h$. Thus, under $M$, the only possible additional
+term in $P^{g-1}$ is $A(K^{g-1}(z_c)-1)$ on a coloured step.
+Given that colour the corresponding increment has density $K$.
+By \eqref{eq:inner} the mean square of this term conditional on
+a coloured step is $O_H(A^2 r^2)=O_{k,H}(1/L_0^2)$.
+Using $\log u\le u-1$ and $R\ge1$, we obtain
+\[
+ D_0\le\E_M(P^{g-1}/R-1)^2
+      \le\E_M(P^{g-1}-1)^2=O_{k,H}(q^{-1/2}+\tau/L_0^2).
+\]
+The middle inequality uses $\E_M P^{g-1}=R$.
+
+Characters give an orthonormal eigenbasis for these translation
+invariant transitions. Concretely the groups are vector spaces
+over $\FF_2$ and the characters are signs of linear functionals.
+For $P$ the nonconstant characters of the outer variable alone
+have eigenvalues bounded in modulus by $\|Q_1-J\|_{\op}$, by the
+tensor product. A character using an inner variable can have
+a nonzero expectation over increments only if that variable
+is not refreshed. Its absolute value after averaging is thus
+at most $\eta$. Finally the sum of the absolute differences of
+the two increment laws is at most
+$\big(\E_M(P^{g-1}/R-1)^2\big)^{1/2}=o(1)$.
+This bounds the difference of each character expectation.
+\end{proof}
+
+\begin{lemma}\label{lem:ratio}
+There is $p_0>0$ depending only on $H$ and its specified arcs
+such that, writing $m=e(H)$,
+\begin{equation}\label{eq:small}
+ \limsup_{q\to\infty}
+       \frac{\log t(H,P)+mD_0}{\log R+gD_0}
+       \le C_H(1-p_0)^k+O_{k,H}(1/L_0).
+\end{equation}
+In particular the first constant is independent of $k,L_0$.
+\end{lemma}
+\begin{proof}
+For a fixed labelling of $H$ on the outer space with positive
+edge product, let $F_c$ be the subgraph of edges of colour $c$.
+Integrating all matrix labels gives the factor $\prod_c t(F_c,K)$
+multiplying the outer edge product. There are at most $m$
+nonempty colours on this labelling and at most one contains $C$.
+Thus Lemma~\ref{lem:matrix} gives
+\begin{equation}\label{eq:outerbound}
+          t(H,P)\le (1+O_H(1/r))t(H,Q)+C_H r Z ,
+\end{equation}
+where $Z$ is the mass in the outer edge product of $H$ on
+labellings for which $C$ is monochromatic. The constant multiplying
+$r$ comes entirely from \eqref{eq:innergraph} and the fixed number
+of edges. For all $l\ge h$,
+$Q^l\le1+O_{k,H}(q^{-1/4})$ everywhere by Lemma~\ref{lem:odd},
+using only the upper bound at zero when $l=h$.
+Integrating the added paths and the bare cycle gives
+$t(H,Q)\le1+O_{k,H}(q^{-1/4})$.
+
+Under just the outer cycle product the mass for a fixed colour
+is $\eta^g Q_c^g(0)$, summing to $\tau A$ over colours.
+Condition on a fixed colour for the entire cycle. In each outer
+coordinate this is a walk with independent uniform increments
+from the three nonzero elements of the corresponding subgroup,
+conditioned on return after $g$ steps. The coordinates remain
+independent. Consider one added path of length $h$.
+Its corresponding arc has odd length $a\ge g+2-h\ge3$,
+and its complement has odd length at least three as well.
+In one coordinate there is fixed positive probability $p_0$,
+depending only on the two lengths, that the arc also returns.
+Indeed both arcs can return by adding the three nonzero elements
+once each and appending equal pairs of increments. This event
+makes the corresponding coordinate difference zero.
+If even one coordinate difference is zero the $h$-step factor
+is $o_{k,H}(1)$ by \eqref{eq:outer}. Otherwise use its upper bound
+$1+O_{k,H}(q^{-1/4})$. All other added factors admit the latter
+upper bound without conditioning. This proves
+\[
+                    Z\le \tau A\big((1-p_0)^k+o_{k,H}(1)\big).
+\]
+
+By \eqref{eq:mass}, $\log R\sim b\tau$ for fixed $k,L_0$.
+In particular the denominator in \eqref{eq:small} is positive
+for large $q$. The count is positive since $H$ is bipartite
+and the finite kernel has a positive entry. Use
+$\log t(H,P)\le t(H,P)-1$ and \eqref{eq:outerbound}.
+The absolute errors of order $q^{-1/4}$ and $1/r$ are $o(b\tau)$.
+The ratio $r\tau A/(b\tau)=r/(T-1)$ is bounded independently of
+$k,L_0$ by \eqref{eq:inner}. Finally $D_0/(b\tau)$ has upper
+limit $O_{k,H}(1/L_0)$ by \eqref{eq:cost}. Dividing the resulting
+nonnegative upper bound by $\log R$ proves \eqref{eq:small}.
+\end{proof}
+
+\section{From the cycle edge law to a transitive graph}\label{sec:transfer}
+
+For a finite pair law $\sigma$ with common marginal $\nu$,
+write $\rho(\sigma)$ for the norm of its conditional expectation
+between the mean-zero $L^2$ spaces. We need the following form
+of a joint type argument. The convergence of correlations is also
+a consequence of the two-function comparison of Braverman, Khot,
+Lifshitz and Minzer \cite[Theorem~3.10]{BKLM}. We give a proof for
+the precise types used here. A related comparison, including the
+hypotheses in that reference, appears in the companion draft
+\emph{Hypercontractivity on joint types and regular host graphs},
+version 1.0.0, Section~3.
+
+\begin{lemma}\label{lem:type}
+Let $\sigma$ be a strictly positive symmetric rational pair
+probability on the square of an alphabet with at least two letters.
+For $N$ a multiple of a common denominator, take the words having
+exactly $N\nu(x)$ occurrences of each letter $x$. Join two words
+when their ordered coordinate pairs have counts $N\sigma(x,y)$.
+The graph is simple and transitive on ordered edges. Denote its
+walk density, and also its associated operator, by $P_N$. Then
+\[
+                         \|P_N-J\|_{\op}\to\rho(\sigma).
+\]
+\end{lemma}
+\begin{proof}
+Positive off-diagonal counts exclude loops. Symmetry makes
+adjacency undirected, and ordering the required pairs gives
+an edge. Coordinate permutations act transitively on both
+vertices and ordered edges. In particular the uniform edge law
+is the uniform law on pairs of the stated joint type.
+
+Put $k=\lceil C_\sigma\log N\rceil$ for a constant to be fixed.
+The subspace $V_k$ spanned by functions depending on at most
+$k$ coordinates is invariant under $P_N$. Indeed functions of
+a particular set of positions are the functions fixed by
+permutations of its complement, and the operator commutes with
+these permutations. The orthogonal complement is invariant as well.
+
+A mean-zero eigenvector in $V_k$ has nonzero inner product with
+some function of at most $k$ coordinates. Averaging the eigenvector
+over permutations fixing those coordinates gives a nonzero
+mean-zero eigenvector depending on just those coordinates.
+There the edge distribution is sampling without replacement
+from a population of ordered pairs with proportions $\sigma$.
+For $j\le k$ sampled coordinates its density relative to
+$\sigma^{\otimes j}$ is $1+O_\sigma(k^2/N)$ uniformly. At step
+$i$ in sampling, the ratio of the conditional probability to
+the original one is $1+O_\sigma(i/N)$ since every frequency is
+bounded below. The same final estimate holds for the marginals.
+A function of mean zero and second moment one for the sampled
+marginal has mean $O_\sigma(k^2/N)$ and second moment
+$1+O_\sigma(k^2/N)$ in the product law. The error of changing
+the expectation of the product of two such functions is
+$O_\sigma(k^2/N)$ by Cauchy--Schwarz. On the product space
+the norm off constants is $\rho(\sigma)$, by the tensor singular
+value decomposition. Testing the averaged eigenvector thus
+bounds the absolute eigenvalue by $\rho(\sigma)+O_\sigma(k^2/N)$.
+A single coordinate gives the lower bound $\rho(\sigma)$.
+
+For $V_k^\perp$ introduce a phase per ordered letter pair and put
+\[
+          B(\theta)_{xy}=\frac{\sigma(x,y)}{\sqrt{\nu(x)\nu(y)}}
+                                      e^{\mathrm i\theta_{xy}} .
+\]
+With Euclidean norms the matrix is a contraction, by taking
+absolute values and using the contraction for $B(0)$.
+Its second singular value is bounded by a fixed $\gamma<1$
+uniformly in the phases. Indeed a norm-preserving vector must
+have moduli proportional to $\sqrt{\nu}$ by equality in conditional
+Jensen for the strictly positive pair law. A two-dimensional
+norm-preserving subspace would contain a nonzero vector with a
+zero coordinate. Now use compactness of the phase space.
+
+Restrict rows and columns of $B(\theta)^{\otimes N}$ to the
+marginal type. In a tensor singular value decomposition fix one
+leading pair of singular vectors of $B(\theta)$. Any term using
+other pairs at most $k$ times restricts to vectors in $V_k$ on
+both sides. Indeed the remaining letter counts are fixed by the
+letters at the exceptional positions. Their contribution to the
+product of the identical leading coordinates is therefore fixed,
+even if a leading coordinate is zero. The sum of all other terms
+has norm at most $\gamma^{k+1}$ before restriction by orthogonality
+of the singular systems. Restriction followed by projection on
+$V_k^\perp$ cannot increase this bound.
+
+Integrate against $\exp(-\mathrm i N\sum_{xy}\sigma(x,y)
+\theta_{xy})$ with independent uniform phases in $[0,2\pi]$.
+Only ordered edges survive. With $\HH$ denoting Shannon entropy,
+each such entry is $\exp[-N(\HH(\sigma)-\HH(\nu))]$.
+The coefficient matrix before projection is $c_N P_N$, with
+\[
+  c_N=\exp[-N(\HH(\sigma)-\HH(\nu))]
+                    \frac{\prod_x (N\nu(x))!}{\prod_{xy}(N\sigma(x,y))!}.
+\]
+Here we use the matrix of the walk operator. The factorial ratio
+is the degree. Uniformly scaling the inner product on both sides
+does not affect the norm. The projection is independent of the
+phases and Stirling's formula gives $|\log c_N|=O_\sigma(\log N)$.
+Thus the norm on $V_k^\perp$ is at most
+$N^{O_\sigma(1)}\gamma^{k+1}$, tending to zero for sufficiently
+large $C_\sigma$.
+\end{proof}
+
+We now keep the edge law of the short cycle after normalizing.
+This law determines the edges of the graph of words.
+
+\begin{lemma}\label{lem:move}
+For a fixed strictly positive rational translation-invariant
+symmetric Markov density $P$ with uniform law $\nu$ on a finite
+group of order at least two, form $\Gamma,\sigma,R,D_0$ as in
+Section~\ref{sec:combine}. For lengths $N$ divisible by a common
+denominator of $\Gamma$, use the graphs of Lemma~\ref{lem:type}
+for $\sigma$. With $m=e(H)$ one has
+\begin{align}
+   N^{-1}\log\Tr P_N^g &\ge \log R+gD_0-o(1),\label{eq:cyclemove}\\
+   N^{-1}\log t(H,P_N) &\le \log t(H,P)+mD_0+o(1).\label{eq:graphmove}
+\end{align}
+\end{lemma}
+\begin{proof}
+The cycle law has identical uniform one-point marginals and the
+same symmetric marginal $\sigma$ at every edge by translation and
+the dihedral symmetries of the cycle. All these laws are rational.
+Write $I=D(\sigma\Vert\nu^2)$. The vertex and ordered-edge counts
+are multinomial coefficients with logarithms $N\HH(\nu)+O(\log N)$
+and $N\HH(\sigma)+O(\log N)$, respectively, by Stirling's formula.
+The log of the normalized adjacency density at any edge is
+therefore $NI+O(\log N)$. The constants may depend on the entire
+fixed kernel. The labelled words with joint empirical law $\Gamma$
+give homomorphisms of the cycle, at least
+$\exp(N\HH(\Gamma)-O(\log N))$ of them. The resulting lower rate is
+\[
+   g I-D(\Gamma\Vert\nu^g)
+      =g I-g\int\log P\dd\sigma+\log R
+      =\log R+gD_0,
+\]
+since $D_0=I-\int\log P\dd\sigma$. This proves \eqref{eq:cyclemove}.
+
+For each ordered adjacent pair of words, the product of the
+$N$ original transition densities across its coordinates is
+$\exp(N\int\log P\dd\sigma)$. Thus the normalized adjacency
+density is bounded above pointwise by that product times
+$\exp(ND_0+O(\log N))$, also off the edge set where the left
+side vanishes. The marginal type has probability
+$\exp(-O(\log N))$ under $\nu^{\otimes N}$. Conditioning every
+vertex word independently to this type increases the integral
+of a nonnegative function by a factor at most polynomial in $N$.
+The unrestricted integral for the coordinate products is
+$t(H,P)^N$. Multiplying the $m$ bounds and taking logarithms
+gives \eqref{eq:graphmove}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:power}]
+Put $m=e(H)$. For each sufficiently large integer $j$, choose $k$ large, then
+$L_0$ a sufficiently large power of two, and finally $q$ large
+so that the fraction in \eqref{eq:small} is less than $1/(2j)$
+with positive denominator, and $\rho(\sigma)<1/(2j)$.
+This order is permitted by Lemmas~\ref{lem:cost}
+and~\ref{lem:ratio}. The kernel is rational by construction.
+Mix it with a sufficiently small positive rational proportion
+of $J$, recomputing $M,\Gamma,\sigma,R,D_0$.
+The strict conditions persist. Indeed $R>0$, $t(H,P)>0$,
+and with $u=P^{g-1}/R$ one has $D_0=\int u\log u\dd M$,
+continuous with $0\log0=0$. The uniform marginals stay fixed
+and all spaces are now fixed, so the norm varies continuously.
+This step gives full support for Lemma~\ref{lem:type}.
+
+Use Lemmas~\ref{lem:type} and~\ref{lem:move}, increasing $N$ last.
+We obtain a graph with
+\[
+ \|P_N-J\|_{\op}\le1/j,\qquad U_j=\log\Tr P_N^g\ge j^3,\qquad
+                       \log t(H,P_N)\le U_j/j .
+\]
+This last upper bound alone does not guarantee growth of the
+numerator. We add copies of a complete graph by categorical
+product, in which two tuples are adjacent if each pair of
+corresponding entries is adjacent.
+
+To check this adjustment, take $P_*$ the normalized walk on
+the complete graph on $j+2$ vertices. Its nonconstant eigenvalue
+is $\lambda=-1/(j+1)$. For $l\ge1$ the density is
+$P_*^l=J+\lambda^l(I-J)$.
+In the edge-product probability of the $g$-cycle, normalized by
+$\Tr P_*^g$, the endpoints of an arc of length $a_i$ have density
+$P_*^{g-a_i}/\Tr P_*^g$ relative to $M_{a_i}$ for this transition.
+Since $g-a_i$ and $l_i$ have the same parity,
+$P_*^{g-a_i}$ and $\log P_*^{l_i}$ order the diagonal and
+off-diagonal values alike. Thus their covariance under
+$M_{a_i}$ is nonnegative, by expanding the expected product
+of differences on two independent samples.
+All added lengths are at least two, so the logarithms are finite.
+By Jensen and Lemma~\ref{lem:recip},
+\[
+ \int\log P_*^{l_i}\dd M_{a_i}
+          \ge-\log\int (1/P_*^{l_i})\dd M_{a_i}\ge0 .
+\]
+Integrating all added paths and applying Jensen to their product
+under the normalized cycle measure gives
+\[
+        0<\log\Tr P_*^g\le\log t(H,P_*)\le m\log2.
+\]
+The strict inequality uses the nonzero nonconstant eigenvalue
+and even $g$. The upper bound uses the maximum one-step density.
+
+Normalized counts multiply under categorical products.
+Take the least number of copies needed to raise the log pattern
+count to at least $U_j/j$. The resulting log is between $U_j/j$
+and $U_j/j+m\log2$, and the log cycle count is at least $U_j$.
+The graph remains simple, regular and transitive on ordered edges
+by the product action. Its nonconstant walk norm is the maximum
+of those of the factors by their eigenvalue products. This is at
+most $1/j$, in particular less than one, so the graph is connected.
+Letting $j$ increase proves all the limits.
+\end{proof}
+
+\section*{Scope and origin}
+
+The support assumptions in Theorem~\ref{th:four} are sufficient.
+We have not established the four unrestricted inequalities.
+In Theorem~\ref{th:power} the hypotheses on the arcs are used
+in the subgraph bound, and oddness of the shortest added length
+is used in the small return construction. The theorem does not
+address arbitrary overlapping arcs or an even minimum added length.
+
+The estimates for the four patterns, the marked increments and the
+matrix walk arose in the original AI investigation. An earlier
+argument for a ten-cycle used a moment estimate that needed a
+correction. The proof here uses the later subgraph estimate
+\eqref{eq:innergraph} for edge-disjoint arcs and does not use that
+earlier estimate. In preparing this paper we combined the two
+equal-arc arguments in Proposition~\ref{prop:common}. This includes
+the zero gap in the reciprocal case and states both bounds for the
+alternative positive semidefinite reference kernel under its
+explicit reciprocal hypothesis. The proof checks those cases
+directly. The subgraph proof also incorporates the bridge case
+from the original internal checks. The joint type argument includes
+its own proof of the correlation transfer. The general norm results
+of the companion paper are not required here. No priority claim is made.
+
+\begin{thebibliography}{9}
+
+\bibitem{AK}
+N. Alon and N. Kahale, \emph{Approximating the independence
+number via the $\vartheta$-function},
+\href{https://web.math.princeton.edu/~nalon/PDFS/indep7.pdf}{authors'
+version}, \S5.1, p.~8, especially the remark after Proposition~5.6.
+
+\bibitem{BRRW}
+G. Blekherman, A. Raymond, A. Razborov and F. Wei,
+\emph{On domination exponents for pairs of graphs},
+\href{https://arxiv.org/abs/2506.12151v2}{arXiv:2506.12151v2}
+(2025), p.~3.
+
+\bibitem{BKLM}
+M. Braverman, S. Khot, N. Lifshitz and D. Minzer,
+\emph{An invariance principle for the multi-slice, with applications},
+\href{https://arxiv.org/abs/2110.10725v2}{arXiv:2110.10725v2} (2025),
+Definitions~1.5 and~1.8--1.10, pp.~3--4, and Theorem~3.10, p.~21.
+
+\bibitem{GK}
+A. L. Gavrilyuk and J. H. Koolen,
+\emph{A characterization of the graphs of bilinear $(d\times d)$-forms
+over $\FF_2$},
+\href{https://arxiv.org/abs/1511.09435v2}{arXiv:1511.09435v2}
+(2018), \S1, p.~2.
+
+\bibitem{LMC}
+X. Liu, D. Mubayi and D. Munh\'a Correia,
+\emph{Tur\'an problems in pseudorandom graphs},
+\href{https://homepages.math.uic.edu/~mubayi/papers/XizhiDavidPseudo.pdf}{authors'
+version} (30 March 2024), p.~4.
+
+\bibitem{Li}
+R. Li, \emph{Some advances on the Kohayakawa--Nagle--R\"odl--Schacht
+conjecture}, \href{https://arxiv.org/abs/2612.09732v1}{arXiv:2612.09732v1}
+(2026), Lemma 5.3, (10), p.~21.
+
+\bibitem{LX}
+R. Li and C. Xu, \emph{Counterexamples to the KNRS conjecture from
+subdivisions of $K_4$},
+\href{https://hexagonmath.org/pdf/2612.01621v1}{Hexagon 2612.01621v1}
+(2026), \S4.1, p.~9.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858v1}{arXiv:1504.00858v1}
+(2015), pp.~14--15.
+
+\end{thebibliography}
+\end{document}

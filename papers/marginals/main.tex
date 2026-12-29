@@ -1,0 +1,1263 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prescribing walk marginals on bipartite subdivisions},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\Del}{\Delta_2}
+\newcommand{\CP}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Prescribing walk marginals on bipartite subdivisions}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+An entropy proof of a graph homomorphism lower bound can require the
+labels on every edge to have the law of one stationary step. We ask
+when the same joint law can also give each pair joined by three
+internally vertex-disjoint paths the endpoint law of a stationary
+walk of length equal to its distance in the finished graph.
+For all bipartite subdivisions and all finite reversible
+chains, these requirements can be met within the usual entropy bound
+exactly when the original graph excludes two minors, \(K_4\) and
+the triangle with each edge doubled. On the positive side a single
+law gives a lower bound indexed by every cycle basis and prescribes
+two conditionally independent bridges on every isometric cycle.
+The same class can be detected by testing a single binary chain
+on isometric cycles of length the girth or two more, over all
+bipartite subdivisions with a cycle, without an entropy bound.
+On the negative side, for suitable subdivisions three fixed
+additional pairs can already force arbitrarily large excess cost as
+the chain varies, while their prescribed laws remain jointly realizable
+with the edge laws. For fixed patterns of even girth we also
+compute the leading cost near the constant kernel when shortest-walk
+laws are prescribed at additional pairs of finite distance, uniformly
+over finite state spaces.
+\end{abstract}
+
+\section{Which pairs can be kept?}\label{sec:main}
+
+Consider labelling a graph by a reversible Markov chain. On a tree a
+natural procedure is to start in stationarity at a root and make
+conditionally independent steps to the children. Each simple path has
+the stationary walk law. When two graphs are glued along two vertices,
+agreement of the pair laws at those vertices allows the same
+conditional-independence construction. A natural choice is the law of
+the two ends of a shortest walk between the vertices of the pattern.
+The question is whether making all the choices at once leaves enough
+entropy for the usual lower bound on homomorphism density.
+
+Let \(P\) be a nonnegative symmetric kernel on a finite probability
+space \((X,\mu)\) of positive atom masses, with
+\(\sum_y P(x,y)\mu(y)=1\). The transition probability is \(P(x,y)\mu(y)\).
+Every finite reversible chain with a positive stationary distribution
+has this form. For integers \(j\ge1\) write \(P^j\) for the
+\(j\)-fold kernel composition with respect to
+\(\mu\), and put
+\[
+ M_j(x,y)=\mu(x)P^j(x,y)\mu(y),\qquad
+ I_j=D(M_j\Vert\mu^2).
+\]
+Here \(D(\alpha\Vert\beta)=\sum_x\alpha(x)\log(\alpha(x)/\beta(x))\)
+uses natural logarithms, omitting zero numerators, with value
+\(+\infty\) if absolute continuity fails. Thus \(I_j\) is the mutual
+information of the endpoints of a stationary \(j\)-step walk. It is
+nonincreasing in \(j\) by data processing.
+
+All patterns and hosts are finite simple undirected graphs unless
+otherwise indicated. A subdivision replaces edges by positive-length
+paths with pairwise disjoint sets of new internal vertices. For a pattern \(H\) with
+\(n\) vertices and \(m\) edges and a law \(Q\) on \(X^{V(H)}\), define
+the surplus
+\begin{equation}\label{eq:budget}
+ B_H(Q)=mI_1-D(Q\Vert\mu^{V(H)}).
+\end{equation}
+The edge requirements prescribe law \(\mu\) at every vertex, including
+isolated ones, and \(M_1\) on every edge. A pair \(u,v\) of distinct
+vertices is \emph{marked} if there are three distinct simple paths
+between them with pairwise disjoint interiors. An edge can be one
+such path. The additional requirement is
+\[
+     Q_{uv}=M_{\dist_H(u,v)}\qquad\text{for every marked pair}.
+\]
+All distances are in the full graph. We ask for one law on all vertices.
+
+Let \(\Del\) be a triangle with every edge doubled. Parallel edges count
+separately in a minor. Equivalently a \(\Del\) model consists of three
+disjoint connected branch sets with at least two distinct edges between
+each pair of sets. A cycle basis is a basis of the binary cycle space
+consisting of simple cycles. Minimum means minimum total length.
+
+\begin{theorem}\label{th:class}
+For a finite simple graph \(R\), the following are equivalent.
+\begin{enumerate}
+\item \(R\) has neither a \(K_4\) minor nor a \(\Del\) minor.
+\item For every bipartite subdivision \(H\) of \(R\) and every \(P\)
+as above, some \(Q\) satisfies the edge and marked-pair requirements
+with \(B_H(Q)\ge0\).
+\item For every such \(H,P\), one law satisfying the requirements
+obeys, simultaneously for all cycle bases \(\bb\),
+\begin{equation}\label{eq:basis}
+ B_H(Q)\ \ge\ \sum_{Z\in\bb} I_{|Z|/2},
+\end{equation}
+with equality for every minimum cycle basis.
+\end{enumerate}
+If the first condition fails, for any prescribed minimum replacement
+length there is a fixed bipartite subdivision \(H\) and a choice of
+three marked pairs with the following properties. The edge and these
+three pair requirements are jointly feasible for every \(P\). For
+each \(K>0\) there is a strictly positive \(P\) for which every law
+meeting this possibly smaller list has \(B_H(Q)<-K\).
+\end{theorem}
+
+The equality in \eqref{eq:basis} describes the constructed law.
+We do not claim that it maximizes the surplus. Nor do we assert
+feasibility of the full list for the examples in the last statement.
+
+A cycle is \emph{isometric} if distances between its vertices within
+the cycle agree with distances in \(H\). On a cycle of length \(2s\)
+choose an antipodal pair, called the cut. Give the pair law \(M_s\)
+and sample the two half-paths independently conditional on that pair,
+each as a stationary walk conditioned on its ends. We call this the
+\emph{two-bridge law} at the chosen cut. Conditional laws on null events
+are immaterial. A mixture can use any probability distribution over cuts.
+
+\begin{theorem}\label{th:binary}
+In the positive case of Theorem~\ref{th:class}, the very same \(Q\)
+can be chosen so that every shortest path between the vertices
+of a marked pair has the stationary walk law, and on each isometric
+cycle the marginal is a two-bridge law at a cut chosen before \(P\).
+Conversely, the following test alone implies the two minor exclusions.
+
+For every bipartite subdivision \(H\) of \(R\) containing a cycle,
+write \(g\) for its girth and use the uniform signs \(X=\{-1,1\}\)
+and \(P(x,y)=1+xy/2\). Require a joint law whose marginal on every
+isometric cycle of length \(g\) or \(g+2\) is a mixture of two-bridge
+laws. The mixture may be different for each cycle. No other marginals
+or entropy bounds are required in this test.
+\end{theorem}
+
+For a concrete illustration, three paths of lengths \(1,3,3\) on
+common ends have only one marked pair. Their union has neither
+forbidden minor (its cycle rank is two). The two four-cycles are
+isometric, while the six-cycle has a shortcut. We will see why asking
+for all cycles in Theorem~\ref{th:binary} would already fail here.
+
+\paragraph{Background.}
+The two-minor class itself is classical. For 2-connected graphs with
+at least two edges, Truemper \cite[Theorem 4.2.11]{Tru} identifies it,
+up to parallel edges and 2-isomorphism, with suspended trees.
+See also van der Holst \cite[Theorems 2.1--2.2]{vdH}.
+We do not assume invariance of arbitrary homomorphism counts under
+2-isomorphism. The entropy method and conditional couplings appear
+in Szegedy \cite{Sz1,Sz2}. Strong tree decompositions and branching
+random walks were used by Conlon, Kim, Lee and Lee \cite{CKLL}.
+The present questions impose a specific marginal on every marked pair
+and concern all joint laws, including laws built by other methods.
+Li and Xu \cite[Theorem D]{LX} give an obstruction from a \(K_4\)
+minor even for the ordinary inequality. Our proof for the stronger
+requirements treats both minors by the same three-pair argument and
+is independent of that input.
+
+\section{The meaning of the entropy budget}\label{sec:entropy}
+
+For an arbitrary nonnegative symmetric function \(W\) on a finite
+probability space let \(t(H,W)\) be the expectation of the product of
+edge weights under independent vertex labels. For a nonempty simple
+host \(G\) take its adjacency kernel and uniform labels, and put
+\(p(G)=2|E(G)|/|V(G)|^2\). Sidorenko's inequality for a bipartite
+pattern \(H\) asks for \(t(H,G)\ge p(G)^m\) for all \(G\).
+
+\begin{proposition}\label{prop:edge}
+For a fixed bipartite \(H\), Sidorenko's inequality is equivalent to
+existence, for every \(P\), of a law satisfying the edge requirements
+alone with \(B_H(Q)\ge0\).
+\end{proposition}
+\begin{proof}
+Under the edge requirements all edge factors are positive almost surely
+under \(Q\). Restricting the integral to its support, changing measure,
+and applying Jensen gives
+\begin{equation}\label{eq:j}
+ \log t(H,P)\ge
+ \sum_{uv\in E(H)}\E_Q\log P(X_u,X_v)-D(Q\Vert\mu^{V(H)})
+ =B_H(Q).
+\end{equation}
+To cover irregular hosts remove isolated pattern vertices first.
+For \(W\) on a probability space with law \(\pi\) and
+\(p=\int W\,d\pi^2>0\), put
+\(d=W\one/p\), \(\mu=d\pi\), \(P(x,y)=W(x,y)/(p d(x)d(y))\)
+on the support of \(\mu\). This is a Markov density of the required
+kind. The contribution from a zero row vanishes at any non-isolated
+vertex. Besides the product of \(P\), the normalized integral relative to
+\(\mu^n\) now contains \(\prod_v d(X_v)^{\deg(v)-1}\).
+The same argument gives
+\begin{equation}\label{eq:degree}
+ \log\frac{t(H,W)}{p^m}
+ \ge (2m-n)D(\mu\Vert\pi)+B_H(Q),
+\end{equation}
+where \(n\) here excludes isolated vertices. The surplus for the
+projection deleting isolated vertices is at least the original one,
+by data processing. This proves sufficiency, including simple hosts.
+The cases \(p=0\) or \(m=0\) are immediate with empty products equal
+to one.
+
+For necessity we use the joint types from the proof of
+\cite[Theorem 1, pp.~14--15]{Sz2}. The entropy comparison in
+\cite[Theorem 4 and Corollary 9.1, p.~23]{Sz2} uses two sides and
+colour-preserving homomorphisms. We give the argument for a single
+symmetric pair law and ordinary simple hosts.
+Take \(q=M_1\) strictly positive and rational on an alphabet of at
+least two symbols. For a common denominator multiple \(N\), let the
+vertices be all words of length \(N\) of empirical law \(\mu\).
+Join two words when their ordered empirical pair law is \(q\).
+The graph is undirected by symmetry and loopless by positive mass off
+the diagonal. Write \(\HH\) for Shannon entropy. By multinomial counting,
+the logs of the vertex and ordered edge counts are respectively
+\(N\HH(\mu)+O(\log N)\) and \(N\HH(q)+O(\log N)\) for the fixed alphabet.
+A uniformly chosen homomorphism has entropy the logarithm of the number
+of homomorphisms. The assumed inequality bounds this below by
+\[
+ N\big(n\HH(\mu)-mI_1\big)-O_{H,X}(\log N),
+ \qquad I_1=2\HH(\mu)-\HH(q),
+\]
+where we now include all vertices. Choose a uniform coordinate
+independently and let \(Q_N\) be the law of the labels there. Its
+one-vertex and edge marginals are exactly the prescribed ones.
+By subadditivity over the coordinates and concavity,
+\(N\HH(Q_N)\) bounds the homomorphism entropy above. Take a subsequential
+limit and use
+\(D(Q_N\Vert\mu^n)=n\HH(\mu)-\HH(Q_N)\).
+For general \(q\), approximate it by symmetric strictly positive rational
+laws, recomputing both the common marginal and the transition each time.
+Pass to a further limit by compactness and continuity of finite entropy.
+A one-symbol alphabet is immediate.
+\end{proof}
+
+The quantifier over all \(P\) is essential to the argument.
+The reverse implication does not infer a prescribed law for one fixed
+kernel from just its own density lower bound.
+
+\paragraph{Two elementary identities.}
+A stationary path of length \(d\) has cost \(dI_1\), meaning relative
+entropy against the independent vertex law. Its expected conditional
+cost for the interior given its endpoints is \(dI_1-I_d\).
+Both identities follow by the chain rule. If two laws agree on their
+intersection, joining them independently conditional on the common
+labels adds their costs and subtracts the cost on the intersection
+once. This is the same chain rule. In particular the cost of a
+two-bridge law on a cycle of length \(2s\) is \(2sI_1-I_s\).
+
+
+\section{The block structure}\label{sec:blocks}
+
+Subdividing edges preserves the presence or absence of either forbidden
+minor. In a minor model after subdivision, every branch set contains
+an original vertex. A connected set entirely inside a replacement
+path has at most two edges leaving it, whereas each model vertex needs
+at least three. The original vertices in a branch set are connected
+by original edges whose full paths it contains. A path supplying an
+edge between two branch sets must be occupied from its two ends by
+those sets, since both contain original vertices and its internal
+vertices have degree two. Distinct connecting edges therefore use
+distinct original edges. This projects the model back, retaining
+parallel edges. The other direction follows by contraction.
+
+\begin{lemma}\label{lem:tree}
+A 2-connected simple graph on at least three vertices with no
+\(K_4\) minor admits a tree of two kinds of nodes.
+\begin{itemize}
+\item A cycle node carries a simple cycle of at least three edges.
+\item A parallel node carries two vertices joined by at least three
+parallel edges.
+\end{itemize}
+Adjacent nodes have different kinds. Each tree edge pairs one virtual
+edge at each of its ends. Identify the endpoints and remove both
+virtual edges to form the graph. Other edges are real.
+Each side of a tree edge meets the other in just the two terminals,
+and contains a path between them after the virtual edges are removed.
+The nodes containing any fixed vertex form a subtree.
+\end{lemma}
+
+\begin{proof}
+Designate an edge \(uv\). We first verify that there is a vertex
+of degree two away from \(u,v\). This holds in a triangle.
+In a 3-connected graph, deleting a vertex leaves minimum degree at
+least two, hence a cycle. Back in the full graph the component off
+the cycle containing that vertex has at least three neighbours on the
+cycle. Contracting that component and reducing the cycle to a triangle
+on three attachment points gives a \(K_4\) minor. We can therefore take
+a cut pair \(x,y\) in the larger case. Some component after the cut
+contains neither \(u\) nor \(v\), since they are adjacent.
+Restore both cut vertices and all edges to this component and add
+\(xy\) if absent. Every cut component meets both vertices by
+2-connectivity, so the added edge can be obtained by contracting a path
+through another component. The smaller graph is 2-connected. Indeed
+after a single deletion a connecting path can replace any excursion
+outside by \(xy\) or omit the excursion when its ends agree.
+Apply induction there to \(xy\). The vertex found has the same degree
+in the original graph.
+
+Suppress that degree-two vertex and keep one edge between its
+neighbours. This gives a minor, and replacing a two-edge subpath in
+any detour shows 2-connectivity persists until only \(uv\) remains.
+Undoing the suppressions expresses the part other than \(uv\) as
+a two-terminal series-parallel network. At the first reversal there
+is a path of length two parallel to \(uv\). Subsequent reversals either
+subdivide an edge, add a two-edge path parallel to another edge,
+or add a further branch across \(uv\). These are series and parallel
+operations with the usual disjoint interiors.
+
+Merge consecutive operations of the same kind in the expression.
+Represent a series operation by a path of its children closed with
+one edge to its parent, and a parallel operation by a bundle of its
+children with one further edge to its parent. Edges representing
+nontrivial children are the virtual edges paired with the parent edges
+of those children. At the top use \(uv\) as a real closing edge.
+All operations have at least two children. The separation and subtree
+assertions follow by construction. Expanding an edge towards either
+side gives a path between its ends, by induction from the leaves.
+\end{proof}
+
+Write \(p\) for a parallel node. It has at most one real edge because
+the final graph is simple. Its endpoints form a marked pair, by taking
+one path from each branch. Conversely, a pair in no common node has
+disjoint occurrence subtrees. A tree edge between them gives a
+two-vertex separator avoiding the pair, excluding three internally
+disjoint paths. In a common cycle node, nonadjacent vertices are
+separated by removing one interior vertex from each arc. For adjacent
+vertices joined there by a real edge, every alternative path goes
+through an interior vertex of the complementary arc common to all
+such paths. These statements follow because each expanded virtual edge
+attaches only at its ends. The only remaining possibility is a virtual
+edge, whose terminals are those of a parallel node. The union of three
+internally disjoint paths is 2-connected, so this argument applied
+block by block gives exactly all marked pairs.
+
+If a cycle node has three virtual edges, expand each through its
+parallel neighbour using two other branches of that neighbour.
+Expand the intervening portions of the cycle as single paths.
+Contract the intervening paths, possibly of length zero, and shorten
+each doubled part to parallel edges. This gives \(\Del\).
+Under both exclusions every cycle node thus has at most two virtual
+edges and at least one real edge.
+
+\section{One coupling and its cycle bases}\label{sec:coupling}
+
+Assume both exclusions. Work first within one 2-connected block.
+Write \(d_p\) for the distance in \(H\) between the terminals of
+parallel node \(p\). A simple path between block vertices cannot
+improve its length by leaving the block. Assign the virtual edge at
+a cycle node \(C\) facing \(p\) length \(d_p\), and every real edge
+length one. The perimeter \(2s_C\) is even by bipartiteness, since
+every length has the parity prescribed by its endpoint colours.
+Every length is at most \(s_C\) by the triangle inequality.
+
+Temporarily expand each virtual edge to a path of the indicated length.
+There is an antipodal pair avoiding the interiors of all the expanded
+virtual edges. With just one such edge, one may start at an endpoint.
+With two, write the lengths cyclically as \(a,u,b,v\), where \(a,b\)
+are the prescribed intervals and \(u,v\) the gaps, possibly zero.
+Writing \(s=s_C\), choose an integer
+\[
+  x\in[a,a+u]\ \cap\ [a+u+b-s,s] .
+\]
+The intersection is nonempty since \(a,b\le s\) and
+\(a+u+b\le2s\). At distances \(x,x+s\) from the beginning of the
+first interval both points are in the gaps, endpoints allowed.
+Fix this choice independently of the transition.
+
+Take the two-bridge law at this cut and then forget the internal
+vertices of the temporary paths. Each such path was wholly contained
+in one half, so its endpoints have law \(M_{d_p}\). Given all retained
+labels, its interior has the walk bridge law and is independent of
+the other omitted interiors. Indeed, conditional on the cut the two
+halves are independent, and within each half conditioning on successive
+retained labels separates its transitions into path segments.
+The expected cost removed is \(d_p I_1-I_{d_p}\) for each virtual edge.
+Writing \(m_C\) for the real edge count in \(C\), this leaves cost
+\begin{equation}\label{eq:node}
+       m_C I_1 + \sum_{p\sim C} I_{d_p}-I_{s_C}.
+\end{equation}
+
+On each parallel node put \(M_{d_p}\). Join the node laws along the
+tree by conditional independence given each shared pair. The subtree
+property ensures that the intersection with the previously built
+part is exactly that pair. All node marginals are preserved.
+Equivalently one may start at any node, since for consistent assignments
+of positive probability the product of node masses is divided by the
+product of separator masses, irrespective of the chosen root.
+In particular all branches given the labels in a central node are
+independent and each depends only on its own shared pair.
+All real edges have the required law, since \(d_p=1\) whenever \(p\)
+has a real edge. Subtracting each shared cost once, the surplus on the
+block is
+\begin{equation}\label{eq:cancel}
+      \sum_C I_{s_C}-\sum_{p\in\PP_0}I_{d_p},
+\end{equation}
+where \(\PP_0\) consists of the parallel nodes without a real edge.
+
+\begin{lemma}\label{lem:basis}
+The negative terms of \eqref{eq:cancel} can be cancelled against
+distinct positive terms. For each remaining cycle node \(C\)
+there is a simple cycle \(Z_C\) of length \(2s_C\).
+They form a minimum cycle basis and give \eqref{eq:basis}
+simultaneously for all cycle bases.
+\end{lemma}
+\begin{proof}
+For \(p\in\PP_0\) choose one shortest path between its terminals.
+It enters the side of one neighbouring cycle node \(C(p)\) and must
+follow the arc complementary to the virtual edge towards \(p\).
+Indeed each part hanging from the arc meets it only at two consecutive
+vertices. Since subpaths of shortest paths are shortest, its length
+is the sum of the assigned lengths on this arc. Thus
+\(s_{C(p)}=d_p\). An edge of half the perimeter is unique when it
+exists because there are at least three edges of positive length.
+Consequently \(p\mapsto C(p)\) is injective.
+
+Let \(\CP_0\) be the remaining cycle nodes. Their number equals the
+cycle rank. To see this, each cycle node contributes one and a parallel
+node with \(h\) edges contributes \(h-1\) before gluing. Joining the
+two sides at a tree edge deletes two edges and identifies two pairs of
+vertices, decreasing the sum of ranks by one. Charging these losses
+to parallel nodes leaves zero at each with a real edge and minus one
+at each without.
+
+Choose a real edge \(e_C\) on each \(C\in\CP_0\). Expand its cycle,
+replacing a virtual edge by the real edge of its parallel neighbour
+\(p\) if there is one, and otherwise by the complementary arc in
+\(C(p)\). Recurse on the new virtual edges. An arc used in this
+replacement has at least two edges and each is shorter than the
+replaced length. There is no backtracking in the tree, since the
+current node was either not a cancellation target or was the target
+of a different parallel node. The distinct branches have disjoint
+interiors. We obtain a simple cycle \(Z_C\) of the stated length using
+exactly one of the chosen real edges, namely \(e_C\).
+
+These cycles are independent over \(\FF_2\), by restriction to the
+chosen edges. Their number is the cycle rank, so they form a basis.
+In fact deleting all the chosen edges leaves a spanning tree of the
+block, since each has the detour \(Z_C-e_C\) avoiding all of them.
+The matrix of any cycle basis restricted to these edges is invertible.
+A nonzero determinant term pairs the basis cycles with distinct
+\(e_C\)'s that they contain. Every simple cycle through \(e_C\)
+must traverse the corresponding cycle node, replacing its virtual
+edges by paths of at least the assigned lengths. It has length at
+least \(2s_C\). This proves minimality, and equality of all paired
+lengths for every minimum basis. Now \(I_j\) is nonincreasing and the
+surplus equals \(\sum_{C\in\CP_0}I_{s_C}\), proving the assertion.
+\end{proof}
+
+At a cut vertex glue the block laws independently given its label,
+which has zero cost. A bridge block uses the edge law and has zero
+surplus. Treat components independently and give isolated vertices
+law \(\mu\). Since cycles are confined to blocks, the result proves
+the positive direction of Theorem~\ref{th:class}.
+
+\begin{corollary}\label{cor:forcing}
+Let \(H\) be bipartite without either minor. Then \(H\) is Sidorenko.
+In particular this holds for bipartite graphs without a \(K_4\) minor
+of cycle rank at most three. If \(H\) has girth \(g<\infty\),
+\(W\) is a finite nonnegative symmetric kernel of positive mean \(p\)
+on \((X,\pi)\), and \(Z=\log(t(H,W)/p^m)\), then
+\[
+ \|W/p-1\|_{\square,\pi}
+ \le 2\sqrt{\frac{2Z}{2m-n}}+(2Z)^{1/g}.
+\]
+Here \(n\) excludes isolated vertices and the cut norm is the supremum
+of absolute integrals over rectangles. The exponent \(1/g\) near zero
+is optimal.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:edge}. Cycle rank
+\(m-|V|+\#\{\text{components}\}\) cannot increase under minors,
+and \(\Del\) has rank four. For the estimate take a basis containing
+a shortest cycle. Equations \eqref{eq:degree} and \eqref{eq:basis}
+give \(I_{g/2}\le Z\) and \(D(\mu\Vert\pi)\le Z/(2m-n)\).
+The denominator is positive by counting incidences, with the vertices
+on the cycle contributing at least \(g\) to \(\sum_v(\deg(v)-1)\).
+The law with density \(W/p\) relative to \(\pi^2\) equals that with
+density \(P\) relative to \(\mu^2\). Replacing \(\pi^2\) by \(\mu^2\)
+costs at most \(2\|\mu-\pi\|_1\le2\sqrt{2D(\mu\Vert\pi)}\) by Pinsker.
+
+Let \(J=1\), \(A=P-J\) on \(L^2(\mu)\) and \(s=g/2\).
+Then \(A^s=P^s-J\). For an indicator \(f\), Pinsker in each row gives
+\(\|A^s f\|_2^2\le2 I_s\). The spectral theorem and Jensen give
+\(\|Af\|_2^{2s}\le\|f\|_2^{2s-2}\|A^s f\|_2^2\). Testing against a
+second indicator gives the remaining term. For optimality take
+\(W(x,y)=1+txy\) on uniform signs with \(t\downarrow0\).
+Only even-degree edge sets survive expansion, with the first nonconstant
+term a positive multiple of \(t^g\), while the cut difference is \(t/4\).
+\end{proof}
+
+
+\section{Which walks and cycles are recovered?}\label{sec:iso}
+
+Continue under the two minor exclusions. We record a structural
+observation before passing back to the joint law.
+
+\begin{lemma}\label{lem:iso}
+A simple cycle \(Z\) is isometric if and only if it is a circuit around
+one cycle node \(C\) in which every virtual edge has been replaced by
+an outside path realizing its assigned distance. Equivalently, \(Z\)
+is a shortest cycle through some real edge, or equivalently belongs to
+some minimum cycle basis.
+\end{lemma}
+\begin{proof}
+Every cycle uses a real edge in a cycle node. Indeed if it uses a real
+edge of a parallel node, the rest of the cycle goes through one
+neighbouring cycle node along the complementary arc. That node has at
+least one real edge and the traversal uses all its real edges. A simple cycle through
+a real edge of a cycle node goes around the node, replacing virtual
+edges by paths on their other sides. No branch can be entered and left
+at the same vertex partway round a simple cycle.
+
+Start with such a representation of an isometric \(Z\).
+If an outside path for a virtual edge towards \(p\) has length
+greater than \(d_p\), the complementary arc of \(Z\) has length
+exactly \(d_p\), by isometry. The long path cannot be a real edge at
+\(p\). Follow it to the next cycle node. Here the return side has
+the shortest length just established, so any further overlong
+replacement lies strictly inside the previous long path. This descent
+terminates, giving the claimed representation. Since the cycle node
+has a real edge, the resulting cycle is shortest through that edge by
+the traversal argument above.
+
+A cycle shortest through some edge is independent of all shorter cycles
+over \(\FF_2\), since the latter miss that edge. Select a basis greedily
+in order of length, prioritizing \(Z\) among ties. This selects \(Z\)
+and yields a minimum basis, since after each length threshold it spans
+all cycles up to that threshold. Conversely, a non-isometric cycle
+has two vertices connected by a path shorter than either arc between
+them. Joining it to each arc gives two shorter closed walks whose
+binary sum is the cycle. Splitting these walks into simple cycles
+expresses \(Z\) as a sum of shorter cycles. At least one can replace
+\(Z\) in any basis containing it, reducing total length.
+\end{proof}
+
+The inclusion in a minimum cycle basis alone is also related to the
+lexicographic basis theorem of Narayanaswamy and Ramakrishna
+\cite[Theorem 1.2 and \S2]{NR} on weighted partial 2-trees. Apply it in the 2-connected block,
+which is a partial 2-tree by retaining the joining edges as the
+degree-two suppressions in Lemma~\ref{lem:tree} are reversed.
+For an isometric cycle give its edges integer weight \(L\) and all
+others \(L+1\), where \(L>m^2\). Between its own vertices a
+lexicographic shortest path must then stay on the cycle. The theorem
+puts that cycle in a minimum weighted basis, and minimizing weight
+first minimizes total length since the extra cost of any basis is at
+most \(m^2\). This observation about a single cycle does not give the
+simultaneous probability statements.
+
+\begin{proof}[Positive assertion of Theorem~\ref{th:binary}]
+Consider any shortest path between the terminals of a parallel
+node \(p\). We show it has the stationary walk law by induction on
+\(d_p\). The case \(d_p=1\) follows from the real edge.
+Otherwise the path uses the complementary arc in some neighbouring
+cycle node. As in Lemma~\ref{lem:basis}, that arc has length \(d_p\)
+and \(s_C=d_p\). The only antipodal cut avoiding the interior of a
+whole half-circle consists of its endpoints. Thus the complementary
+arc in the node law has the stationary walk law with the virtual
+interiors forgotten.
+
+Any further virtual edge along this arc has length strictly less than
+\(d_p\). The chosen path across it is shortest, hence by induction has
+the ordinary stationary law. Given its two ends, its conditional law
+is therefore exactly the missing bridge law. Given the node labels,
+these outside paths are independent and depend only on their own
+endpoints by the tree construction. This restores the whole walk.
+Now apply Lemma~\ref{lem:iso} to any isometric cycle. Its outside
+paths are all shortest, so the same restoration gives precisely the
+two-bridge law at the preselected node cut. No change to the global
+law was made for any of the paths or cycles.
+\end{proof}
+
+\section{Extracting three intervals}\label{sec:extract}
+
+We will use two different subdivisions of the same elementary
+configuration. Suppose that at least one excluded minor is present.
+We can select a simple cycle with three successive positive-length
+intervals \(L_1,L_2,L_3\) separated by gaps, possibly of length zero.
+The intervals have disjoint interiors and each pair of ends is marked.
+More precisely one of the following configurations is available.
+
+\begin{enumerate}
+\item A subdivision of \(K_4\), with the intervals given by one face,
+and zero gaps. This follows by taking one edge between each pair of
+branch sets, joining the three contacts in each branch set by a tree,
+and using their median as branch vertex. Repeated contacts give
+zero-length arms. Each face edge has two further internally disjoint
+paths via the other two branch vertices.
+\item In the absence of a \(K_4\) minor, three pairs of internally
+disjoint paths in cyclic order joined by the three gaps, using one
+path of each pair for the central cycle.
+\end{enumerate}
+
+To verify the second description take a model of \(\Del\).
+Inside each branch set connect the four edge contacts by a tree.
+Regard the four outgoing edge ends as distinct temporary leaves to
+accommodate coincident contacts. Prune unused branches and suppress
+degree-two vertices. This leaves either a four-leaf star or two
+degree-three vertices joined by a path. In the latter case, if each
+branch vertex sent one arm to each of the other two branch sets, then
+contracting those sets, keeping an edge between them and shortening
+the arms and the central path would give a \(K_4\) minor.
+Thus the two arms towards each other branch set can be grouped
+together. The path separating the groups is the gap, of length zero
+for a star. Combining the arms with the selected connecting edges gives
+the three pairs of paths. In each pair the two paths and the remainder
+of the central cycle certify that the endpoints are marked.
+
+In either configuration we may require all replacement lengths of
+original edges to exceed any fixed bound. For a chain composed of
+several original edges it suffices to assign a sufficiently large
+total length, first meeting the individual lower bounds and then putting
+the surplus on one edge. If all individual lengths must be even, use
+even lower bounds and an even surplus.
+
+\section{The obstruction with two signs}\label{sec:binary}
+
+On uniform signs take \(P(x,y)=1+txy\) with \(0<t<1\).
+The \(j\)-step endpoint correlation is \(t^j\). Consider a mixture
+of two-bridge laws on a cycle \(Z\) of length \(2s\), and let \(p_Z(v)\)
+be the probability that the cut includes \(v\). The labels on the
+neighbours of \(v\) in \(Z\) have correlation
+\begin{equation}\label{eq:sign}
+ t^2+q_s p_Z(v),\qquad
+ q_s=\frac{(1-t^2)^2t^{2s-2}}{1-t^{2s}} .
+\end{equation}
+Indeed off the cut the two neighbours belong to a stationary walk
+segment of length two. At a cut vertex, given the cut labels \(X,Y\),
+the two neighbours are independent with common conditional mean
+\[
+ \frac{tX+t^{s-1}Y}{1+t^sXY}
+ =tX+\frac{(1-t^2)t^{s-1}Y}{1+t^sXY}.
+\]
+The second term has mean zero conditional on \(X\), since the pair
+density is \(1+t^sXY\). Its mean square is \(q_s\).
+This proves \eqref{eq:sign} by averaging the square of the conditional
+mean.
+
+\begin{proof}[Converse in Theorem~\ref{th:binary}]
+We arrange for the central cycle to be shortest, with length \(g=2s\).
+Each \(L_i\) will have length less than \(s\) and lie in a second
+isometric cycle \(Z_i\) of length \(g+2\). Every antipodal pair on
+the central cycle will include at least one interior point of the
+three intervals.
+
+In the tetrahedron case of Section~\ref{sec:extract} give the three
+face chains the same large even length \(d\), and the other three
+length \(d+1\). The face lengths are \(g=3d\) and \(g+2\) three times,
+and the quadrilaterals have length \(4d+2\).
+Each other face is shortest through an edge of a longer chain.
+No two of the central face's branch vertices are antipodal.
+
+In the doubled case first give all original gap edges sufficiently
+large even lengths, of combined length \(b\). Give each \(L_i\)
+the same sufficiently large even length \(d>b\) and its parallel
+alternative length \(g+2-d\), where \(g=3d+b\).
+The cycle of each parallel pair is shortest through an edge of its
+long branch. All other noncentral cycles going round the ring use
+at least one alternative and have length at least
+\(g+(g+2-2d)>g+2\). Any two vertices outside the three open intervals
+can be joined on the central cycle using at most one interval and a
+total length at most \(d+b<g/2\).
+
+In both cases all cycles so far are even. Extend a two-colouring
+arbitrarily to unused original vertices and give all remaining
+original edges lengths greater than \(g+2\), respecting the colours
+and the prescribed lower bound. This preserves the shortest-through-an-edge
+properties. The last part of the proof of Lemma~\ref{lem:iso} shows
+that such cycles are isometric in any graph, without either exclusion.
+
+Write \(Z\) for the central cycle. At every interior vertex \(v\)
+of \(L_i\) the same two neighbours occur in \(Z\) and \(Z_i\).
+A single global law therefore forces
+\(q_s p_Z(v)=q_{s+1}p_{Z_i}(v)\).
+Sum over the three interiors. At least one central cut point falls
+there, whereas each outside cut has at most one point in its prescribed
+interval. This gives \(q_s\le3q_{s+1}\). For \(t=1/2\) it contradicts
+\[
+ \frac{q_{s+1}}{q_s}
+ =t^2\frac{1-t^{2s}}{1-t^{2s+2}}<1/4 .
+\]
+This argument uses just the consistency of the two-point correlations.
+Even assigning arbitrary real numbers to pairs in place of correlations
+would not restore consistency of \eqref{eq:sign}.
+\end{proof}
+
+There is a positive separation at each fixed example. If each required
+cycle marginal has total variation distance at most \(\eta\) from a
+mixture (total variation is half the \(\ell^1\) distance), its
+correlation error is at most \(2\eta\). The sum above then gives
+\(4g\eta\ge q_s-3q_{s+1}>q_s/4\).
+There is no uniform-in-\(g\) lower bound asserted by this estimate.
+The sign kernel itself satisfies \(t(H,P)\ge1\) for every pattern,
+since in the expansion all odd-degree terms vanish and the remaining
+terms are nonnegative.
+
+\begin{example}\label{ex:shortcut}
+For the paths of lengths \(1,3,3\) in the introduction, take
+\(t=1/2\). On either four-cycle the ends of the direct edge have
+correlation \(t\). In the six-cycle made from the two longer paths
+the same vertices are antipodes. If they are the cut their correlation
+is \(t^3\). Otherwise they are on opposite halves, at steps one and
+two from one cut endpoint. Conditioning on the cut and multiplying
+the two means gives, with \(X,Y\) now independent fair signs in the
+expectation,
+\[
+ \E\frac{(tX+t^2Y)(t^2X+tY)}{1+t^3XY}
+ =\frac{t^3(2-t^2-t^4)}{1-t^6}=\frac3{14}.
+\]
+The pair density cancels one denominator. Neither value nor any mixture
+reaches \(1/2\). The six-cycle is not isometric.
+\end{example}
+
+
+\section{Three pair laws can force an entropy deficit}\label{sec:tripod}
+
+The binary obstruction above concerns entire cycle marginals. We now
+prove impossibility using just pairs and the entropy bound. The
+construction uses a large-girth graph to force a tree as the image
+of a cycle. A second coordinate makes the increments over each used
+edge sum to zero, removing more entropy than the initial coordinate
+can supply.
+
+\begin{lemma}\label{lem:three}
+Let \(b_1,b_2,b_3\) be nonnegative even integers, \(b=b_1+b_2+b_3\).
+Choose an integer \(a\ge4b+2\) and put \(L=6a+b\).
+On a cycle of length \(L\) take three successive intervals of length
+\(2a\) separated by the respective gaps \(b_i\).
+For any \(K>0\) there is a strictly positive finite reversible
+kernel such that every law satisfying the edge requirements and
+giving law \(M_{2a}\) to the ends of each interval has
+\(B_{C_L}<-K\).
+\end{lemma}
+
+\begin{proof}
+Set \(p=2a+3b\), so \(3a-b/2>p\).
+Choose a sufficiently large integer \(D\) and then a finite simple
+\(D\)-regular graph \(T\) of girth greater than \(2L\).
+Specifically require
+\begin{equation}\label{eq:D}
+ \varepsilon=3(2a-1)/D,\qquad
+ (1-\varepsilon)(3a-b/2)>p .
+\end{equation}
+For completeness, on the set of words of length at most \(2L\)
+in \(D\) letters with consecutive letters different, include the empty
+word. For each letter \(s\) form an involution interchanging \(w,sw\)
+for all \(w\) of length less than \(2L\) not beginning with \(s\),
+fixing all unpaired words. Take the graph of the generated finite
+permutation group with edges given by left multiplication by these
+involutions. They are distinct, nonidentity and involutive.
+A nonempty reduced product of length at most \(2L\) moves the empty
+word, since successive letters increase its length. Thus the graph
+has the required degree and girth.
+
+\paragraph{Geometry of the projection.}
+Our state space will be \(V(T)\times\mathcal A\) with uniform measure.
+The first coordinate chooses a uniformly random neighbour independently
+of the current second coordinate. Thus for a law satisfying the
+requirements the projected labels form a closed walk in \(T\).
+Call it good if all three endpoint distances are \(2a\).
+A stationary \(2a\)-step walk in \(T\) immediately reverses an edge
+at some step with probability at most \((2a-1)/D\). Otherwise it
+is a shortest path by the girth bound. Only the endpoint laws are
+needed to conclude that the probability of a good projection is at
+least \(1-\varepsilon\).
+
+The image of a length-\(L\) walk returning to its start is a tree,
+with its internal distances also distances in \(T\). A cycle in the
+image or a shortcut would produce a cycle of length at most \(2L\).
+For a good walk let \(Y_i\) be the images of the three interval starts
+in cyclic order. Successive distances lie between \(2a-b_i\) and
+\(2a+b_i\). The minimal tree joining them is a tripod, since by the
+three tree-distance formulas each arm has length at least \(a-b/2>0\).
+The sum of the arm lengths is at least \(3a-b/2\).
+Between each two consecutive starts select one visit to the tripod
+centre. These three visits split the walk into three parts, each
+going from the centre via one \(Y_i\) back to the centre.
+
+Let \(E\) be the set of distinct edges visited, \(t=|E|\), and let
+\(E_i^\circ\) be the set used exclusively by part \(i\).
+Each arm is traversed twice or more by its own part. At most \(2b\)
+steps remain beyond these required traversals, and any arm edge visited
+also by a different part uses at least one extra step. Every visited
+tree edge occurs at least twice. We have proved
+\begin{align}
+ 3a-b/2\le t\le3a+b/2,\qquad
+ |E_i^\circ|&\ge a-b/2-2b,\nonumber\\
+ |E\setminus E_i^\circ|&\le p<t\qquad(i=1,2,3).
+ \label{eq:private}
+\end{align}
+
+\paragraph{A common set of internal states.}
+Let \(q\) tend to infinity through primes. Assign each undirected edge
+\(e\) of \(T\) a vector \(v_e=(1,t_e,\ldots,t_e^{p-1})\in\FF_q^p\)
+with all \(t_e\) distinct. For large \(q\) this is possible, and any
+at most \(p\) vectors are independent. For each good projected walk
+fix its three visits and define
+\[
+ \mathcal N=\{c\in\FF_q^E:\ \sum_{e\in E}c_ev_e=0\}.
+\]
+By \eqref{eq:private}, restriction to \(E_i^\circ\) is injective
+on \(\mathcal N\). Hence every linear functional \(\lambda\) on
+\(\mathcal N\) is a linear combination of its coordinates in
+\(E_1^\circ\), and also of those in \(E_2^\circ\). Indeed extend the
+functional from each restriction image to its whole coordinate space.
+Choose a single linear functional \(F\) on \(\FF_q^p\) giving on the
+vectors \(v_e\) the coefficients of the first combination on
+\(E_1^\circ\), of the second on \(E_2^\circ\), and zero on every
+edge used by more than one part. The specified vectors are exactly
+those in \(E\setminus E_3^\circ\) and are independent. Do this for
+a basis of \(\mathcal N^*\) for every good projected walk. The resulting
+list \(\mathcal F\) may depend on \(q\), but its length is bounded
+independently of \(q\) since \(T,L\) were fixed.
+
+By Behrend's sphere construction \cite{Beh}, there is a set
+\(A\subset\FF_q\) of size \(q^{1-o(1)}\) with no nonconstant
+three-term arithmetic progression. Here are details for this use.
+Take \(h=\lfloor\sqrt{\log q}\rfloor\),
+\(M=\lfloor(q/4)^{1/h}/3\rfloor\). Use \(h\) base-\(3M\) digits
+in \(\{0,\ldots,M-1\}\), keeping the most frequent sum of squared
+digits. There are at least \(M^h/(1+hM^2)=q^{1-o(1)}\) retained
+integers, all smaller than \(q/4\). No wrap around or carry occurs in
+the midpoint equation. A midpoint on the same Euclidean sphere as
+both ends must coincide with them.
+
+For each \(F\) choose a shift \(z_F\in\FF_q\) and put
+\[
+ \mathcal A=\{x\in\FF_q^p:F(x)+z_F\in A
+                 \text{ for all }F\in\mathcal F\}.
+\]
+Under independent uniform shifts the expected size is
+\(q^p(|A|/q)^{|\mathcal F|}\). Fix a choice giving
+\(|\mathcal A|=q^{p-o(1)}\). The same state set now works for
+every good projected walk.
+
+\paragraph{Transition and loss of entropy.}
+On crossing \(e\), resample the second coordinate uniformly on
+\((x+\FF_q v_e)\cap\mathcal A\) from the current \(x\).
+This is symmetric within each line, so the walk on
+\(V(T)\times\mathcal A\) is reversible with the uniform law \(\mu\).
+Write \(h_1=\HH(\mu)-I_1\) for its one-step conditional entropy.
+For each fixed direction the line index takes at most \(q^{p-1}\)
+values, and a uniform state conditioned on that index is uniform on
+the intersection. Hence
+\[
+   h_1\ge\log|\mathcal A|-(p-1)\log q=(1-o(1))\log q.
+\]
+No lower bound on the size of each individual intersection is used.
+
+Fix a good projected walk. Each actual internal increment is a scalar
+multiple of its vector \(v_e\), regardless of which way the edge is
+traversed. Sum the scalars over all traversals of the same edge to
+obtain \(c_e\). Returning to the starting state gives \(c\in\mathcal N\).
+Let \(x_1,x_2,x_3\) be the internal states at the three visits in order,
+numbered to start parts one, two and three. For each functional chosen
+for this walk,
+\[
+ F(x_2)-F(x_1)=\lambda(c)=F(x_3)-F(x_2).
+\]
+Indeed shared edges have coefficient zero, and the entire sum for each
+exclusive edge occurs in its own part. Adding the same shift \(z_F\)
+to the three values gives a progression in \(A\). Thus
+\(\lambda(c)=0\) on the entire dual basis and \(c_e=0\) for every edge.
+
+After the initial internal state and all increments except the last for
+each edge are specified, the others are forced. The number of possible
+internal label sequences over this walk is at most
+\(|\mathcal A| q^{L-t}\). Over any other projected walk it is at most
+\(|\mathcal A|q^L\). The number of projections is bounded independently
+of \(q\). Conditioning on the projection and using the support size
+bound on entropy therefore gives, uniformly over feasible \(Q\),
+\[
+ \HH(Q)\le O_{T,L}(1)
+       +\big(p+L-(1-\varepsilon)(3a-b/2)\big)\log q .
+\]
+The cycle has \(L\) vertices and \(L\) edges, so
+\(B_{C_L}(Q)=\HH(Q)-Lh_1\). By \eqref{eq:D} its upper bound
+tends to minus infinity.
+
+Finally choose a finite example with a strict margin beyond the desired
+loss. Replace its density \(P\) by \((1-\theta)P+\theta J\) for a
+sufficiently small \(\theta>0\), where \(J=1\).
+Otherwise feasible laws with surplus at least \(-K\) for a sequence
+\(\theta\downarrow0\) would have a convergent subsequence on the fixed
+finite space, giving such a law for the original kernel by continuity
+of the constraints and finite entropy. This proves the lemma.
+\end{proof}
+
+\subsection{Passing to one fixed subdivision}
+
+\begin{proof}[Converse and last assertion of Theorem~\ref{th:class}]
+Start with Section~\ref{sec:extract}. In the selected cycle first
+replace every original gap edge by an even length meeting the prescribed
+lower bound. Choose \(a\ge4b+2\) large enough to give each \(L_i\)
+length \(2a\), using even lengths on all its original edges and meeting
+the same lower bound. Take a strictly positive kernel from
+Lemma~\ref{lem:three} with surplus less than \(-2\) on this cycle.
+Only now replace each remaining original edge by a common sufficiently
+large even length \(N>L\), also meeting the minimum. The result \(H\)
+is bipartite, the three pairs remain marked, and their distances are
+\(2a\) since no new external path can shorten them.
+
+For any feasible law first read the cycle labels and any original
+vertices outside it. The relative entropy is at least the cycle cost
+by projection. Read the interiors of the remaining paths successively.
+For each one, with labels \(X,Y\) on the endpoints already known,
+the expected conditional cost of the interior is at least
+\[
+ N I_1-\E_Q\log P^N(X,Y).
+\]
+Indeed compare its conditional law given everything read so far to
+the walk bridge given \(X,Y\). The relative entropy of this comparison
+is nonnegative, the bridge density relative to independent interior
+labels is the path product divided by \(P^N(X,Y)\), and each edge
+has expected log weight \(I_1\). This comparison imposes no law on
+the endpoints. If there are \(r\) external paths, then
+\[
+ B_H(Q)\le-2+r\|\log P^N\|_\infty .
+\]
+A strictly positive finite transition mixes uniformly, for instance
+by splitting off a positive multiple of the stationary reset.
+Choose one \(N\) making the right side at most \(-1\).
+
+This fixes \(H\). For the \(k\)-fold tensor product kernel every
+coordinate projection of a feasible law meets the same prescriptions.
+The one-step information is multiplied by \(k\), and relative entropy
+against the product reference dominates the sum of coordinate relative
+entropies by subadditivity of Shannon entropy. Thus \(B_H\le-k\).
+Choose \(k>K\).
+
+For feasibility without a budget take a tripod with three arms of
+length \(a\). Map the three intervals successively onto the three
+leaf-to-leaf paths of length \(2a\). Each even gap can be filled by
+backtracking at the common leaf. Every original vertex on the cycle
+has the colour of the leaves, because the individual replacement
+lengths were even. Map unused original vertices to one leaf. The two
+ends of each remaining path now lie at even distance at most \(2a<N\).
+Map that path to the connecting walk, inserting backtracks as needed.
+Pull back the stationary tree walk from the tripod. Each adjacent pair
+has law \(M_1\), and each designated pair has law \(M_{2a}\).
+This works for every reversible \(P\) and proves the claimed feasibility
+for the edge and three designated pair requirements.
+\end{proof}
+
+
+\section{The minimum cost near the constant kernel}\label{sec:local}
+
+The two classifications can agree universally while giving different
+answers for one fixed pattern and chain. To see this, we calculate
+the minimum cost of the pair constraints near independence.
+Small-correlation expansions with prescribed spin correlations
+appear in \cite[\S2]{SM}. For related uses of girth in the Gaussian
+and discrete settings see \cite[Theorem 1.8]{CS} and
+\cite[Proposition VI.7 and (9)]{CRS}. Here we impose entire pair
+distributions and allow the size of the finite state space and its atom
+masses to vary.
+
+Let \(H\) be a finite simple graph whose shortest cycle has even
+length \(g=2s\), with
+\(N_g\) shortest cycles counted as edge sets. Take any set
+\(\mathcal D\) of unordered pairs of distinct vertices at finite
+distance that includes all edges. Let \(d_a,r_a\) be the distance and
+number of shortest paths for pair \(a\).
+Use a finite reversible kernel as in Section~\ref{sec:main} and set
+\[
+ J=1,\quad U=P-J,\quad b=\max_{x,y}|U(x,y)|,\quad
+ E=\Tr U^{2s}=\|U^s\|_{L^2(\mu^2)}^2.
+\]
+Since \(UJ=JU=0\), \(M_j=(1+U^j)\mu^2\) in density notation and
+\(E=t(C_g,P)-1\). All powers here are by composition.
+
+\begin{theorem}\label{th:local}
+For \(b\) sufficiently small depending only on \(H\), the requirements
+\(Q_v=\mu\) and \(Q_a=M_{d_a}\) for \(a\in\mathcal D\) are feasible.
+Over laws satisfying them,
+\begin{equation}\label{eq:local}
+ \min_Q\big(-B_H(Q)\big)=
+ \left(-N_g+\frac12\sum_{\substack{a\in\mathcal D\\d_a=s}}
+        (r_a-1)^2\right)E + O_H(bE).
+\end{equation}
+For bipartite \(H\) without a \(K_4\) minor and \(\mathcal D\) the
+union of edges and marked pairs, the coefficient is strictly negative.
+\end{theorem}
+
+\begin{proof}
+All integrals of functions of vertex labels below are against the
+corresponding independent product of \(\mu\) unless indicated.
+For \(b=0\) independence suffices. Otherwise assume \(0<b<1/2\).
+The operator norm and the Hilbert--Schmidt norm of \(U\) are at most
+\(b\), so \(0<E\le b^g\). Write
+\[
+   W=\prod_{xy\in E(H)}(1+U(X_x,X_y)),\qquad
+   Z=\int W,\qquad \rho=W/Z .
+\]
+
+\paragraph{Terms containing a cycle.}
+If a simple graph \(F\) of \(l\) edges contains a chordless cycle of
+length \(h\ge g\), then
+\begin{equation}\label{eq:chordless}
+                |t(F,U)|\le b^{l-g}E .
+\end{equation}
+Fixing all outside variables leaves multiplication operators at the
+cycle vertices, times the outside factors. Their combined bound is
+\(b^{l-h}\). Schatten H\"older applied to the cycle trace gives the
+remaining bound \(\|U\|_{\mathcal S_h}^h\le b^{h-g}E\), where
+\(\mathcal S_h\) denotes the Schatten \(h\)-norm class.
+In the edge-subset expansion of \(W\), leaves integrate to zero,
+and the first nonempty terms surviving full integration are the
+\(g\)-cycles. Therefore
+\begin{equation}\label{eq:logcycle}
+       Z=1+N_g E+O_H(bE),\qquad
+       \log Z=N_g E+O_H(bE).
+\end{equation}
+
+For a subset \(F\) of \(l\) edges containing a cycle, integrate its
+\(U\)-product except for one vertex or two vertices, obtaining \(A_F\).
+Then
+\begin{equation}\label{eq:partial}
+                     \|A_F\|_2\le b^{l-s}\sqrt E .
+\end{equation}
+If there is no edge between the retained vertices, or there is only
+one such vertex, the squared norm glues two copies on the retained
+vertices. The result is simple and a shortest cycle from the first
+copy acquires no chord. Apply \eqref{eq:chordless} with \(2l\)
+edges. If there is an edge on the two retained vertices, first remove
+its factor, of absolute value at most \(b\). When a cycle remains
+the argument just given applies. If a forest remains, any nonzero
+term must be a path between the retained vertices apart from isolates,
+since an integrated leaf gives zero. Its length is \(l-1\ge g-1\).
+For \(j\ge s\), the spectral theorem gives
+\begin{equation}\label{eq:path2}
+        \|U^j\|_{L^2(\mu^2)}\le b^{j-s}\sqrt E .
+\end{equation}
+This proves \eqref{eq:partial} in all cases.
+
+\paragraph{The pair discrepancy.}
+Write \(\rho_x,\rho_a\) for the one- and two-coordinate marginal
+densities of \(\rho\). A nonempty forest surviving with two retained
+vertices must again be a path between them. For \(d_a<s\) the shortest
+path is unique, and every other path has length at least \(g-d_a>s\),
+since two different paths contain a cycle in their union.
+At \(d_a=s\) there are \(r_a\) shortest terms, and for \(d_a>s\)
+all paths are covered by \eqref{eq:path2} with \(j>s\).
+Together with \eqref{eq:partial} this gives
+\begin{align*}
+ \|\rho_x-1\|_2&=O_H(b^s\sqrt E),\\
+ \|\rho_a-1-U^{d_a}-\one_{\{d_a=s\}}(r_a-1)U^s\|_2
+       &=O_H(b\sqrt E).
+\end{align*}
+Indeed normalization costs \(O_H(E)\) uniformly, and
+\(\sqrt E\le b^s\). Bounding each term by \(b^l\) also gives uniform
+bounds \(O_H(b^g)\) for the vertex errors and \(O_H(b^s)\) for
+\(\rho_a-1-U^{d_a}\).
+
+Put \(h_x=\rho_x-1\), \(h_a=\rho_a-1-U^{d_a}-h_x-h_y\) for \(a=xy\),
+and \(R=\sum_x h_x+\sum_{a\in\mathcal D}h_a\), with all functions
+lifted to the full label space. The vertex terms are centred and
+each pair term integrates to zero in either coordinate, so all these
+terms are pairwise orthogonal. It follows that
+\[
+ \int R=0,\qquad \|R\|_\infty=O_H(b^s),\qquad
+ V:=\int R^2=E\sum_{a\in\mathcal D:\ d_a=s}(r_a-1)^2+O_H(bE).
+\]
+Since \(\rho=1+O_H(b)\) uniformly, \(\rho-R\) is a positive probability
+density for small \(b\). Its vertex and pair marginals are exactly
+the required ones, by integrating out the other coordinates.
+
+\paragraph{Optimality to first order.}
+The edge requirements give for every feasible law
+\[
+   -B_H(Q)=D(Q\Vert\rho\mu^n)-\log Z .
+\]
+Using \(\rho-R\) gives \(D((\rho-R)\mu^n\Vert\rho\mu^n)
+=V/2+O_H(bV)\), by expanding \((1-z)\log(1-z)\) at \(z=R/\rho\)
+and using \(\int R=0\).
+For the lower bound, all feasible laws have
+\(\int R\,dQ=\int R\rho-V\) by the constraints. Compare with the
+density proportional to \(e^{-R}\rho\). Then
+\[
+ D(Q\Vert\rho\mu^n)
+ \ge-\int R\,dQ-\log\int e^{-R}\rho
+ \ge V/2-O_H(bV),
+\]
+by \(\log x\le x-1\), the second-order expansion of the exponential
+and the uniform bounds on \(R,\rho\). Together with \eqref{eq:logcycle}
+this proves \eqref{eq:local}, even if \(E/b^g\) tends to zero.
+
+\paragraph{Why the coefficient has a sign for marked pairs.}
+Assume \(H\) has no \(K_4\) minor and use the stated set of pairs.
+Two distinct shortest paths of length \(s\) between given terminals
+cannot share an interior vertex. Otherwise they contain a shorter
+cycle between a divergence and a reunion. Thus the pair supplies
+\(\binom{r_a}2\) different shortest cycles.
+
+We show these cycles cannot be counted by two different marked pairs.
+First, for a nonadjacent marked pair \(x,y\) on a cycle \(Z_0\)
+there is a path between them with no interior vertex on \(Z_0\).
+Take three internally disjoint paths. If each meets \(Z_0\) again
+before reaching \(y\), two first return points lie on the same open
+\(xy\)-arc, say in order \(x,u,v,y\). The path first reaching \(v\)
+gives a chord path from \(x\) to \(v\). The other path goes from
+\(u\) to \(y\) avoiding \(x,v\). Among its consecutive visits to
+\(Z_0\) there is a passage from the open \(xv\)-arc containing \(u\)
+to the opposite open arc. This and the first chord path have disjoint
+interiors off the cycle, with alternating ends. They would give a
+subdivision of \(K_4\), a contradiction.
+
+Two distinct antipodal pairs on a shortest cycle have alternating
+ends. Apply the preceding assertion to both. If their outside paths
+are internally disjoint, they give the same forbidden subdivision.
+Otherwise a component off the cycle touches at least three of its
+vertices, again giving a \(K_4\) minor by contraction.
+Therefore, with sums over \(a\in\mathcal D\) at distance \(s\),
+\[
+ N_g-\frac12\sum_a(r_a-1)^2
+ =\left(N_g-\sum_a\binom{r_a}{2}\right)
+    +\frac12\sum_a(r_a-1)>0 .
+\]
+The parenthesis is nonnegative, and if the last sum vanishes the
+parenthesis equals \(N_g>0\). This proves the sign.
+\end{proof}
+
+\begin{example}\label{ex:ring}
+Split a ten-cycle into arcs of lengths \(3,3,3,1\) and add a path
+of length nine across each length-three arc. The graph is bipartite
+and has no \(K_4\) minor, being built by parallel duplication and
+subdivision of cycle edges. The central cycle is the only shortest
+cycle. The only nonadjacent marked pairs are the ends of the doubled
+arcs. Indeed the two remaining corners separate each diagonal pair,
+and internal vertices have degree two. Thus the coefficient in
+\eqref{eq:local} is \(-1\). For the binary chain of
+Section~\ref{sec:binary}, \(E=t^{10}\), so for small \(t>0\) all the
+pair laws are feasible with positive surplus.
+
+Yet no law has the required mixtures on all isometric cycles of
+length ten or twelve. Each doubled arc gives a twelve-cycle shortest
+through an edge of its longer path and hence isometric. The positions
+outside the three open short arcs on the central cycle are
+\(0,3,6,9\), with no antipodal pair. The proof using
+\eqref{eq:sign} applies since \(q_{s+1}/q_s<t^2<1/3\)
+for these small \(t\). Thus even at a single kernel the two kinds
+of prescription can behave differently.
+\end{example}
+
+\section*{Limits and origin of the argument}
+
+The positive construction, the finite-field obstruction, the test
+on isometric cycles and the local expansion were obtained during the original AI research.
+Its internal checks also supplied the spanning-tree argument for
+the basis and the nonvacuity check using a tripod. In preparing this
+version we use the three-interval proof for both excluded minors.
+It avoids a general classification of all possible prescriptions
+on a cycle. The two subdivisions used for the two obstructions can
+differ. The binary test classifies graphs by a property of \emph{all}
+bipartite subdivisions. For a single graph and kernel the requirements
+can differ. In particular there is no conclusion here that a
+\(\Del\) minor alone obstructs ordinary Sidorenko inequalities.
+
+\begin{thebibliography}{99}
+
+\bibitem{Beh}
+F. A. Behrend, \emph{On sets of integers which contain no three terms
+in arithmetical progression}, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/}{Article}.
+
+\bibitem{CKLL}
+D. Conlon, J. H. Kim, C. Lee and J. Lee,
+\emph{Some advances on Sidorenko's conjecture},
+\href{https://arxiv.org/abs/1510.06533v2}{arXiv:1510.06533v2}
+(2018), Theorem 1.2 and \S2.
+
+\bibitem{vdH}
+H. van der Holst, \emph{Graphs whose positive semi-definite matrices
+have nullity at most two}, Linear Algebra Appl. \textbf{375} (2003),
+1--11. \href{https://aimath.org/WWN/matrixspectrum/vdH03.pdf}{Journal text},
+Theorems 2.1--2.2.
+
+\bibitem{LX}
+R. Li and C. Xu, \emph{Counterexamples to the KNRS conjecture from
+subdivisions of \(K_4\)}, \href{https://hexagonmath.org/2612.01621v1}{Hexagon
+2612.01621v1} (2026), Theorem D, p.~5.
+
+\bibitem{NR}
+N. S. Narayanaswamy and G. Ramakrishna,
+\emph{Characterization of minimum cycle basis in weighted partial
+2-trees}, \href{https://arxiv.org/abs/1302.5889v1}{arXiv:1302.5889v1}
+(2013), Theorem 1.2 and \S2.
+
+\bibitem{Sz1}
+B. Szegedy, \emph{An information theoretic approach to Sidorenko's
+conjecture}, \href{https://arxiv.org/abs/1406.6738v3}{arXiv:1406.6738v3}
+(2015), \S\S2--3.
+
+\bibitem{Sz2}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858}
+(2015), pp.~14--15 and 23.
+
+\bibitem{Tru}
+K. Truemper, \emph{Matroid Decomposition}, revised ed., Leibniz
+Company, 1998. \href{https://ftp.gwdg.de/pub/misc/EMIS/monographs/md/matroiddecompositionbook.pdf}{Electronic text},
+Theorem 4.2.11, p.~94.
+
+
+\bibitem{CS}
+P. Csikv\'ari and B. Szegedy,
+\emph{On Sidorenko's conjecture for determinants and Gaussian Markov
+random fields}, \href{https://arxiv.org/abs/1801.08425v8}{arXiv:1801.08425v8}
+(2021), Theorem 1.8.
+
+\bibitem{CRS}
+P. Csikv\'ari, N. Ruozzi and S. Shams,
+\emph{Markov random fields, homomorphism counting, and Sidorenko's
+conjecture}, IEEE Trans. Inform. Theory \textbf{68} (2022),
+6052--6062. \href{https://real.mtak.hu/162333/1/Markov_random_fields_Sidorenko.pdf}{Author manuscript},
+Proposition VI.7.
+
+\bibitem{SM}
+V. Sessak and R. Monasson, \emph{Small-correlation expansions for
+the inverse Ising problem}, \href{https://arxiv.org/abs/0811.3574}{arXiv:0811.3574}
+(2008), \S2.
+
+\end{thebibliography}
+\end{document}

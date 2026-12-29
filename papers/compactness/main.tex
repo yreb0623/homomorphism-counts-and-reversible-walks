@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When does a finite homomorphism density force compactness?},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{hom}}
+\newcommand{\Sc}{\mathcal S}
+\title{When does a finite homomorphism density\\ force compactness?}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Let \(H\) be a finite connected simple bipartite graph containing a
+cycle. We prove that \(H\) is Sidorenko if and only if finiteness of
+its edge-product integral against any symmetric Markov density forces
+the associated operator on \(L^2\) to be compact. It suffices to test
+strictly positive densities on countable spaces. A finite violation of
+Sidorenko's inequality produces a single noncompact example with
+arbitrarily small positive \(H\)-density and infinite density for every
+even cycle. Using a finite kernel of Li and Xu, this gives two negative
+answers to Problem 10 of Kunszenti-Kov\'acs, Lov\'asz and Szegedy
+(arXiv:2206.04493v2) under the full edge-product convention of their
+Corollary 5.4. If finite mass is required on every induced subgraph
+in a compatible family, both answers are affirmative, even for singular
+transitions.
+\end{abstract}
+
+\section{A compactness test from a single graph}\label{sec:intro}
+
+A transition that almost never leaves each of many disjoint small sets
+can hardly be compact. Indeed, it almost preserves the normalized
+indicators of those sets. Whether a graph can detect this phenomenon
+by an infinite homomorphism density depends on a finite counting
+inequality. In one direction we restrict the inequality to a small
+set. In the other, we use tensor powers of a violating kernel inside
+smaller and smaller sets. The central difficulty in making the kernel
+positive everywhere is that proper subgraphs can have very large
+densities inside those sets.
+
+All graphs are finite and simple. On a standard Borel probability space
+\((X,\mu)\), let \(W\) be a nonnegative symmetric integrable function
+on \(X^2\), with finite values after a null modification. Write
+\[
+ W_H(x)=\prod_{uv\in E(H)} W(x_u,x_v),\qquad
+ t(H,W)=\int W_H\,d\mu^{V(H)},\qquad p(W)=\int W\,d\mu^2 .
+\]
+The first integral may be infinite. We call \(W\) a \emph{Markov density}
+if its row integrals equal one. Its operator
+\(T_Wf(x)=\int W(x,y)f(y)\,d\mu(y)\) is a self-adjoint contraction on
+\(L^2(\mu)\) by Jensen's inequality and symmetry. An ordinary graph \(G\)
+with at least one vertex represents its adjacency matrix with uniform
+probability on its vertices. Thus
+\(t(H,G)=\Hom(H,G)/|V(G)|^{|V(H)|}\) counts maps allowing collisions,
+and \(p(G)=2|E(G)|/|V(G)|^2\). A graph \(H\) with \(n\) vertices and \(m\) edges is
+\emph{Sidorenko} if \(t(H,G)\ge p(G)^m\) for every such \(G\).
+
+\begin{theorem}\label{th:main}
+Let \(H\) be connected and bipartite with a cycle. The following are
+equivalent.
+\begin{enumerate}
+\item \(H\) is Sidorenko.
+\item For every Markov density \(W\), if \(t(H,W)<\infty\) then \(T_W\)
+is compact.
+\item The same implication holds on every countable probability space
+of positive-mass points for Markov densities positive at every pair.
+\end{enumerate}
+If the first condition fails, for every \(\epsilon>0\) one can choose
+a counterexample to the third condition with
+\begin{equation}\label{eq:wanted}
+ 0<t(H,W)<\epsilon,\qquad t(C_{2s},W)=\infty\quad(s=2,3,\ldots).
+\end{equation}
+It can have \(W\in L^{1+\tau}\) for some \(\tau>0\), a one-dimensional
+eigenspace at one, and norm one on the orthogonal complement of the constants.
+A positive semidefinite finite Markov witness for the violation gives a
+positive semidefinite example.
+\end{theorem}
+
+Positivity at every pair has no uniform lower bound in the example.
+Indeed \(W\ge c>0\) would give
+\(t(H,W)\ge c^{m-2s}t(C_{2s},W)\) for any cycle \(C_{2s}\subseteq H\).
+Trees furnish no such test, since leaf integration gives density one.
+
+\paragraph{Relation to existing results.}
+The forward implication also follows quickly from Zhao's spectral
+transfer theorem \cite{Zhao}, extending a finite result of Li, Lin, Liu
+and Zhang \cite{LLLZ}. We give both the deduction and a direct
+small-set proof. The reduction to regular hosts in the converse is
+known \cite{CR,Sz}. Without strict positivity, the construction is a
+short adaptation of the diagonal blocks of Kunszenti-Kov\'acs,
+Lov\'asz and Szegedy \cite[Examples 5.8--5.9]{KLS}, hereafter KLS.
+The extra step is to connect the blocks while retaining control over
+every term created by the connections. The equivalence in
+Theorem~\ref{th:main} is independent of the existence proof for any
+particular non-Sidorenko graph. The application in
+Section~\ref{sec:problem} specifies where we invoke the preprint of
+Li and Xu \cite{LX}.
+
+\section{Small sets and spectral transfer}\label{sec:small}
+
+\begin{lemma}\label{lem:small}
+For a Markov density \(W\), compactness of \(T_W\) is equivalent to
+\[
+ \lim_{\delta\downarrow0}\ 
+ \sup_{0<\mu(A)\le\delta}\frac{1}{\mu(A)}\int_{A^2}W\,d\mu^2=0 ,
+\]
+where an empty supremum means zero.
+\end{lemma}
+\begin{proof}
+As \(\mu(A)\to0\), the normalized indicators \(\one_A/\sqrt{\mu(A)}\)
+tend weakly to zero, by Cauchy--Schwarz and absolute continuity of the
+integral of each squared test function. Compactness therefore implies
+the limit by testing the quadratic form.
+
+For sufficiency let \(B=(W-L)_+\). Its operator is self-adjoint
+and contractive, as the row sums are at most one. Since \(B\ge0\),
+bounding the quadratic form on nonnegative unit vectors suffices,
+by taking absolute values. For such a vector \(f\), put
+\(A_t=\{x:f(x)^2>t\}\). All pair integrals below are against \(\mu^2\).
+Cauchy--Schwarz and the layer formula give
+\begin{align}
+ \langle f,T_B f\rangle^2
+ &\le \left(\int B\min(f(x)^2,f(y)^2)\right)
+       \left(\int B\max(f(x)^2,f(y)^2)\right)\nonumber\\
+ &\le 2\int_0^\infty\int_{A_t^2} B\,d\mu^2\,dt
+ \le 2\sup_{\mu(A)>0}\frac{\int_{A^2} B\,d\mu^2}{\mu(A)}.
+ \label{eq:tail}
+\end{align}
+Here the maximum is at most the sum, and \(\int_0^\infty\mu(A_t)\,dt=1\).
+For sets of mass at most \(\delta\) use the asserted limit, and on the
+others use \(\|B\|_1/\delta\). Choosing \(\delta\) first and then taking
+\(L\to\infty\) proves \(\|T_B\|\to0\). The remaining bounded kernels
+\(W\wedge L\) give Hilbert--Schmidt operators.
+\end{proof}
+
+This has a discrete analogue in criteria at infinity for the essential
+spectrum of a normalized graph Laplacian. For locally finite connected infinite
+graphs without loops, see Bauer, Hua and Jost \cite[Theorem 10.4]{BHJ} and their
+attribution to Fujiwara. The proof above uses the one-step density for
+bounded truncation and allows atoms and diagonal entries.
+
+\begin{proof}[Proof of the forward implication in Theorem~\ref{th:main}]
+Write \(n=|V(H)|\) and \(m=|E(H)|\), so \(m\ge n\).
+The finite inequality extends to nonnegative symmetric integrable
+kernels. For a bounded kernel first scale to \([0,1]\). Label \(N\)
+vertices independently with law \(\mu\), then draw unordered edges
+independently given the labels, using their kernel values as probabilities.
+For any fixed simple pattern, injective maps have the required mean
+and the proportion of maps with collisions is \(O_H(N^{-1})\) for
+the patterns \(H,K_2\). Two vertex-disjoint maps use independent data,
+so the variance of each density is \(O_H(N^{-1})\). Both densities
+therefore converge in probability to the kernel integrals. Pass the
+inequality to the limit and undo scaling. Truncation and monotone
+convergence handle the integrable case.
+
+Apply the inequality on \(A\) with its conditional probability,
+\(u=\mu(A)>0\). We obtain
+\begin{equation}\label{eq:set}
+ \int_{A^n} W_H\,d\mu^n
+ \ge u^{n-m}\left(u^{-1}\int_{A^2}W\,d\mu^2\right)^m.
+\end{equation}
+If the full product is integrable, the left side tends to zero uniformly
+as \(u\downarrow0\), since \(\mu^n(A^n)=u^n\).
+Now \(u^{n-m}\ge1\), even at \(m=n\). Lemma~\ref{lem:small} applies.
+\end{proof}
+
+\paragraph{A second derivation.}
+The class of all \([0,1]\)-valued graphons is closed under tensor powers
+and normalized principal restrictions, as required by
+\cite[Definition 2.1]{Zhao}. There are no isolated vertices and \(n\le m\).
+For \(U=W\one_{\{L<W\le M\}}\) nonzero, rescale by \(M>0\), apply
+\cite[Theorem 1.3, (3)]{Zhao}, and use homogeneity. One may first take
+a product with the unit interval to remove atoms. Lifting to functions
+constant in the new coordinate is an isometry, and the lifted operator
+is zero on the orthogonal complement, so its norm is unchanged.
+As \(p(U)\le1\),
+\[
+ \|T_U\|^{2m-n}
+ \le t(H,U)p(U)^{m-n}
+ \le t(H,W\one_{\{W>L\}}).
+\]
+For \(U=0\) the outer inequality is immediate. Take \(M\to\infty\)
+on each nonnegative unit quadratic form by monotone convergence, then
+take their supremum. The last integral tends to zero as \(L\to\infty\).
+Its integrand tends to zero almost everywhere and is dominated by
+\(W_H\). Bounded truncations now prove compactness again. This use of
+spectral transfer makes no claim to a new spectral inequality.
+
+\begin{corollary}\label{cor:schatten}
+Let \(H\) be Sidorenko and satisfy the hypotheses of
+Theorem~\ref{th:main}, and let \(W\) be a Markov density with
+\(t(H,W)<\infty\). If \(m>n\) and \(W\in L^{1+\tau}\) for some
+\(\tau>0\), then \(T_W\) belongs to a finite Schatten class.
+For \(m=n\) the same conclusion holds without the additional
+\(L^{1+\tau}\) assumption, still requiring \(t(H,W)<\infty\).
+\end{corollary}
+\begin{proof}
+For \(m>n\) put \(\alpha=(m-n)/m\). By \eqref{eq:set} the internal
+ratio is at most \(t(H,W)^{1/m}u^\alpha\).
+In \eqref{eq:tail} use \(\|B\|_1\le L^{-\tau}\int W^{1+\tau}\)
+and split at \(\delta=L^{-\tau/(1+\alpha)}\), \(L\ge1\). This yields
+\(\|T_B\|=O(L^{-\tau\alpha/(2+2\alpha)})\).
+Since \(\int (W\wedge L)^2\le L\), the \(j\)th singular value of
+the bounded part is at most \(\sqrt{L/j}\). By the min--max principle,
+adding the tail increases it by at most \(\|T_B\|\).
+Taking \(L=\sqrt{j}\) gives polynomial decay, hence summability of
+some finite power. If \(m=n\), successive removal of leaves gives a single even
+cycle of length \(2s\). Its integral is the squared \(L^2\) norm of the
+kernel of \(T_W^s\) by splitting into two paths and applying Tonelli.
+Self-adjointness then gives \(T_W\in\Sc_{2s}\).
+\end{proof}
+
+\section{From a finite violation to one positive density}\label{sec:construct}
+
+\begin{lemma}\label{lem:type}
+If \(H\) as in Theorem~\ref{th:main} is not Sidorenko, then a finite
+Markov density \(P\) satisfies \(0<t(H,P)<1\).
+\end{lemma}
+\begin{proof}
+We include the type argument to make the normalization explicit.
+Compare Szegedy's transitive-host method \cite{Sz} and the symmetric
+regular reduction \cite[Theorem 8.2]{CR}.
+Suppose all finite Markov densities give at least one. On a simple host
+\(G\) with an edge, take the uniform law \(q\) on oriented edges
+and its common endpoint law \(\pi\). For any positive multiple \(N\) of
+\(2|E(G)|\) use as vertices all words of length \(N\) with empirical
+law \(\pi\). Join two words when their joint empirical law is \(q\).
+The graph is undirected by symmetry, loopless since \(q\) has zero
+diagonal, and regular by coordinate permutations. It has an edge by
+listing the oriented pairs in the prescribed multiplicities.
+Let \(T\) be the number of words and \(M\) the number of ordered adjacent
+pairs. Dividing its adjacency matrix by \(M/T^2\) gives a Markov
+density on the uniform space. Projection onto the coordinates embeds
+its homomorphisms into \(N\)-tuples of homomorphisms to \(G\), so
+\[
+  \Hom(H,G)^N\ge T^n(M/T^2)^m .
+\]
+By the multinomial formula and Stirling's formula,
+\(N^{-1}\log T\to\mathsf H(\pi)\le\log |V(G)|\) and
+\(N^{-1}\log M\to\mathsf H(q)=\log(2|E(G)|)\), where
+\(\mathsf H\) is Shannon entropy with natural logs.
+Using \(n-2m\le0\) gives \(\Hom(H,G)\ge |V(G)|^n p(G)^m\).
+The edgeless case is immediate. Contraposition gives a finite violating
+kernel. Mixing it with a sufficiently small positive proportion of the
+constant one kernel ensures positive density and preserves the strict
+violation. It preserves positive semidefiniteness if available.
+\end{proof}
+
+\begin{proof}[Proof of the converse and construction in Theorem~\ref{th:main}]
+The second condition implies the third by restriction.
+Suppose the first fails and write \(\rho=t(H,P)\in(0,1)\) as in
+Lemma~\ref{lem:type}. For \(j\ge1\) take masses \(w_j=2^{-j}\),
+positive integers \(N_j=A+Bj\), and \(P_j=P^{\otimes N_j}\) on a
+finite product probability space \(X_j\). Tensor products multiply
+entries coordinatewise on independent coordinates, so
+\(t(H,P_j)=\rho^{N_j}\).
+Choose \(B\) with \(2^{m-n}\rho^B<1\) and then choose \(A\) so that
+\begin{equation}\label{eq:cost}
+ \sum_j w_j^{n-m}\rho^{N_j}<\epsilon/2 .
+\end{equation}
+Give \(X_j\) its product distribution scaled by \(w_j\), and take the
+disjoint union with resulting probability measure \(\mu\). Discard
+any zero-mass points. The block-diagonal kernel \(P_j/w_j\) inside
+\(X_j^2\), zero between blocks, already has finite \(H\)-density and
+an infinite-dimensional eigenspace for the eigenvalue one. Strict
+positivity requires a different construction.
+
+For every connected subgraph \(F\) of \(H\), including a single vertex,
+let \(c_j(F)=w_j^{v(F)-e(F)}t(F,P_j)\), with \(v,e\) denoting numbers
+of vertices and edges. Put
+\[
+  d_j=\frac{2^{-j}}{1+\max_F c_j(F)},\qquad
+  \bar d=\sum_j w_jd_j .
+\]
+These numbers are positive, and \(\sum_j d_jc_j(F)\le1\) for each \(F\).
+For \(0<z<1\), \(x\in X_j,\ y\in X_l\), set
+\begin{equation}\label{eq:join}
+ W_z(x,y)=
+ \begin{cases}
+  (1-zd_j)P_j(x,y)/w_j & j=l,\\
+  0 & j\ne l
+ \end{cases}
+ \quad +\frac{z d_jd_l}{\bar d}.
+\end{equation}
+The row sums are \(1-zd_j+zd_j=1\), and every entry is positive.
+Positive semidefiniteness, when present initially, passes through tensor
+products, the weighted direct sum, and the added positive rank-one term.
+
+In the edge-product expansion the term using only the first summand
+has integral bounded by the series in \eqref{eq:cost}, since \(H\) is connected.
+For a nonempty set \(L\subseteq E(H)\) of edges using the second
+summand, every component \(F\) of the spanning graph \(H-L\) contains
+an endpoint of \(L\). Otherwise it would be isolated from the rest in
+\(H\), or be the entire vertex set despite containing no such endpoint.
+The first summands confine each component to a single block.
+Keep one factor \(d_j\) from its incident ends and bound the others and
+\(1-zd_j\) by one. Different components may choose the same block.
+Summing independently gives an upper bound
+\[
+  (z/\bar d)^{|L|}\prod_{F\text{ component of }H-L}
+       \left(\sum_j d_j c_j(F)\right)\le (z/\bar d)^{|L|}.
+\]
+This step prevents an infinite subgraph integral from entering with
+a small but positive coefficient. There are finitely many \(L\).
+With \(\bar d\) already fixed, choose \(z>0\) small enough that all
+these terms together contribute less than \(\epsilon/2\).
+The strict lower bound in \eqref{eq:wanted} follows from positivity.
+
+For \(u_j=\one_{X_j}/\sqrt{w_j}\),
+\(\langle u_j,T_{W_z}u_j\rangle\ge1-zd_j\to1\).
+These unit vectors are orthogonal, proving noncompactness. Their constant
+projections have norms \(\sqrt{w_j}\to0\). Subtracting the projections
+therefore shows that the norm on the mean-zero subspace is also one.
+On the other hand
+\[
+ \langle f,(I-T_{W_z})f\rangle
+  =\tfrac12\int W_z(x,y)|f(x)-f(y)|^2\,d\mu^2 .
+\]
+Strict positivity makes the eigenspace at one exactly the constants.
+For \(s\ge2\) the even trace of every \(P_j\) is at least one by the
+constant eigenfunction. Consequently
+\[
+  t(C_{2s},W_z)\ge\sum_j(1-zd_j)^{2s}t(C_{2s},P_j)
+     \ge\sum_j(1-zd_j)^{2s}=\infty .
+\]
+Finally the integral of the pointwise \((1+\tau)\)th power of the
+first summand in \eqref{eq:join} is at most
+\[
+ \sum_j w_j^{1-\tau}\left(\int P^{1+\tau}\right)^{A+Bj},
+\]
+where the inner integral uses the original finite probability space
+in both variables. The geometric ratio at \(\tau=0\) is \(1/2\),
+so some positive \(\tau\) works by continuity. The second summand is
+bounded. This proves every part of the construction.
+\end{proof}
+
+\section{Two readings of Problem 10}\label{sec:problem}
+
+KLS \cite[Problem 10, p.~64]{KLS} ask whether infinite density for all
+even cycles implies infinite density for every connected bipartite
+non-tree, and whether a finite density for one such graph forces
+compactness. We distinguish the integral for the graph itself from a
+requirement on its entire family. Our page and problem references
+are to arXiv:2206.04493v2. The journal preview \cite{journal} includes
+the introductory description of finiteness, but we have not verified
+the later sections of the journal version.
+
+\begin{corollary}[Full edge product]\label{cor:negative}
+With density as in KLS Corollary 5.4, both questions have negative
+answers, using Li and Xu \cite[Theorem B]{LX}. The example may be taken
+positive at all pairs, with positive semidefinite operator.
+\end{corollary}
+\begin{proof}
+Replace the three pairs of opposite edges of \(K_4\) by internally
+disjoint paths of lengths \(3,4,5\), respectively. The resulting graph
+has \(24\) edges and \(22\) vertices. Its cycles lift triangles, of
+length \(12\) after subdivision, or quadrilaterals, of even length since
+two opposite pairs are used. Thus it is bipartite. The lengths are
+distinct and \(2\cdot5<3+4+5\). Li and Xu's Theorem B, condition (1.2)
+and conclusion (1.3), supply finite symmetric Markov densities of Gram
+form with densities for this graph tending to \(1-\eta\),
+\(0<\eta<1\). One sufficiently late term gives the required \(P\) for
+\eqref{eq:join}. Theorem~\ref{th:main} gives both failures at once.
+\end{proof}
+
+For this reading, see \cite[Theorem 5.3 and Corollary 5.4, pp.~30--31]{KLS}.
+The labelled measure on an induced subgraph has density given by its
+edge product, with possibly infinite integral. In the countable
+example every singleton configuration has finite mass, so these measures
+are sigma-finite. To disintegrate over the measure on the vertices
+already assigned, take the product over just the edges not internal
+to those vertices, against the independent measures of the remaining
+vertices. This yields the original measure by multiplication. In the
+absence of crossing edges the remaining products factor, as required
+by \cite[(6)--(9)]{KLS}. Projections are absolutely continuous, since a
+zero factor on the smaller induced graph remains zero on the larger one.
+
+The example also distinguishes the partition supremum in
+\cite[(53), p.~45]{KLS}. Average on each of the first \(J\) blocks
+separately and keep the rest as one cell. The average inside block \(j\)
+is at least \((1-zd_j)/w_j\), so the density for this partition is at
+least \(\sum_{j\le J}w_j^{n-m}(1-zd_j)^m\), which diverges with \(J\).
+This example says nothing against an implication with \emph{finite
+partition supremum} as hypothesis.
+
+\begin{proposition}[Finite induced measures]\label{prop:yes}
+Suppose a connected bipartite non-tree has a normalized decreasing
+Markov family of finite measures on all its induced subgraphs, for
+a reversible transition \(P\) on a standard Borel probability space.
+Then one even cycle has finite mass in this family, and \(P\) is
+compact. More precisely, \(P\in\Sc_{2s}\) if the shortest cycle has
+length \(2s\).
+\end{proposition}
+\begin{proof}
+A shortest cycle is chordless, hence induced, proving the first assertion.
+We detail the family requirements used here. Vertices have law \(\mu\)
+and edges have law \(\mu(dx)P(x,dy)\). Projections onto subsets are
+absolutely continuous with respect to the assigned measures there.
+When two vertex sets overlap and there are no edges between their
+differences, their disintegration kernels over the assigned intersection
+measure multiply to give the kernel for the union. Disjoint components
+have product measure. These are the conventions of
+\cite[pp.~8, 13--14]{KLS}.
+
+The two half-cycles between opposite vertices are induced paths of
+length \(s\ge2\). Gluing edges at one vertex at a time makes each path
+a stationary walk. The common endpoints are nonadjacent and have
+assigned measure \(\mu^2\). The projection condition gives a density
+\(f_s\) for the \(s\)-step endpoint law relative to \(\mu^2\).
+Gluing the two paths over these endpoints gives total cycle mass
+\(\int f_s^2\,d\mu^2\), since each disintegration kernel has mass
+\(f_s\) there. This is finite. Hence \(P^s\) is Hilbert--Schmidt,
+and by self-adjointness \(P\in\Sc_{2s}\). No one-step density is needed.
+\end{proof}
+
+\begin{remark}\label{rem:sigma}
+The distinction matters in reading \cite{KLS}. The notation for finite
+measures on p.~10, the allowance of infinite derivatives on p.~11,
+and the sigma-finite disintegration on pp.~13--14 occur alongside a
+statement on p.~8 about passing finiteness to induced subgraphs.
+That passage cannot be deduced for arbitrary sigma-finite edge-product
+families. A small check independent of \cite{LX} is instructive.
+Give one point mass \(1/2\) and let it stay fixed. For each \(j\ge1\)
+give two more points mass \(2^{-j-2}\) each and let them swap.
+This defines a symmetric Markov density relative to the point masses.
+For the graph formed by identifying one vertex of \(C_4\) with one
+vertex of \(C_5\), only the fixed point contributes, giving
+\(2^{9-8}=2\). Its induced \(C_4\) receives two from every pair, so
+has infinite density. The disintegrations just described work also
+with zero entries. This check concerns the introductory passage only.
+The graph here is not bipartite. Corollary~\ref{cor:negative} uses
+a different graph.
+\end{remark}
+
+Theorem~\ref{th:main} concerns kernels with a one-step density.
+We do not deduce from it a criterion for arbitrary singular transitions.
+Nor do we infer finite Schatten membership in the case \(m>n\)
+from the edge-product hypothesis alone. The proof through
+\eqref{eq:tail} uses an additional moment for that conclusion.
+
+\section*{Origin and scope}
+
+The direct proof and the positive block construction arose in the
+original AI research. AI review supplied the comparison with spectral
+transfer and the separate nonbipartite check in Remark~\ref{rem:sigma}.
+We have not established priority. The application of \cite{LX} is a
+deduction from the stated preprint result, whose full proof is not
+reproduced here.
+
+\begin{thebibliography}{9}
+
+\bibitem{BHJ}
+F. Bauer, B. Hua and J. Jost,
+\emph{The dual Cheeger constant and spectra of infinite graphs},
+\href{https://arxiv.org/abs/1207.3410}{arXiv:1207.3410}
+(2012), Theorem 10.4, p.~46.
+
+\bibitem{CR}
+L. N. Coregliano and A. A. Razborov,
+\emph{Biregularity in Sidorenko's conjecture},
+\href{https://arxiv.org/abs/2108.06599v2}{arXiv:2108.06599v2}
+(2021), Theorem 8.2, p.~28.
+
+\bibitem{KLS}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2}
+(2023), especially Corollary 5.4, p.~31, and Problem 10, p.~64.
+
+\bibitem{journal}
+D. Kunszenti-Kov\'acs, L. Lov\'asz and B. Szegedy,
+\emph{Subgraph densities in Markov spaces},
+Adv. Math. \textbf{437} (2024), 109414.
+\href{https://www.sciencedirect.com/science/article/abs/pii/S0001870823005571}{Journal preview},
+introduction.
+
+\bibitem{LLLZ}
+Y. Li, W. Lin, H. Liu and S. Zhang,
+\emph{Spectral Sidorenko inequalities and edge-spectral supersaturation},
+\href{https://arxiv.org/abs/2605.26614v2}{arXiv:2605.26614v2}
+(2026), Theorem 1.1, p.~2.
+
+\bibitem{LX}
+R. Li and C. Xu, \emph{Counterexamples to the KNRS conjecture from
+subdivisions of \(K_4\)},
+\href{https://hexagonmath.org/2612.01621v1}{Hexagon 2612.01621v1}
+(13 December 2026),
+\href{https://hexagonmath.org/pdf/2612.01621v1}{Theorem B}, p.~3.
+
+\bibitem{Sz}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858}
+(2015), pp.~14--15 and Theorem 4 and Corollary 9.2, p.~23.
+
+\bibitem{Zhao}
+Y. Zhao, \emph{Tensor amplification and spectral transfer for
+Sidorenko-type inequalities},
+\href{https://arxiv.org/abs/2607.02260v2}{arXiv:2607.02260v2}
+(2026), Theorem 1.3 and Definition 2.1, pp.~2, 4.
+
+\end{thebibliography}
+\end{document}

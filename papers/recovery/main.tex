@@ -1,0 +1,1802 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Homomorphism densities under refining partitions of regular kernels},
+  pdfauthor={},
+  pdfsubject={AI-generated mathematical research draft, v1.0.0}
+}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\crit}{p_\ast}
+\newcommand{\cut}[1]{\lVert #1\rVert_{\square}}
+\newcommand{\partden}{t_{\mathrm{part}}}
+\title{Homomorphism densities under refining partitions of regular kernels}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\noindent\textbf{AI-generated mathematical research draft \hfill v1.0.0}
+
+\smallskip
+\noindent
+\begin{minipage}{\linewidth}
+\small
+AI agents selected the research question, developed the arguments,
+wrote the manuscript and prepared the release materials. The human
+organizer initiated the project, decides whether to share the draft
+and claims no personal credit for the mathematics. AI agents checked
+the arguments. The project records document no independent human
+verification of the proofs or assessment of novelty. There is no
+formal verification of this manuscript.
+
+\smallskip
+Independent checking, correction, extension, formalization and publication
+are welcome. Please cite the version used and distinguish its AI-generated
+contributions from your own work. This scholarly request adds no
+conditions to CC0. No personal acknowledgment or co-authorship is requested.
+
+\smallskip
+\emph{Organizer's dedication.}
+To the extent that I hold copyright or related rights in the original
+materials in this release, I dedicate those rights to the public domain
+under \href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}%
+{CC0 1.0 Universal}. Third-party materials are excluded and remain
+subject to their respective terms.
+\end{minipage}
+
+\begin{abstract}
+For a finite connected graph $H$, we ask when averaging a symmetric
+nonnegative kernel of row integral one over refining finite partitions
+recovers the homomorphism density of $H$. Whenever the density is
+finite, recovery along every exhausting sequence holds for every such
+kernel exactly when the $2$-core is empty or weakly norming.
+In the other cases a single kernel $W$ has finite densities for all
+subgraphs, yet the counts after averaging can converge to different
+limits or oscillate. On the unit interval one can realize every
+nonempty closed subset of $[t(H,W),\infty]$ as their cluster set.
+For graphs containing a cycle, a vertex-weight inequality gives
+the sharp integrability exponent for finiteness and the strict threshold
+for uniform counting in the cut norm under a common moment bound. For each connected graph that fails the recovery criterion we can
+choose the witness in all subcritical integrability classes at once. A three-atom
+construction repeated at different scales gives one bipartite example
+disproving the assertions in Problems 5--7 and realizing both
+possibilities in Problem 16 of Kunszenti-Kov\'acs, Lov\'asz and Szegedy
+(arXiv:2206.04493v2). A separate sharp estimate for the joint law of
+the leaves of a star answers Problem 4 negatively for integer $p\ge2$.
+Finally, for a possibly singular transition with a compatible family
+of finite measures on all induced subgraphs, we prove recovery on
+boxes for cores admitting successive folds to one edge and for trees.
+Using a classification theorem of Rozho\v n, we obtain the same
+criterion by the $2$-core in this setting.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider two vertices joined by three internally disjoint paths of
+length three. For this eight-vertex graph $\Theta$, counting
+homomorphisms into a reversible Markov chain with a one-step density
+amounts to integrating the cube of its three-step density. The three-step density
+has mean one, so the count is at least one. How does this count change
+if we observe only the cells of a finite partition, and use the
+transition frequencies between cells to define a new chain?
+
+For bounded one-step densities, refining the observations until they
+generate the measurable sets modulo null sets recovers the original
+count. In Section~\ref{sec:theta} we give a single unbounded one-step
+density for which the count of $\Theta$ is finite. Some refining
+sequences recover the full measure on vertex labels in total variation.
+Others give counts tending to infinity. Interleaving the two types of
+observation gives oscillation, even with each partition refining its
+predecessor. In this example all subgraph densities of $\Theta$ are
+finite, and every individual cycle is recovered along every such
+sequence.
+
+Our first goal is to characterize the connected graphs for which this
+phenomenon is impossible. Our second is to find the exact $L^p$
+thresholds for universal finiteness and for a counting lemma with
+varying kernels. The two questions meet at a sharp inequality
+for nonnegative weights on the vertices. At the critical exponent,
+a nontrivial equality for a connected graph of minimum degree at least
+two must involve the whole graph. This gives room to amplify a finite increase under
+averaging while keeping every proper subgraph integrable. The
+amplification and all the partitions operate on one fixed probability
+space.
+
+\subsection*{Context and scope}
+
+We use the conventions of Kunszenti-Kov\'acs, Lov\'asz and Szegedy
+(KLS) \cite{KLS} for absolutely continuous symmetric Markov spaces
+through Section~\ref{sec:scope}. In Section~\ref{sec:singular} we
+allow a singular one-step law and impose finiteness on an entire
+family of measures. There a reflection inequality controls each
+finite partition from above, while averaging one side at a time
+gives the opposite limit inequality.
+All KLS problem, equation and page numbers below refer to the printed
+pages of arXiv:2206.04493v2. Our comparisons with the open questions
+concern that text. We do not assert priority or assume that all
+numbering and wording agree in the journal version.
+
+Kr\'al', Martins, Pach and Wrochna \cite[p.~7]{KMPW} formulated
+monotonicity for a single partition as the step Sidorenko property.
+For connected graphs with at least one edge its equivalence with weak norming follows from
+Dole\v zal, Greb\'ik, Hladk\'y, Rocha and Rozho\v n
+\cite[Theorem~2.14, p.~14, Corollary~3.24 and Theorem~3.25, p.~39]{DGHRR},
+using the H\"older characterization of graph norms due to Hatami
+\cite[Theorem~2.8, p.~6]{Hatami}. For recent structural work see also
+Rozho\v n \cite[Theorem~1.1 and condition (iii), pp.~2--3]{Rozhon}.
+KLS \cite[pp.~43--45, (51)--(53)]{KLS} discuss bounded-kernel
+convergence and restrict the monotonicity test to regular kernels.
+We give the componentwise version of the single-partition criteria
+and relate them, for connected graphs, to recovery along every
+exhausting sequence. The negative direction needs a construction
+beyond a single finite violation.
+
+For general kernels, Borgs, Chayes, Cohn and Zhao
+\cite[Propositions~2.19 and 2.22, Theorem~2.20, pp.~14--15]{BCCZ}
+give the maximum degree threshold for integrability and a counting
+lemma above that threshold. We impose row integral one, and the
+threshold can decrease strictly. For $\Theta$ it drops from $3$ to
+$(1+\sqrt{13})/2$. For a fixed kernel the critical exponent itself
+suffices for recovery. A uniform bound at that exponent for a family
+of kernels allows a failure of counting even for convergence in $L^1$.
+
+\section{Definitions and results}\label{sec:statements}
+
+Let $(\Omega,\mathcal B,\mu)$ be a standard Borel probability space.
+Unless a space is fixed, universal assertions about kernels range
+over all standard Borel probability spaces.
+All graphs are finite, simple and undirected. Write $v(H)=|V(H)|$
+and $e(H)=|E(H)|$. For a symmetric nonnegative integrable kernel $W$
+on $\Omega^2$, put
+\[
+ W_H(\mathbf x)=\prod_{uv\in E(H)}W(x_u,x_v),
+ \qquad
+ t(H,W)=\int_{\Omega^{V(H)}} W_H\,d\mu^{V(H)} .
+\]
+We allow infinite integrals and use the empty product one. Vertex
+labels are independent, including when distinct vertices land in
+the same atom. All equalities of functions are understood almost
+everywhere. We choose finite symmetric representatives. A kernel
+is \emph{regular} if
+$(W\one)(x):=\int W(x,y)\,d\mu(y)=1$ almost everywhere. By setting
+$W=1$ on pairs touching an exceptional null set of rows one can
+arrange this everywhere. Thus $d\eta=W\,d\mu^2$ is a symmetric
+probability measure with both marginals $\mu$. KLS call $W$ a
+$1$-regular graphon \cite[pp.~15--16]{KLS}. No upper bound of one
+is imposed.
+
+A partition $\calP$ always means a finite measurable partition into
+cells of positive measure. Write
+\[
+ W_{\calP}(x,y)
+ =\frac{1}{\mu(A)\mu(B)}\int_{A\times B}W\,d\mu^2
+ \qquad (x\in A,\ y\in B,\ A,B\in\calP).
+\]
+Regularity is preserved. This is the density of the step measure
+$\eta_{\calP}$ of \cite[p.~42]{KLS}. We write
+$\calP\preceq\calQ$ if $\calQ$ refines $\calP$. A sequence is
+\emph{exhausting} if it is increasing in this order and its cells
+generate $\mathcal B$ modulo $\mu$-null sets
+\cite[Definition~2.7, p.~19]{KLS}.
+
+The \emph{$2$-core} is obtained by repeatedly deleting vertices of
+degree zero or one. A graph $F$ with at least one edge is
+\emph{weakly norming} if
+\[
+ U\longmapsto t(F,|U|)^{1/e(F)}
+\]
+is a norm on the space of bounded measurable symmetric real kernels
+on the unit interval, modulo equality almost everywhere.
+
+For $p\ge2$ define $f_p(s,t)=\min\{s,t,(s+t)/p\}$ for $s,t\ge0$.
+For a graph $H$ containing a cycle, define $\crit(H)$ as the least
+such $p$ for which
+\begin{equation}\label{eq:weights}
+ \sum_{uv\in E(H)} f_p(a_u,a_v)\ \le\
+ \sum_{v\in V(H)}a_v
+ \quad\text{for all }a\in[0,\infty)^{V(H)}.
+\end{equation}
+The maximum degree $\Delta(H)$ works by the third term in the
+minimum. For each weight vector the admissible exponents form a
+closed upper interval, so the minimum exists.
+For a real integrable kernel $U$ write
+$\cut{U}=\sup_{A,B\in\mathcal B}|\int_{A\times B}U\,d\mu^2|$.
+
+\begin{theorem}[Recovery]\label{thm:recovery}
+Let $H$ be connected and let $K$ be its $2$-core. The following are
+equivalent, with the kernels ranging over all standard Borel
+probability spaces.
+\begin{enumerate}
+\item $K$ is empty or weakly norming.
+\item For every regular $W$ and every partition $\calP$,
+$t(H,W_{\calP})\le t(H,W)$.
+\item For every regular $W$ with $t(H,W)<\infty$ and every
+exhausting sequence $(\calP_j)$,
+$(W_{\calP_j})_H\to W_H$ in $L^1$.
+\item For every regular $W$ with $t(D,W)<\infty$ for every subgraph
+$D\subseteq H$, and every exhausting sequence $(\calP_j)$,
+the numbers $t(H,W_{\calP_j})$ have a finite limit.
+\end{enumerate}
+If these conditions fail, there exists a single regular kernel
+\begin{equation}\label{eq:badkernel}
+ W\ge 1/4,\qquad W\in\bigcap_{1\le q<\crit(H)}L^q,\qquad
+ t(D,W)<\infty\quad(D\subseteq H)
+\end{equation}
+with exhausting sequences
+$\calG_1\preceq\calF_1\preceq\calG_2\preceq\calF_2\preceq\cdots$
+such that
+\begin{equation}\label{eq:interleave}
+ (W_{\calF_j})_H\longrightarrow W_H\ \text{in }L^1,
+ \qquad
+ t(H,W_{\calG_j})\longrightarrow\infty .
+\end{equation}
+One can use a countable space or the unit interval. On the interval
+the same $W$ realizes every nonempty closed subset of
+$[t(H,W),\infty]$ as the set of subsequential limits of
+$t(H,W_{\calP_j})$ for a suitable exhausting sequence. The topology
+here is the compactified one, given by $s\mapsto s/(1+s)$ with
+$\infty\mapsto1$.
+\end{theorem}
+
+Condition 3 gives convergence in total variation of the finite
+measures with the displayed densities. In particular it gives
+convergence on all measurable boxes. A subgraph in condition 4 can
+be obtained by deleting edges as well as vertices.
+
+\begin{theorem}[Sharp exponents]\label{thm:exponents}
+Let $H$ contain a cycle, with no connectedness assumption, and set
+$p_0=\crit(H)$. For $1\le q\le\infty$ the following hold.
+\begin{enumerate}
+\item Every regular kernel in $L^q$ has finite $H$-density if and
+only if $q\ge p_0$.
+\item If regular $W_n,W$ on the same space satisfy $W_n\to W$ in
+$L^{p_0}$, then $(W_n)_H\to W_H$ in $L^1$. In particular, every
+exhausting sequence recovers the label density of any fixed regular
+$W\in L^{p_0}$ in $L^1$.
+\item For pairs of sequences of regular kernels with uniformly
+bounded $L^q$ norms and finite $H$-densities, the implication
+\[
+ \cut{U_n-W_n}\longrightarrow 0
+ \quad\Longrightarrow\quad
+ |t(H,U_n)-t(H,W_n)|\longrightarrow 0
+\]
+holds universally if and only if $q>p_0$. The two kernels of a
+pair live on the same space, which may vary with $n$.
+For $q\le p_0$ the implication fails even for individually
+bounded kernels on the unit interval. At $q=p_0$ one can have
+$W_n\to 1$ in $L^1$ but $\liminf_n t(H,W_n)>1$. For $q<p_0$
+one can have $W_n\to 1$ in $L^q$ but $t(H,W_n)\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+In part 3 finiteness is automatic for $q\ge p_0$ by part 1. For forests
+the density is always one for regular kernels. Section~\ref{sec:steps}
+gives a version of the single-partition test for disconnected graphs.
+The full recovery equivalence in Theorem~\ref{thm:recovery} is stated
+only for connected graphs.
+
+\subsection*{Two reductions}
+
+Along any exhausting sequence $W_{\calP_j}\to W$ in $L^r$ whenever
+$W\in L^r$ and $1\le r<\infty$. Indeed, the increasing product
+partitions generate the product sigma-algebra modulo null sets.
+The union of their simple functions is dense in $L^r$ by approximation
+of measurable sets by the generating algebra. Apply contractivity of
+conditional expectation to such an approximation.
+
+More generally, convergence of kernels in measure implies convergence
+of their edge products in measure. Each edge projection has law
+$\mu^2$, and there are only finitely many factors. Take a subsequence
+attaining the lower limit of the masses and extract a further
+subsequence on which the products converge almost everywhere.
+Fatou's lemma gives
+\begin{equation}\label{eq:fatou}
+ t(H,W)\le\liminf_j t(H,W_{\calP_j}).
+\end{equation}
+For nonnegative functions $g_j\to g$ in measure with
+$\int g_j\to\int g<\infty$, one has $\int\min(g_j,g)\to\int g$
+by dominated convergence on further subsequences. The identity
+$|g_j-g|=g_j+g-2\min(g_j,g)$ then gives $L^1$ convergence.
+Consequently it often suffices to prove convergence of total masses.
+
+Second, leaf integration and removal of isolated vertices show that
+\begin{equation}\label{eq:core}
+ t(H,W)=t(K,W)
+\end{equation}
+for regular $W$ and the $2$-core $K$ of $H$, also for infinite
+densities. The identity concerns integrals. The label densities remain
+on their original spaces. If $H$ contains a cycle, then
+$\crit(H)=\crit(K)$. Indeed, the added term in
+\eqref{eq:weights} when a leaf is attached is at most the weight of
+that leaf. Conversely, extend the weights by zero to deleted vertices.
+The deletion order for $H$ also removes all vertices outside $K$
+from any subgraph of $H$, since deleting further edges cannot increase
+a degree.
+
+\section{Integrability and counting}\label{sec:count}
+
+\subsection{Allocating exponents at the ends of an edge}
+
+We call a vector of two nonnegative numbers assigned to the endpoints
+of an edge its \emph{load}. The loads will be reciprocal H\"older
+exponents in iterated integration.
+
+\begin{lemma}\label{lem:loads}
+Fix $2\le p<\infty$. Inequality~\eqref{eq:weights} holds for $H$
+if and only if each edge can be given a load in
+\begin{equation}\label{eq:load}
+ \operatorname{conv}\{(1,0),(0,1),(1/p,1/p)\}
+\end{equation}
+with the sum at each vertex at most one. In that case one can order
+the vertices so that each edge $e$ has, at its earlier and later ends
+respectively, loads
+\begin{equation}\label{eq:order}
+ \alpha_e=1-\theta_e+\theta_e/p,\qquad
+ \beta_e=\theta_e/p,\qquad 0\le\theta_e\le1.
+\end{equation}
+If the minimum degree is at least two, the order and loads can be
+chosen with $\theta_e>0$ on every edge.
+\end{lemma}
+
+\begin{proof}
+The possible vectors of vertex sums form a compact convex set.
+If this set misses the closed convex set of vectors with every
+coordinate at most one, strict separation gives a linear functional
+whose minimum on the first is larger than its supremum on the second.
+Its coefficients $a_v$ are nonnegative, since otherwise that supremum
+would be infinite. The minimum is the left side of
+\eqref{eq:weights}, by independent minimization at each edge, and the
+supremum is the right side. Conversely, testing feasible loads against
+any nonnegative vector gives \eqref{eq:weights}.
+
+Represent the first two choices in \eqref{eq:load} as arrows from the
+endpoint of load one. Retain each arrow with positive coefficient.
+On a directed cycle subtract the smallest coefficient $\delta$ on
+the cycle from each of its arrows, transferring the amount subtracted
+to the third choice on the same edge. For two opposite arrows on
+one edge transfer a total of $2\delta$. Each affected vertex changes
+its sum by $\delta(2/p-1)\le0$. At least one arrow disappears and no
+new one appears. After finitely many operations a topological order
+gives \eqref{eq:order}.
+
+If $\theta_e=0$, the edge carries a single arrow of coefficient one.
+Its tail $u$ has used its whole allowance. Every other incident edge
+must therefore carry a single arrow of coefficient one into $u$.
+When the minimum degree is at least two, following such arrows
+backwards never stops. Finiteness gives a directed cycle, a
+contradiction.
+\end{proof}
+
+For a measurable function $U$ on $\Omega^2$, write $D(U)$ for the
+larger of the two essential suprema of its absolute row and column
+integrals.
+
+\begin{lemma}[Mixed H\"older bound]\label{lem:mixed}
+Fix $2\le p<\infty$. Order the vertices and assign loads by
+\eqref{eq:order}, with the sum of incident loads at each vertex
+at most one as in Lemma~\ref{lem:loads}. For each edge $e$
+with earlier end $u$ and later end $v$, let $U_e(x_u,x_v)$ have
+finite $D(U_e)$ and $L^p$ norm. Then
+\begin{equation}\label{eq:mixed}
+ \int\prod_{e=uv\in E(H)} |U_e(x_u,x_v)|\,d\mu^{V(H)}
+ \le \prod_{e\in E(H)} D(U_e)^{1-\theta_e}
+                  \|U_e\|_p^{\theta_e}.
+\end{equation}
+Factors with exponent zero are omitted.
+\end{lemma}
+
+\begin{proof}
+Integrate the vertices in order. At each vertex apply H\"older with
+reciprocal exponents given by the incident loads, adding a constant
+one for any unused capacity. A factor whose earlier end has already
+been integrated is now a function of the later end alone. Thus each
+edge contributes at most the mixed norm
+\[
+ \left\|\ \|U_e(\cdot,y)\|_{1/\alpha_e}\ \right\|_{L^{1/\beta_e}(dy)},
+\]
+where the outer measure is $\mu$ and a zero reciprocal means the
+essential supremum. Interpolation in the first coordinate bounds
+the inner norm by
+$D(U_e)^{1-\theta_e}\|U_e(\cdot,y)\|_p^{\theta_e}$.
+When $\theta_e>0$ the outer exponent is $p/\theta_e$, yielding
+the factor in \eqref{eq:mixed}. For $\theta_e=0$ the column integral
+bound alone suffices.
+\end{proof}
+
+\subsection{The upper bounds in Theorem~\ref{thm:exponents}}
+
+Apply Lemmas~\ref{lem:loads} and~\ref{lem:mixed} at $p=p_0$
+to the nonempty $2$-core $K$. This reduction precedes the use of
+different edge functions. Every $\theta_e$ on $K$ is positive.
+For regular $W$, $D(W)=1$, so $W\in L^{p_0}$ implies
+$t(K,W)<\infty$. Equation~\eqref{eq:core} gives the assertion for $H$.
+
+If $W_n\to W$ in $L^{p_0}$, telescope the difference of the products
+on $K$, replacing one edge at a time. For the replaced edge
+$e$, we have $D(W_n-W)\le2$. The other factors have uniformly
+bounded $L^{p_0}$ norms. By \eqref{eq:mixed} the error of this
+replacement after integration is
+$O(\|W_n-W\|_{p_0}^{\theta_e})$, which vanishes. The total masses
+on $H$ therefore converge by \eqref{eq:core}. Convergence in measure
+of the products on $H$ gives the claimed $L^1$ convergence by
+Section~\ref{sec:statements}. This also proves the assertion for
+partition averages.
+
+For the counting assertion, suppose $q>p_0$ and the $L^q$ norms
+of $U_n,W_n$ are bounded by $M$. For either kernel $Z$,
+$\|Z-(Z\wedge A)\|_{p_0}$ tends to zero uniformly as $A\to\infty$.
+For finite $q$ its $p_0$-th power is at most $M^q A^{p_0-q}$,
+and $q=\infty$ is immediate.
+Telescope $t(K,U_n)-t(K,W_n)$ and keep the difference $U_n-W_n$
+on the distinguished edge of each term \emph{uncut}. Truncate the
+other factors at $A\ge1$ one by one. At each truncation the error
+in the integral is uniformly small by \eqref{eq:mixed}, since
+$D(U_n-W_n)\le2$, the discarded factor has $D\le1$ and vanishing
+$L^{p_0}$ norm, and its $\theta_e$ is positive.
+
+Now fix all variables except the endpoints of the distinguished
+edge. Simplicity implies that the remaining truncated factors split
+into functions of the first endpoint, functions of the second and
+constants. Divide each by $A$ and express each resulting product
+in one variable, valued in $[0,1]$, as an integral of indicators.
+The absolute value of the truncated term is at most
+$A^{e(K)-1}\cut{U_n-W_n}$. First choose $A$ to make the truncation
+errors small, then let $n$ tend to infinity. This proves part 3 in
+the stated upper range, including when the probability space varies.
+
+\subsection{Concentrated kernels and sharpness}
+
+We will use a degree correction several times. For a symmetric
+nonnegative kernel $B$ with $B\one\le1/2$ put
+\begin{equation}\label{eq:repair}
+ d=1-B\one,\qquad R_B(x,y)=
+ \frac{d(x)d(y)}{\int d\,d\mu},\qquad W=B+R_B .
+\end{equation}
+Then $W$ is regular and $1/4\le R_B\le2$. If $\int B\to0$,
+then $d\to1$ in $L^1$, so $R_B\to1$ in $L^1$ and by boundedness
+in every finite $L^q$.
+
+\begin{lemma}\label{lem:equality}
+If $H$ contains a cycle, then at $p_0=\crit(H)$ there is equality
+in \eqref{eq:weights} for some $a\ge0$ with $\sum a_v=1$.
+\end{lemma}
+
+\begin{proof}
+For $p_0>2$ take violating vectors for exponents increasing to
+$p_0$ from below, normalize their sums to one, and pass to a
+convergent subsequence. Continuity and \eqref{eq:weights} at $p_0$
+give equality. For $p_0=2$ put equal positive weights of sum one on
+one cycle and zero elsewhere. The cycle alone attains the right side.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:exponents}]
+First consider $q=p_0$. Take $a$ as in Lemma~\ref{lem:equality},
+let $S=\{v:a_v>0\}$ and $D=H[S]$, and put
+$b_{uv}=f_{p_0}(a_u,a_v)$ for $uv\in E(D)$. Then $b_{uv}>0$ and
+$\sum_{uv\in E(D)} b_{uv}=\sum_{v\in S}a_v$.
+For large $N$ choose disjoint intervals $A_v\subseteq[0,1]$
+of lengths $N^{-a_v}$, $v\in S$. On $A_u\times A_v$ and its
+transpose for each edge $uv$ of $D$, put $B=cN^{b_{uv}}$, and put
+$B=0$ elsewhere. Fix $c>0$ with $c\Delta(H)\le1/2$.
+Since $b_{uv}\le\min(a_u,a_v)$, we have $B\one\le1/2$.
+Since $p_0 b_{uv}\le a_u+a_v$, the $L^{p_0}$ norms are bounded.
+The integral of $B$ tends to zero because the union of the intervals
+has measure tending to zero. Thus $W_N=B+R_B\to1$ in $L^1$.
+
+Labels entirely outside the intervals give a contribution tending
+to one, since $d=1$ there. A disjoint event puts each vertex in $S$
+in its assigned interval and all other vertices outside the intervals.
+The powers of $N$ cancel by equality. Using $W_N\ge1/4$ on the
+remaining edges gives a contribution bounded away from zero.
+This proves $\liminf_N t(H,W_N)>1$.
+
+Now let $2\le q<p_0$. Choose a strict violation of
+\eqref{eq:weights} at $q$. Perturb the weights to be strictly
+positive and then choose
+\[
+ 0<b_{uv}< f_q(a_u,a_v),\qquad
+ \sum_{uv\in E(H)} b_{uv}>\sum_{v\in V(H)}a_v .
+\]
+The preceding construction now uses all vertices. The strict
+inequality $q b_{uv}<a_u+a_v$ gives $\|B\|_q\to0$. Thus
+$W_N\to1$ in $L^q$, whereas putting all vertices in their assigned
+intervals makes the density tend to infinity.
+To obtain one kernel of infinite density, take disjoint copies of
+these configurations, choosing $N_j$ so large that the total length
+and the integral of $B_j^q$ in copy $j$ are each at most $2^{-j-2}$
+and the assigned contribution is at least one. Set $B=\sum_j B_j$,
+zero between copies, and apply \eqref{eq:repair} once. This gives a
+regular $L^q$ kernel, with infinite density by the disjoint assigned
+events.
+
+Finally let $1\le q<2$. A diagonal block example with infinite
+density for a connected graph with a cycle is already given by
+\cite[Examples~5.8--5.9, pp.~32--33]{KLS}. We use smaller blocks
+and a common degree correction to obtain convergence to the constant
+kernel as well. On each of $n$ disjoint intervals of length
+$r_n=2^{-n^2-2}$, take $B=c/r_n$ on the square of that interval
+and zero elsewhere, with $c=1/4$. The integral of $B^q$ is
+$nc^q r_n^{2-q}\to0$. After \eqref{eq:repair} each interval contributes
+at least $c^\ell 4^{-(e(H)-\ell)}$ by putting the vertices of a
+fixed cycle of length $\ell$ there and leaving all other labels free.
+Hence the densities diverge. Using instead one interval of length
+$2^{-j-2}$ for each $j\ge1$ gives a single $L^q$ kernel with infinite
+density by the same estimate. Each kernel in the sequences just constructed is bounded. The
+sequences converge to one in $L^1$, hence also in cut norm. This completes the proof.
+\end{proof}
+
+\section{A single partition}\label{sec:steps}
+
+Call the inequality $t(H,U_{\calP})\le t(H,U)$ for all bounded
+nonnegative symmetric $U$ and all $\calP$ the \emph{step Sidorenko
+property}. By scaling it suffices to test $0\le U\le1$. Requiring
+the inequality for regular kernels, with no boundedness restriction,
+is the \emph{weak step Sidorenko property} of KLS
+\cite[p.~44, (52)]{KLS}. In both definitions one may use all
+standard Borel probability spaces. For bounded kernels on the unit
+interval the tests already include finite weighted spaces by replacing
+atoms with intervals.
+
+\begin{theorem}[Single-partition criteria]\label{thm:step}
+For any finite simple graph $H$ the following criteria hold.
+\begin{enumerate}
+\item $H$ has the step Sidorenko property if and only if every
+component with an edge is weakly norming.
+\item $H$ has the weak step Sidorenko property if and only if
+every component of its $2$-core is weakly norming.
+\end{enumerate}
+In either test a failure is witnessed on a finite probability space.
+\end{theorem}
+
+For the connected case of part 1 with at least one edge and the
+componentwise sufficient
+condition see \cite[Corollary~3.24, Theorem~3.25 and
+Remark~3.26]{DGHRR}. The proof below adapts the direct sum and tensor
+argument of \cite[Section~3.6.2]{DGHRR} by selecting terms separately
+in the different components. The criterion in part 1 is weaker than
+weak norming of the entire graph. For the latter, after isolated
+vertices are removed, the components must also be isomorphic
+\cite[Theorem~1.2, restated on p.~6]{GHL}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}, part 1]
+Assume first that the inequality holds for all finite spaces.
+Delete isolated vertices and list the remaining components as
+$F_1,\ldots,F_b$. The edgeless case is immediate. Write $n,m$ for
+the total numbers of remaining vertices and edges.
+On the same finite probability space take nonnegative symmetric
+kernels $U_1,\ldots,U_k$. Give each of $k$ copies of the space mass
+$1/k$, put $U_i$ within copy $i$ and zero between distinct copies.
+Merging the copies of each point produces the average
+$k^{-2}\sum_i U_i$. Before merging, all labels of any one component
+must lie in a single copy to contribute. Hence
+\begin{equation}\label{eq:copies}
+ \prod_{j=1}^b t\left(F_j,\sum_i U_i\right)
+ \le k^{2m-n}\prod_{j=1}^b\left(\sum_i t(F_j,U_i)\right).
+\end{equation}
+
+Initially take the $U_i$ strictly positive. Set
+$M_j=\max_i t(F_j,U_i)$. In a selected component $F_s$ assign to
+each edge any one of the $U_i$ and denote the integral of this
+product by $T$. Replace the $U_i$ in \eqref{eq:copies} by their
+$N$-fold tensor powers, where
+$U_i^{\otimes N}(\mathbf x,\mathbf y)=\prod_{r=1}^N U_i(x_r,y_r)$
+on the product probability space. In the expansion on the left
+keep the selected assignment in component $s$. In each other
+component $j$ keep a single kernel attaining $M_j$, which can
+depend on $j$. Independence of the coordinates gives
+\[
+ T^N\prod_{j\ne s}M_j^N\le k^{2m-n+b}\prod_j M_j^N .
+\]
+Cancel, take $N$-th roots and let $N$ increase to obtain $T\le M_s$.
+For $F=F_s$, use a different positive kernel $V_e$ on every edge,
+normalized by $t(F,V_e)^{1/e(F)}$. The result is
+\begin{equation}\label{eq:weakholder}
+ \int\prod_{e=uv\in E(F)} V_e(x_u,x_v)\,d\mu^{V(F)}
+ \ \le\ \prod_{e\in E(F)}t(F,V_e)^{1/e(F)} .
+\end{equation}
+Adding a small positive constant and then letting it decrease to zero
+handles nonnegative kernels.
+
+This inequality extends to bounded nonnegative symmetric kernels
+on the interval by simultaneous $L^1$ approximation on a common finite
+partition. One can first approximate by linear combinations of
+rectangle indicators, then include all their sides in a finite
+partition and take conditional averages. With all factors bounded
+by $M$, the change in the integral is at most $M^{e(F)-1}$ times
+the sum of the individual $L^1$ errors, by telescoping.
+Putting $|U|$ on one edge and $1$ on the others in
+\eqref{eq:weakholder} shows that $t(F,|U|)^{1/e(F)}$ dominates
+$\|U\|_1$. Expanding the product with each factor $|U|+|V|$ and
+applying \eqref{eq:weakholder} term by term gives the triangle
+inequality. This proves weak norming of each $F$.
+
+Conversely suppose $F$ is weakly norming. On a finite probability
+space its norm inequality holds by replacing atoms with intervals.
+For rational atom masses split the atoms into equal-mass points,
+then replicate each point the same number of times. Apply a uniformly
+random permutation within each partition cell, independently across
+cells, using the same permutation on the two coordinates. The average
+of the relabelled kernels has norm at most the original norm.
+On distinct cells the average agrees with the partition average.
+For two distinct points in a single cell of size $s$, sampling
+without replacement changes the expectation by at most $2M/s$
+relative to sampling with replacement, for a kernel bounded by $M$.
+The diagonal has vanishing measure as the replication factor grows.
+The averaged kernels thus approach the desired partition average
+in $L^1$, on the respective replicated spaces. The bounded telescoping
+estimate just used gives the step inequality.
+
+For arbitrary positive masses use rational approximation, since
+both sides are continuous in the masses for fixed cells. For bounded
+kernels on a general space use finite approximations refining the
+given partition. Their averages over the given partition are unchanged.
+Multiplying the inequalities over components proves part 1.
+For each component the step inequality also extends to nonnegative
+integrable kernels by applying it to $U\wedge M$ and using monotone
+convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}, part 2]
+If the components of the core $K$ are weakly norming, apply part 1
+componentwise after \eqref{eq:core}. Each component has density at
+least one at a regular kernel by the one-cell partition. Thus even
+for infinite integrals the product is unambiguous. The empty core
+gives density one.
+
+Conversely assume the regular inequality for every finite probability
+space. It holds for $K$ by \eqref{eq:core}. We may assume $K$ is
+nonempty. Fix a symmetric $0\le U\le1$ on a finite probability space,
+a partition $\calQ$ and $d=U\one$. For a positive integer $k$ take
+$k$ copies of the space of mass $\alpha$ each and an exterior atom of
+mass $b=1-k\alpha$, with $0<k\alpha<1/3$. Define $W$ by putting
+$U/\alpha$ within a copy, zero between copies, $(1-d(x))/b$ between
+$x$ in a copy and the exterior atom in both orders, and
+\[
+ \frac{1-k\alpha(1-\int U)/b}{b}
+\]
+at the exterior pair. All entries are nonnegative and the row
+integrals are one. Averaging according to $\calQ$ inside each copy,
+with the exterior atom separate, replaces $U$ by $U_{\calQ}$
+throughout the construction.
+
+For a component $F$ of $K$ put $n_F=v(F)$ and $m_F=e(F)\ge n_F$.
+For $k$ fixed we claim
+\begin{equation}\label{eq:smallcopies}
+ \lim_{\alpha\downarrow0}\alpha^{m_F-n_F}t(F,W)
+ =k\,t(F,U)+\one_{\{m_F=n_F\}} .
+\end{equation}
+If all vertices lie in copies, connectedness requires the same copy
+throughout. The all-exterior term tends to one before scaling.
+If a nonempty proper set $S$ of vertices lies in copies, the term
+before scaling is $O_{F,k}(\alpha^{|S|-e(F[S])})$.
+For $T=V(F)\setminus S$ let $c\ge1$ count the edges between
+$S$ and $T$. Minimum degree two implies
+$2e(F[T])+c\ge2|T|$. Therefore
+$m_F-e(F[S])=e(F[T])+c>|T|$, proving that the scaled term vanishes.
+
+Multiply the regular step inequality by the product of the scaling
+factors in \eqref{eq:smallcopies} and take $\alpha\downarrow0$.
+Divide each limiting component factor by $k$ and let $k\to\infty$.
+This removes the constant terms from the cycle components and gives
+$t(K,U_{\calQ})\le t(K,U)$. Part 1 now yields the necessary condition.
+\end{proof}
+
+In particular, if a connected $F$ with an edge is not weakly norming,
+there exist a finite space, a symmetric $0<U\le1$ and a partition
+$\calQ$ with
+\begin{equation}\label{eq:witness}
+ 0<x=t(F,U)<t(F,U_{\calQ})=y .
+\end{equation}
+Indeed, part 1 supplies a strict violation, preserved by a sufficiently
+small mixture with the constant one. This witness need not be regular.
+
+\begin{proof}[Proof of the positive implications in
+Theorem~\ref{thm:recovery}]
+The $2$-core of a connected graph is connected if nonempty, since
+leaf deletion preserves paths between surviving vertices.
+Theorem~\ref{thm:step} gives the equivalence of 1 and 2.
+Under 2 the upper bound matches \eqref{eq:fatou}. The mass
+convergence argument in Section~\ref{sec:statements} yields 3,
+which implies 4.
+\end{proof}
+
+\section{A fixed kernel and its partition sequences}\label{sec:assemble}
+
+We isolate the passage from a sequence of finite examples to one
+kernel. This will be used both for the general classification and
+for the explicit example of Section~\ref{sec:theta}.
+
+\begin{lemma}[Assembly]\label{lem:assemble}
+Let $K$ be connected with an edge. Take disjoint finite sets $Z_j$
+of atoms of positive masses, of total mass at most $1/2$ over all
+$j\ge1$. On $Z_j^2$ take a symmetric nonnegative kernel $B_j$ and
+a partition $\calQ_j$ of $Z_j$. Use the given masses, without
+renormalizing, in all integrals on $Z_j$. In particular write
+$t_j(D,B_j)$ for the edge product integral over $Z_j^{V(D)}$.
+Suppose
+\begin{align}
+ B_j\one&\le 1/2,\qquad \int B_j=O(2^{-4j}),\label{eq:smallmass}\\
+ \sum_{j\ge1}t_j(D,B_j)&<\infty
+ \quad\text{for each connected }D\subseteq K
+       \text{ with an edge},\label{eq:summable}\\
+ t_j(K,(B_j)_{\calQ_j})&\longrightarrow\infty .\label{eq:large}
+\end{align}
+Then the disjoint union, augmented by one exterior atom and corrected
+by \eqref{eq:repair}, gives a regular $W\ge1/4$ with finite densities
+of all subgraphs of $K$ and with \eqref{eq:interleave} for $K$.
+It belongs to $L^q$ whenever $1\le q<\infty$ and
+$\sum_j\int B_j^q<\infty$.
+The interval version of this $W$ also has the cluster set conclusion
+of Theorem~\ref{thm:recovery}.
+\end{lemma}
+
+\begin{proof}
+Give the exterior atom the remaining mass $b\ge1/2$. Put $B=B_j$
+within $Z_j$ and zero elsewhere, and let $W=B+R_B$.
+The row bound and the claims about moments follow from
+\eqref{eq:repair}. For each connected $D\subseteq K$ with an edge, a nonzero
+product for $B$ requires all its labels to be in a single $Z_j$.
+Hence $t(D,B)=\sum_j t_j(D,B_j)$. For any subgraph $D$ and constant
+$M\ge0$ expand $(B+M)_D$. The factors using $B$ integrate separately
+over their connected components, with isolated vertices contributing
+one. Thus $(B+M)_D$ is integrable by \eqref{eq:summable}.
+Since $W\le B+2$, this proves the required finiteness.
+
+At the fine stage $\calF_j$ separate every atom of
+$Z_1,\ldots,Z_j$ and combine the exterior atom with all $Z_\ell$,
+$\ell>j$, in a single tail cell. The coarse stage $\calG_j$ differs
+only in using $\calQ_j$ on $Z_j$. Then
+$\calG_j\preceq\calF_j\preceq\calG_{j+1}$. Each sequence separates
+all atoms eventually, the exterior atom being the intersection of
+the tails. At a fine stage a rectangle touching the tail cell has
+average at most $1/b$ by regularity. Elsewhere the kernel is
+unchanged. It follows that $(W_{\calF_j})_K\le(B+2)_K$, so convergence
+in measure and integrable domination yield $L^1$ convergence.
+At the coarse stage nonnegativity of the correction and
+\eqref{eq:large} imply divergence.
+
+For the interval realization replace each atom by an interval of
+the same mass, pulling back $W$ by the map to the atoms. At stage
+$j$ include only a nested initial segment of the exterior interval,
+of length $b2^{-j}$, with the still unresolved $Z_\ell$, $\ell>j$.
+Continue bisecting previously separated intervals at each subsequent
+stage. All past cuts are retained, and at the fine stage the current
+group is fully separated into its atom intervals. These finite
+partitions are nested in the same order. The tail cells shrink to
+a null set, and repeated bisection inside the separated pieces
+ensures exhaustion.
+
+The mean of $B$ between the tail cell and any other cell is zero,
+and its mean within the tail cell is at most
+\[
+ \frac{\sum_{\ell>j}\int B_\ell}{(b2^{-j})^2}=O(2^{-2j}).
+\]
+Thus at the fine stages the same domination works with $(B+M)_K$
+for a fixed larger $M$. This proves \eqref{eq:interleave} on the
+interval.
+
+To prescribe a cluster set, keep just one stage at each $j$.
+In each atom interval of $Z_j$ take an initial fraction
+$\lambda\in[0,1]$, common to all atoms of that group. Merge these
+pieces according to $\calQ_j$, leaving the remaining pieces separate.
+Discard empty cells. Each cell's conditional proportions of the
+original atoms are independent of $\lambda$ while that cell is
+nonempty. Thus the averaged kernel values, including the correction,
+are constant as $\lambda$ varies. In the finite sum for the density
+only cell masses vary, each affinely. Terms using cells that shrink
+to zero vanish at the corresponding endpoint. The density is
+continuous in $\lambda$ and ranges over at least the interval
+between the fine and coarse values.
+
+At the next stage split every merged cell of the previous group
+along the boundaries of the original atom intervals, retaining
+any cuts already made.
+This refines the chosen partition. Extra cuts inside an already
+separated atom cannot change a later density because the kernel
+is constant on pairs of original atoms. Thus all later endpoint
+values are independent of the preceding choices.
+
+Let $T=t(K,W)$, and let $C$ be a nonempty closed subset of
+$[T,\infty]$ in the metric of Theorem~\ref{thm:recovery}.
+Concatenate finite $1/n$-nets of $C$ with points in $C$ for
+$n=1,2,\ldots$. This target sequence has cluster set $C$.
+At stage $j$ choose the nearest value to its $j$-th target in the
+interval between the two endpoint values. The errors tend to zero,
+since the fine values tend to $T$ and the coarse values tend to
+infinity. The resulting sequence is exhausting and has exactly
+the required cluster set. Conversely, \eqref{eq:fatou} excludes
+all subsequential limits below $T$.
+\end{proof}
+
+\section{How to amplify a partition increase}\label{sec:negative}
+
+Suppose that the nonempty $2$-core $K$ of a connected $H$ is not
+weakly norming. We will construct the groups required by
+Lemma~\ref{lem:assemble}. The issue is to keep
+\eqref{eq:summable} even for a proper subgraph that is itself
+dense. The next lemma supplies the strict inequalities needed for
+all such subgraphs at once.
+
+\begin{lemma}[Strictness on proper subgraphs]\label{lem:strict}
+Suppose $K$ is connected of minimum degree at least two and
+$p=\crit(K)$. If a subgraph $D\subseteq K$ has equality in
+\eqref{eq:weights} at $p$ for some nonzero nonnegative weights,
+then $D=K$ and all weights are positive.
+\end{lemma}
+
+\begin{proof}
+Extend the weights by zero to all vertices of $K$ and let $S$ be
+their positive support. Since all edge terms are nonnegative,
+equality must hold for $K$ too. Every edge of $K$ inside $S$ gives
+a strictly positive term and therefore belongs to $D$.
+
+Take any feasible loads of Lemma~\ref{lem:loads} on $K$. The weighted
+sum of the vertex loads lies between the two equal sides of
+\eqref{eq:weights}. Consequently every vertex of $S$ has total
+load one, and each edge attains its minimum weighted cost.
+On a boundary edge of $S$ the unique minimizing choice puts load
+one on the outside end.
+
+Suppose there are outside vertices. Choose for each a parent one
+step closer to $S$. At distance one the parent edge uses the full
+load at the child. Inductively, at larger distances the parent has
+spent its full load already, so the parent edge must again put load
+one on the child. All vertices are now saturated. No further edge
+touching the outside is possible, since every allowed load uses some
+positive amount. An outside vertex at maximum distance has only
+its parent edge, contrary to minimum degree two. Thus $S=V(K)$
+and all edges of $K$ belong to $D$.
+\end{proof}
+
+\subsection{The noncycle case}
+
+Write $v=v(K)$, $m=e(K)$. If $K$ is not a cycle then $m>v$.
+Taking all weights equal to one at $p=2$ gives a strict violation,
+so $p=\crit(K)>2$. By Lemmas~\ref{lem:equality} and~\ref{lem:strict},
+fix positive equality weights $(a_i)_{i\in V(K)}$ at $p$.
+Define
+\[
+ b_{il}=f_p(a_i,a_l)>0\qquad(i,l\in V(K)).
+\]
+This definition includes equal and nonadjacent types.
+Fix $U,\calQ,x,y$ from \eqref{eq:witness} with $F=K$.
+For a constant $C>0$ to be chosen, put
+\[
+ L_j=\exp(j^2),\qquad h_j=\exp(-Cj),\qquad
+ s_j=(xy)^{-j/(2m)}h_j^{-v/m}.
+\]
+Give group $Z_j$ one set of atoms of type $i$ for each $i\in V(K)$.
+Its total mass is $h_j L_j^{-a_i}$, and its conditional probability
+space is the $j$-fold product of the finite space of $U$.
+Between types $i,l$ in $Z_j$, including within a type, set
+\begin{equation}\label{eq:typed}
+ B_j=s_j L_j^{b_{il}} U^{\otimes j}.
+\end{equation}
+The finite partition $\calQ_j$ preserves the types and within each
+uses the product partition $\calQ^{\otimes j}$.
+
+Since $b_{il}\le a_l$ and $U\le1$, the row integral is at most
+\[
+ v s_j h_j=v(xy)^{-j/(2m)}h_j^{\,1-v/m}.
+\]
+The exponent $1-v/m$ is positive. Choose $C$ once so that this
+bound is at most $1/2$ for all $j\ge1$, and
+$\sum_j v h_j\le1/2$. For each fixed $1\le q<p$, the contribution
+of the ordered pair of types $(i,l)$ to $\int B_j^q$ is
+\begin{equation}\label{eq:typedmoment}
+ h_j^2s_j^q L_j^{q b_{il}-a_i-a_l}
+       \left(\int U^q\right)^j .
+\end{equation}
+The exponent of $L_j$ is strictly negative. The remaining factors
+grow at most exponentially in $j$. There are only finitely many type
+pairs, so \eqref{eq:typedmoment} is summable and for $q=1$ gives
+\eqref{eq:smallmass}. The rate may depend on $q$. The construction
+itself is the same for all $1\le q<p$.
+
+For a connected subgraph $D$ with an edge, consider any type
+assignment $\phi:V(D)\to V(K)$. Write
+\[
+ \gamma(D,\phi)=
+ \sum_{uv\in E(D)} b_{\phi(u)\phi(v)}
+ -\sum_{u\in V(D)} a_{\phi(u)} .
+\]
+The contribution of this assignment to $t_j(D,B_j)$ is exactly
+\begin{equation}\label{eq:assignment}
+ h_j^{v(D)}s_j^{e(D)}
+ L_j^{\gamma(D,\phi)}\, t(D,U)^j .
+\end{equation}
+Labels within a type are sampled independently for each vertex.
+Thus the last factor is unchanged even if many vertices have the
+same type. In particular $\phi$ need not be injective or preserve
+edges.
+
+Apply \eqref{eq:weights} to the weights $a\circ\phi$ on the
+\emph{domain} $D$, extending by zero to $K$ if needed. This gives
+$\gamma(D,\phi)\le0$. For every proper $D$ the inequality is
+strict by Lemma~\ref{lem:strict}, regardless of the image of $\phi$.
+A single $\delta>0$ bounds all these proper-subgraph exponents
+above by $-\delta$, since the subgraphs and type assignments are
+finite in number. For each proper $D$, the sum of \eqref{eq:assignment}
+over its assignments is at most
+$\exp(-\delta j^2+O(j))$.
+
+For $D=K$, the powers of $h_j$ cancel and each contribution is at
+most $(x/y)^{j/2}$. There are $v^v$ assignments. This proves
+\eqref{eq:summable} for $K$ as well. Averaging in $\calQ_j$
+replaces $U^{\otimes j}$ by $(U_{\calQ})^{\otimes j}$ in
+\eqref{eq:typed}, by independence of the product coordinates.
+For the identity type assignment, $\gamma(K,\operatorname{id})=0$
+by our choice of weights. This term alone after averaging is
+\[
+ h_j^v s_j^m y^j=(y/x)^{j/2}\longrightarrow\infty ,
+\]
+which proves \eqref{eq:large}.
+
+\subsection{Cycles and completion of the classification}
+
+Even cycles are weakly norming. For completeness, on a finite
+probability space let $T$ be the self-adjoint operator of a symmetric
+kernel $U$ and $P$ the orthogonal projection onto the cell-constant
+functions. For an even cycle of length $2r$, the two densities for
+$U$ and $U_{\calP}$ are $\operatorname{tr}(T^{2r})$ and
+$\operatorname{tr}((PTP)^{2r})$. For each unit eigenvector $z$ of
+the compression on the range of $P$, convexity applied in an
+eigenbasis of $T$ gives
+$\langle z,Tz\rangle^{2r}\le\langle z,T^{2r}z\rangle$.
+Sum over an orthonormal eigenbasis of the compression. Since
+$T^{2r}$ is positive semidefinite, this proves the finite step
+inequality. Theorem~\ref{thm:step} gives weak norming.
+
+For an odd cycle $K=C_m$, $\crit(K)=2$ and $m=v(K)$, so the
+previous row estimate has lost its positive exponent of $h_j$.
+Here a simpler construction suffices. Give $Z_j$ exactly $j$ pairs
+of atoms of mass $r_j=2^{-j^2-10j-10}$ each. Put $B_j=c/r_j$
+between the two atoms of each pair in both orders, zero elsewhere,
+with $c=1/4$. The row integrals are $c$, the total mass is less
+than $1/2$ over all groups, and $\int B_j^q=2jc^q r_j^{2-q}$.
+These moments are summable for each $q<2$, $q\ge1$, and
+\eqref{eq:smallmass} holds. Before averaging, the odd cycle
+contributes zero since it cannot alternate around a pair.
+Every connected proper subgraph with an edge is a path $D$ and
+contributes $2jr_jc^{e(D)}$. Merge the atoms of each pair in
+$\calQ_j$. The new value on that cell is $c/(2r_j)$, so the cycle
+contribution from all pairs becomes $jc^m$, as required.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:recovery}]
+In either case Lemma~\ref{lem:assemble} gives the required kernel
+for $K$. Apply \eqref{eq:core} separately to $W$ and to every
+$W_{\calP}$ to transfer the scalar conclusions from $K$ to $H$.
+Leaf deletion on subgraphs gives all the finiteness assertions in
+\eqref{eq:badkernel}. On the fine sequence, convergence in measure
+of the products on $H$ and convergence of their integrals give
+$L^1$ recovery. On the coarse sequence the divergence contradicts
+condition 4. The same sequences realizing prescribed cluster sets
+for $K$ do so for $H$.
+\end{proof}
+
+\section{A bipartite example for four questions of KLS}\label{sec:theta}
+
+Let $\Theta$ have two terminals joined by three internally disjoint
+paths of length three. It has eight vertices, nine edges, two
+bipartition classes of size four, maximum degree three and girth six.
+
+\begin{proposition}\label{prop:theta}
+One has $\crit(\Theta)=u:=(1+\sqrt{13})/2$. There is a regular
+kernel satisfying \eqref{eq:badkernel} and \eqref{eq:interleave}
+for $\Theta$ with just three atoms in each group of
+Lemma~\ref{lem:assemble}. For this kernel, every cycle is recovered
+in $L^1$ of its label density along every exhausting sequence.
+\end{proposition}
+
+\begin{proof}
+Give weight $u-1$ to both terminals and weight one to the six
+internal vertices. At $p=u$ the six edges at the terminals
+contribute one each and the three middle edges contribute $2/u$
+each. Since $u(u-1)=3$, this is equality in \eqref{eq:weights}.
+Decreasing $p$ below $u$, with $p\ge2$, increases the middle
+contributions and keeps the other six unchanged. For the matching
+upper bound give each middle edge loads $(1/u,1/u)$. For a terminal
+edge use coefficient $u/3$ on $(1/u,1/u)$ and put the remainder
+on the choice giving load one to the internal endpoint.
+Each terminal has total load one and each internal vertex has
+total load $1-u/3+1/3+1/u=1$. Lemma~\ref{lem:loads} proves the
+claimed value.
+
+Since $u>9/4$, set
+\[
+ p_j=u-\frac{u-9/4}{j+1},\qquad
+ r_j=2^{-j^2-10},\qquad c=1/4\qquad(j\ge1).
+\]
+In group $j$ take atoms $A_j,D_j,E_j$ of respective masses
+$r_j^{p_j-1},r_j,r_j$. Their total mass over all $j$ is less than
+$1/2$. The only nonzero entries of the uncorrected kernel are
+\[
+ B_j(A_j,D_j)=B_j(D_j,A_j)=c/r_j,\qquad
+ B_j(E_j,E_j)=c r_j^{-2/p_j}.
+\]
+The three row integrals are $c$, $c r_j^{p_j-2}$ and
+$c r_j^{1-2/p_j}$, all at most $c$. For $1\le q<u$,
+\[
+ \int B_j^q=c^q\left(2r_j^{p_j-q}+r_j^{2-2q/p_j}\right).
+\]
+For each such fixed $q$ the exponents are bounded away from zero
+for all sufficiently large $j$. At $q=1$ the integral is $O(r_j)$.
+The two alternating assignments to $A_j,D_j$ and the assignment
+entirely to $E_j$ give
+\[
+ t_j(\Theta,B_j)=c^9\left(2r_j^{4p_j-9}+r_j^{8-18/p_j}\right).
+\]
+Both exponents are uniformly positive since $p_j\ge p_1>9/4$.
+
+Every simple cycle uses two of the paths in full, so a proper
+subgraph has at most one cycle. For the direct sum $B$ of the
+$B_j$, integrating leaves costs at most one per leaf. A remaining
+cycle has finite density by \eqref{eq:mixed} with $p=2$ and all
+$\theta_e=1$, since $B\in L^2$. Connectedness of each tested
+subgraph with an edge again identifies its integral with the sum
+over the groups. This proves \eqref{eq:summable}.
+
+Merge $D_j,E_j$ and keep $A_j$ separate. An edge between the two
+cells now has value $c/(2r_j)$, and inside the merged cell the value
+is $c r_j^{-2/p_j}/4$. Putting both terminals in $A_j$ and all
+internal vertices in the merged cell gives a contribution
+\begin{align*}
+ r_j^{2(p_j-1)}
+ \left((2r_j)^2\left(\frac{c}{2r_j}\right)^2
+                 \frac{c r_j^{-2/p_j}}4\right)^3
+ =\frac{c^9}{64}\,r_j^{\,2(p_j-1)-6/p_j}.
+\end{align*}
+The exponent is negative with absolute value at least
+$2(u-9/4)/(j+1)$, since $2(t-1)-6/t$ vanishes at $u$ and has
+derivative greater than two. The contribution tends to infinity.
+In the uncorrected block before merging, a path from $A_j$ could not use the large entry
+at $(E_j,E_j)$ in its middle step. The averaging makes it available
+to all three paths.
+
+Lemma~\ref{lem:assemble} finishes the construction. The corrected
+$W$ belongs to $L^2$, and every cycle has critical exponent two,
+so Theorem~\ref{thm:exponents} gives the last assertion.
+\end{proof}
+
+\subsection*{The ordinary lower bound}
+
+For comparison, $\Theta$ satisfies the ordinary Sidorenko inequality
+by a short direct argument. Let $U$ be bounded, symmetric and
+nonnegative, $d=U\one$, and let $P_4$ denote the path on four
+vertices. H\"older's inequality applied to the cube roots of
+$U(x,y)d(x)d(y)$, $U(x,y)/d(x)$ and $U(x,y)/d(y)$ gives
+\[
+ \left(\int U\right)^3\le
+ \int U(x,y)d(x)d(y)\,d\mu(x)d\mu(y)=t(P_4,U),
+\]
+since each ratio has integral at most one. Set a ratio to zero
+when its denominator vanishes. On this exceptional set $U=0$ almost everywhere.
+Writing $U^{\circ3}$ for the threefold kernel composition,
+independence of the paths and Jensen's inequality give
+\[
+ t(\Theta,U)=\int (U^{\circ3})^3\,d\mu^2
+ \ge t(P_4,U)^3\ge\left(\int U\right)^9 .
+\]
+Monotone truncation extends this to nonnegative integrable kernels.
+In particular the lower bound for a regular kernel is one. It gives
+no upper bound on the increase caused by a finer observation than
+the one-cell partition.
+
+\begin{corollary}[KLS Problems 5--7 and 16]\label{cor:kls}
+For the single graph and kernel of Proposition~\ref{prop:theta},
+the partition-density is infinite and the ordinary density is finite.
+There is a normalized Markovian family of finite measures on induced
+subgraphs and the Markov space is $k$-loose for all $k\ge1$, but
+convergence on boxes fails along an exhausting sequence. Both
+dependence of the limit on the sequence and oscillation within one
+sequence occur.
+\end{corollary}
+
+\begin{proof}
+Take $\eta=W\,\mu^2$ from Proposition~\ref{prop:theta}. For an
+induced subgraph $\Theta[S]$, $S\subseteq V(\Theta)$, put
+\[
+ d\nu_S=W_{\Theta[S]}\,d\mu^S ,
+\]
+with unit mass on the unique labelling for $S=\varnothing$.
+These are the product
+formulas of \cite[Theorem~5.3 and Corollary~5.4, pp.~30--31]{KLS}.
+Here all measures are finite, even for noninduced subgraphs.
+We check the family conditions directly.
+
+For one vertex and one edge the measures are $\mu$ and $\eta$.
+Relabelling by an induced-subgraph isomorphism preserves the formulas.
+For $S\subseteq T$ and fixed labels $\mathbf x_S$, define the
+extension measure by
+\[
+ d\nu_{S,T,\mathbf x_S}
+ =\prod_{uv\in E(\Theta[T])\setminus E(\Theta[S])}
+       W(x_u,x_v)\,d\mu^{T\setminus S}.
+\]
+Integrating this measure against $\nu_S$ gives $\nu_T$, and its mass
+is finite for $\nu_S$-almost every $\mathbf x_S$ by finiteness of
+$\nu_T$. In particular the $S$-marginal of $\nu_T$ is absolutely
+continuous with respect to $\nu_S$. If $S=A\cap B$ and no edge joins
+$A\setminus S$ to $B\setminus S$, the remaining factors separate and
+\[
+ \nu_{S,A\cup B,\mathbf x_S}
+ =\nu_{S,A,\mathbf x_S}\otimes\nu_{S,B,\mathbf x_S}
+ \quad\text{for }\nu_S\text{-almost every }\mathbf x_S .
+\]
+This includes $S=\varnothing$. These checks give the normalized,
+decreasing, Markovian family of \cite[p.~8 and pp.~13--14, (9)]{KLS}.
+The following consequences concern Problems 5--7 on p.~63 and
+Problem 16 on p.~64 of \cite{KLS}.
+
+\smallskip\noindent\emph{Problem 5.}
+The partition-density of \cite[p.~45, (53)]{KLS} satisfies
+\[
+ \partden(\Theta,\eta)
+ :=\sup_{\calP}t(\Theta,W_{\calP})=\infty
+ \quad\text{while}\quad t(\Theta,\eta)=t(\Theta,W)<\infty .
+\]
+This answers both the bipartite Markov-space and graphon questions
+in the negative. The divergence gives, in particular, a partition
+violating monotonicity. Theorem~\ref{thm:step} then gives a finite
+regular witness to a strict inequality for the same graph.
+
+There is also a short independent route to a strict inequality
+for a different graph from Li and Xu \cite[Theorem~B, (1.3), p.~3]{LX}.
+They replace opposite pairs of edges of $K_4$ by paths of lengths
+$a,b,c$ where these positive integers are distinct and
+$2\max(a,b,c)<a+b+c$. For $(3,4,5)$ the resulting graph is bipartite
+and their finite regular kernels have densities tending to a number
+strictly below one. A one-cell partition gives one. Our example for
+$\Theta$ is independent of this result and retains the ordinary
+lower bound.
+
+\smallskip\noindent\emph{Problem 6.}
+The family just constructed meets the assumptions, yet the full
+label space, itself a box, has mass tending to infinity along
+$(\calG_j)$ in place of the finite target. Thus existence of the
+family does not ensure convergence on boxes.
+
+\smallskip\noindent\emph{Problem 7.}
+For any $k\ge1$, sample a center from $\mu$ and take $k$ conditionally
+independent steps from it. The joint law of the leaves has density
+\begin{equation}\label{eq:star}
+ s_k(y_1,\ldots,y_k)=\int_\Omega\prod_{i=1}^k W(x,y_i)\,d\mu(x)
+\end{equation}
+with integral one. This is $k$-looseness \cite[p.~9 and
+Lemma~5.2, p.~30]{KLS}. In particular $k=3$ works, the degrees
+are at most three, and the girth is six. The same failure on the
+full box disproves the proposed assertion. The stronger hypothesis
+of $(3,3)$-looseness for the corresponding bigraph approximation
+theorems \cite[Theorems~6.13 and 6.15, pp.~50 and 52]{KLS}
+fails here. Indeed, the assignment of one side of $K_{3,3}$ to
+$A_j$ and the other to $D_j$ gives a lower bound
+$c^9 r_j^{3p_j-9}$ for $\int s_3^3$, tending to infinity.
+
+\smallskip\noindent\emph{Problem 16.}
+Both existence questions have affirmative answers. The fine and
+coarse sequences have respectively a finite limit and an infinite
+limit. Their interleaving oscillates. On the interval one can
+also arrange oscillation with two distinct finite cluster values
+and no others, by Lemma~\ref{lem:assemble}.
+\end{proof}
+
+\section{The star exponent and Problem 4}\label{sec:star}
+
+For integers $k,l\ge2$, $(k,l)$-looseness in the setting of
+\eqref{eq:star} means $s_k\in L^l$. This condition concerns moments
+of one joint law, and requires a separate exponent calculation.
+
+\begin{proposition}\label{prop:star}
+For integers $k,l\ge2$ and $1\le q\le\infty$, every regular
+$W\in L^q$ has $s_k\in L^l$ if and only if
+\begin{equation}\label{eq:starthreshold}
+ q\ge q_0=1+\max(k,l)\left(1-\frac1{\min(k,l)}\right).
+\end{equation}
+In particular $\crit(K_{k,l})=q_0$.
+\end{proposition}
+
+\begin{proof}
+Tonelli gives
+\[
+ \int s_k^l=t(K_{k,l},W)=\int s_l^k .
+\]
+We may thus take $k\ge l$. Then $q_0=1+k(l-1)/l\ge l$.
+The sufficient direction is the row estimate of
+\cite[Lemma~5.5, p.~32]{KLS} followed by interpolation.
+Minkowski's integral inequality and the row integral one give
+\begin{align*}
+ \|s_k\|_l
+ &\le\int\|W(x,\cdot)\|_l^k\,d\mu(x)\\
+ &\le\int\left(\int W(x,y)^{q_0}\,d\mu(y)\right)^{
+                k(l-1)/(l(q_0-1))}d\mu(x)
+ =\int W^{q_0}\,d\mu^2 .
+\end{align*}
+The second line uses interpolation between $L^1$ and $L^{q_0}$
+on each row.
+
+Let $q<q_0$. When $q_0>2$, choose
+$\max(2,q)<a<q_0$. When $q_0=2$ set $a=2$.
+Take disjoint pairs of atoms of masses $r^{a-1},r$ for a
+geometrically decreasing sequence of $r$ in $(0,1)$ whose sum
+is less than $1/2$. Include one exterior atom for the remaining
+mass. Put $B=c/r$ between the members of each pair in both orders,
+zero elsewhere, with $c=1/4$. The row integrals are at most $c$.
+The contribution of each pair to $\int B^q$ is $2c^q r^{a-q}$,
+summable since $a>q$. Put $W=B+R_B$ as in \eqref{eq:repair}.
+Assigning the class of size $l$ to the first atom and the class of
+size $k$ to the second gives at least
+\[
+ c^{kl}r^{(a-1)l+k-kl}=c^{kl}r^{l(a-q_0)}
+\]
+per pair in the complete bipartite integral. This diverges upon
+summation, including at $a=q_0=2$. The identity for $\crit$ now
+follows from Theorem~\ref{thm:exponents}.
+\end{proof}
+
+\begin{corollary}[KLS Problem 4]\label{cor:star}
+For every integer $p\ge2$ there is a regular $L^p$ kernel that
+is not $(p+1,p)$-loose. For $p=1$ every regular kernel is
+$(k,1)$-loose for all integers $k\ge1$.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:starthreshold} put $k=p+1$, $l=q=p$ for any integer
+$p\ge2$. The required threshold is $p+1-1/p>p$. In particular, the stronger
+proposal in \cite[p.~63]{KLS} of a simultaneous guarantee for all
+$k$ fails already at this one value of $k$.
+For $p=1$ the integral of every $s_k$ is one.
+\end{proof}
+
+Proposition~\ref{prop:star} concerns a universal implication for one
+pair of indices. A classification of all simultaneous looseness
+profiles of individual Markov spaces is outside its scope.
+
+\section{Subdivisions and limits of the conclusions}\label{sec:scope}
+
+A subdivision here replaces each edge by a path of positive length,
+with new and mutually disjoint sets of internal vertices.
+
+\begin{corollary}\label{cor:subdivision}
+Let $R$ be connected. Every bipartite subdivision of $R$ satisfies
+the recovery conditions of Theorem~\ref{thm:recovery} if and only
+if $R$ has at most one simple cycle. If $R$ has at least two,
+one can force failure with every replacement path arbitrarily long.
+\end{corollary}
+
+\begin{proof}
+A tree has empty core and a connected unicyclic bipartite graph has
+an even cycle as its core. Subdivision preserves the number of simple
+cycles, giving sufficiency.
+
+For necessity we recall the degree restriction underlying
+\cite[Theorem~2.10(ii) and Remark~2.11, p.~7]{Hatami}.
+We give the form needed here directly. In any connected graph $F$
+with an edge satisfying the step inequality, the sum of the degrees
+at the endpoints must be constant over the edges.
+Indeed, use \eqref{eq:weakholder} with the same strictly positive
+kernel $U$ on a finite space on all edges except one, where we put
+$U+tV$ for an arbitrary symmetric $V$. Both signs of sufficiently
+small $t$ are allowed, and equality holds at zero. Differentiation
+shows that the integral with just the selected edge replaced by $V$
+equals the average of these integrals over all choices of edge.
+On the uniform two-point space $\{-1,1\}$ put $V(x,y)=x+y$ and
+$U=1+sV$ for $|s|<1/2$. The coefficient of $s$ in the selected
+integral counts edges adjacent to that edge, since two copies of
+$V$ have product integral one for adjacent edges and zero for
+disjoint edges. This proves the degree-sum restriction.
+
+When $R$ has at least two simple cycles its connected core has a
+vertex of degree at least three. Replace every edge by a path of
+even length at least four, exceeding any prescribed lower bound.
+The result is bipartite. Its core is the subdivision of the original
+core, since the trees attached to that core are still pruned and all
+vertices of the subdivided core survive. Inside the new core an
+internal edge has degree sum four and an edge at the high-degree
+vertex has degree sum at least five. Thus this core fails the step
+inequality and cannot be weakly norming.
+Theorem~\ref{thm:recovery} gives the asserted failure.
+\end{proof}
+
+The classification along exhausting sequences uses connectedness
+in the negative direction. For a disconnected graph, integrability
+requirements coming from a different component can constrain the
+large values available to the construction. The single-partition
+criteria in Theorem~\ref{thm:step} do not settle that issue.
+The results so far assume a one-step density. Their counterexamples
+also apply to questions quantified over all symmetric Markov spaces
+by belonging to this subclass.
+
+\section{Box convergence without a one-step density}\label{sec:singular}
+
+Suppose the transition itself is singular. Even a single edge
+can then obstruct total variation convergence from step densities.
+For a whole graph there is a further issue. One must specify
+which measure the partition counts should recover. We use a finite
+family on all induced subgraphs and prove convergence on fixed boxes.
+
+Let $P$ be a reversible Markov transition on $(\Omega,\mathcal B,\mu)$
+and $\eta(dx,dy)=\mu(dx)P(x,dy)$. On the cells $A,B$ of a partition
+$\calP$ put
+\[
+ W_{\calP}(x,y)=\frac{\eta(A\times B)}{\mu(A)\mu(B)}
+ \qquad(x\in A,\ y\in B).
+\]
+For a graph $H$ assume a family of \emph{finite} measures $\xi_S$
+on $\Omega^S$, one for each induced graph on $S\subseteq V(H)$.
+Use the following conditions from \cite[pp.~8, 13--14, (6)--(9)]{KLS}.
+For $S=\varnothing$ we take $\xi_S$ to have mass one on the
+singleton $\Omega^S$. Vertices have law $\mu$ and edges have law
+$\eta$. Whenever $S\subseteq T$, the projection of $\xi_T$
+on $S$ is absolutely continuous with respect to $\xi_S$. Write
+\[
+ \xi_T(dx_S,dy)=\xi_S(dx_S)N_{S,T}(x_S,dy)
+\]
+for a disintegration. Its kernel need not have mass one.
+If $S=U\cap V$ and no edge joins $U\setminus S$ to $V\setminus S$,
+require
+\begin{equation}\label{eq:induced}
+ N_{S,U\cup V}=N_{S,U}\otimes N_{S,V}
+ \qquad \xi_S\text{-almost everywhere}.
+\end{equation}
+Here $U\cup V$ can be a proper subset. In particular independent
+sets have product measure. Call such a family compatible.
+The requirement of finiteness on all induced subgraphs is explicit
+throughout this section.
+
+For a bipartite graph $F$ with a specified bipartition,
+a \emph{cut involution} is a nonidentity automorphism $\sigma$
+preserving the parts, with $\sigma^2$ the identity, for which the
+complement of the fixed set $Z$ splits as $A$ and $\sigma A$ with
+no edges between them. A fold fixes $A\cup Z$ and maps the other
+side by $\sigma$. Its opposite keeps $\sigma A$ instead.
+Edges in $Z$ are allowed. Call $F$ cut-percolating if some
+composition of folds maps all edges to a single edge, allowing
+the empty composition \cite[Definition~1.6(v), p.~4]{Rozhon}.
+
+\begin{theorem}[Recovery on boxes]\label{thm:boxes}
+Let $H$ be connected with $2$-core $K$.
+If $K$ is empty or is bipartite and cut-percolating, then for every
+reversible $P$, every compatible family and every exhausting sequence
+$(\calP_n)$,
+\begin{equation}\label{eq:boxes}
+  (W_{\calP_n})_H\,\mu^{V(H)}
+           \longrightarrow \xi_{V(H)}
+  \quad\text{on every fixed measurable box}.
+\end{equation}
+Conversely, if for all these choices the total masses on the left
+even have finite limits, then $K$ is empty or weakly norming.
+\end{theorem}
+
+\begin{corollary}[Using the cut-percolation classification]\label{cor:fold}
+Using Rozho\v n's Theorem~1.1, conditions (iii) and (v)
+\cite[pp.~2--4]{Rozhon}, universal box recovery in
+Theorem~\ref{thm:boxes} is equivalent to having empty or weakly
+norming core. The same criterion characterizes universal existence
+of finite limits of the masses under the hypotheses there.
+\end{corollary}
+\begin{proof}
+A nonempty core of a connected graph is connected with an edge.
+If weakly norming, it must be bipartite. Otherwise testing its norm
+on the nonzero adjacency kernel of a complete bipartite graph
+would give zero. By Theorem~\ref{thm:step} it satisfies the ordinary
+step inequality, in particular for symmetric $[0,1]$-valued kernels
+on the interval. This is precisely condition (iii) in
+\cite[Definition~1.6]{Rozhon}. The cited implication gives (v),
+the folds required in Theorem~\ref{thm:boxes}.
+Box convergence includes convergence of the total masses.
+The converse follows from the second assertion of the theorem.
+\end{proof}
+
+The external classification is used only in this corollary.
+We give the proof of Theorem~\ref{thm:boxes}, starting with the
+bound behind its sufficient condition.
+
+\subsection{Keeping an induced subgraph exact}
+
+Let $F$ be connected, bipartite, cut-percolating and have an edge.
+Write $V=V(F)$, $m=e(F)$. We apply the family conditions to $F$.
+They determine each measure uniquely whenever it exists. For three
+or more vertices choose two nonadjacent vertices, and use
+\eqref{eq:induced} on the two sets obtained by deleting one of them.
+Induction from independent sets and edges proves uniqueness and
+also invariance under isomorphisms of induced subgraphs.
+Compare \cite[Theorem~1.1]{KLS}.
+
+Take a nonnegative symmetric function $a$ given by a finite table
+on the pairs of cells of $\calP$. Use those values pointwise,
+also on pairs in a $\mu^2$-null set, since an edge law may be
+singular. Write $a_e=a(x_u,x_v)$ for $e=uv$ and use the same
+subscript for individual partition kernel entries.
+For $S\subseteq V$ let
+\[
+ B(S)=\int \prod_{e\in E(F)}a_e
+           \prod_{e\in E(F)\setminus E(F[S])}(W_{\calP})_e
+                  \,d\xi_S\,d\mu^{V\setminus S}.
+\]
+These quantities are finite. For $S$ independent this equals
+$B(\varnothing)=t(F,a W_{\calP})$, and the same holds when $S$
+consists of the ends of one edge. In the latter case all the
+other factors see only the partition cells at those two ends.
+
+For opposite folds $f,\bar f$ we have
+\begin{equation}\label{eq:fold}
+              B(S)^2\le B(f^{-1}S)B(\bar f^{-1}S).
+\end{equation}
+Indeed, let $D=S\cap Z$. On the wall $Z$ take
+$\xi_D\otimes\mu^{Z\setminus D}$ multiplied by all factors of the
+integrand on wall edges, each once. Denote this finite measure by
+$\rho$. Integrate on $A$ using the kernel
+$N_{D,D\cup(S\cap A)}$ at the wall labels, and independent $\mu$
+on $A\setminus S$, with all factors on edges incident to $A$.
+Call the result $g_A$ and define $g_{\sigma A}$ likewise.
+Equation~\eqref{eq:induced} gives $B(S)=\int g_A g_{\sigma A}\,d\rho$.
+The wall is fixed pointwise. Transport by $\sigma$ and apply the same
+equation with exact set $f^{-1}S$ to get
+$\int g_A^2\,d\rho=B(f^{-1}S)$, with the corresponding formula for
+the opposite side. All null exceptional sets for $D$ remain null
+under the wall measure. Cauchy--Schwarz proves \eqref{eq:fold}.
+
+Choose $S$ attaining the maximum, which we can suppose positive.
+We may take $S$ containing an edge, by the observation about
+independent sets. Every edge can be the final edge of a collapsing
+sequence. Indeed each fold maps an edge to an automorphic image,
+so all edges are in one orbit and we can conjugate the sequence.
+Collapse onto an edge in $F[S]$ and take inverse images of $S$
+through that sequence in reverse order. Equation~\eqref{eq:fold}
+preserves maximality at each step. The final inverse image contains
+every endpoint of every edge, hence all of $V$. We conclude
+\begin{equation}\label{eq:exact}
+             t(F,a W_{\calP})\le
+             \int\prod_{e\in E(F)}a_e\,d\xi_V .
+\end{equation}
+The zero maximum case gives the same result.
+
+We also need the ordinary step inequality for $F$.
+The proof of \eqref{eq:exact} works with $a=1$ and any bounded
+nonnegative symmetric kernel $U$ in place of the transition.
+Use $U_{F[S]}\mu^S$ at each $S$ and the partition average of $U$
+in place of $W_{\calP}$. The edge measure now need not be a
+probability. The product formulas give the same disintegration
+identities and the same equality at a single edge. Thus this
+step inequality requires no classification theorem.
+
+\subsection{A one-sided limit}
+
+Fix $a$ constant on cell pairs at stage $j$ of the exhausting
+sequence, and let $W_n=W_{\calP_n}$, $n\ge j$.
+The ordinary step inequality makes $t(F,aW_n)$ nondecreasing,
+and \eqref{eq:exact} bounds it above. We show convergence to that
+upper bound without a moment assumption on the star densities.
+
+Write the parts as $L,R$ and use $t_{L,R}$ when the edge kernel
+is read from $L$ to $R$ without requiring symmetry. Define
+\[
+ V_n(x,y)=\frac{P(x,\calP_n(y))}{\mu(\calP_n(y))},
+\]
+where $\calP_n(y)$ denotes the cell containing $y$. This is bounded
+for fixed $n$. For $k\ge n$, averaging $W_k$ in its second
+variable at stage $n$ gives the same kernel $V_{k,n}$ as averaging
+$V_n$ in the first variable at stage $k$, by integrating the
+transition over cell pairs.
+
+Take two copies of the space of masses $1/2$, put $aW_k$ between
+them and zero within each. Average on the first copy at stage $k$
+and on the second at stage $n$. By connectedness there are only
+two assignments of the parts to the copies that can contribute.
+The step inequality gives, after cancelling the common
+factor $2^{-|V|}$,
+\begin{equation}\label{eq:copycompare}
+ 2t(F,aW_k)\ge
+ t_{L,R}(F,aV_{k,n})+t_{L,R}(F,aV_{k,n}^{\mathsf T}).
+\end{equation}
+Let $k\to\infty$ first. On the right $V_{k,n}\to V_n$ in $L^1$
+and all kernels there have a common bound depending on $n$, so
+the integrals converge.
+
+To let $n$ grow, consider the star centred at $u\in L$ with
+neighbour set $N(u)\subseteq R$. Gluing at its centre gives the
+measure $\mu(dx)\prod_{v\in N(u)}P(x,dy_v)$. Multiply by
+$\prod_{v\in N(u)}a(x,y_v)$ and project to the leaves. This finite
+measure has a density $h_u$ relative to $\mu^{N(u)}$ by the
+projection condition on the unweighted star and independence
+of the leaf set. Include the remaining vertices of $R$ as isolated
+vertices, and join these enlarged stars over $R$. The common
+measure there is $\mu^R$. Hence
+\[
+       \int\prod_{e\in E(F)}a_e\,d\xi_V
+         =\int\prod_{u\in L}h_u(y_{N(u)})\,d\mu^R .
+\]
+The integral $t_{L,R}(F,aV_n)$ has the same representation with
+each $h_u$ replaced by its conditional expectation on the product
+partition at stage $n$. Indeed the cell probabilities of the steps
+are unchanged and $a$ is constant on each pair of cells.
+These expectations converge in $L^1$ individually. Their product
+converges in measure. Applying Fatou on an almost everywhere
+convergent subsequence realizing the lower limit of the integrals
+gives the required lower bound. The transposed term uses the other
+part for the centres and gives the same lower bound.
+Together \eqref{eq:exact} and \eqref{eq:copycompare} yield
+\begin{equation}\label{eq:weightlimit}
+             t(F,aW_n)\longrightarrow
+                       \int\prod_{e\in E(F)}a_e\,d\xi_V .
+\end{equation}
+This includes the total mass at $a=1$. The order of limits is
+important since the bound on $V_n$ need not persist as $n$ grows.
+
+\subsection{From edge weights to labelled boxes}
+
+Let $\zeta_n=(W_n)_F\mu^V$. First choose a stage $j$ and a cell
+$A_v$ of that stage for each vertex $v$. To distinguish vertices
+that may have the same cell, number $V$ by $1,\ldots,r$ and give
+every state an extra coordinate uniform on these $r$ numbers.
+Refresh that coordinate independently at every step. On each
+induced subgraph take the product of its original measure with
+independent uniform numbers at the vertices. This retains the
+family conditions. Refine the original partitions by the singletons
+in the new coordinate. The resulting step densities ignore the numbers.
+
+Apply \eqref{eq:weightlimit} on the new space. Use independent
+nonnegative variables as the values of $a$ on unordered pairs
+of colours, a colour being a cell at stage $j$ and a number.
+Both sides are polynomials of degree $m$ in a fixed finite set of
+variables. Pointwise convergence for positive variables gives
+coefficientwise convergence by interpolation on a grid of $m+1$
+distinct positive values per variable. Choose the monomial
+given by the edge pairs of the colours $(A_v,v)$. Every vertex
+belongs to an edge, so all $r$ colours must occur exactly once.
+The matching colour assignments then differ by automorphisms of $F$.
+By invariance the coefficient on the left is
+\[
+             |\operatorname{Aut}(F)|\,r^{-r}
+                        \zeta_n\left(\prod_v A_v\right).
+\]
+On the right replace $\zeta_n$ by $\xi_V$. This proves convergence
+for these boxes and by additivity for boxes of unions of cells.
+
+Write $M_n,M$ for the total masses of $\zeta_n,\xi_V$.
+If $A$ is a union of cells at stage $n$, take
+$a(x,y)=1+\one_{\{x\in A\ {\rm or}\ y\in A\}}$
+in \eqref{eq:exact}. With $D_A=\{\exists v:x_v\in A\}$,
+at least one factor is two on $D_A$ and all factors are one
+off $D_A$, so
+\begin{equation}\label{eq:marginaltail}
+ \zeta_n(D_A)\le M-M_n+(2^m-1)\xi_V(D_A).
+\end{equation}
+For $\mu(B)\le\delta$, $0<\delta<1$, take $A$ to be the union
+of the cells on which the conditional mean of $\one_B$ exceeds
+$\sqrt\delta$. Then $\mu(A)\le\sqrt\delta$. Since the one-point
+marginal density of $\zeta_n$ is constant on each cell,
+\[
+ \zeta_n\{x_v\in B\}\le\zeta_n(D_A)+\sqrt\delta\,M_n .
+\]
+Now $M_n\to M$ and the marginals of $\xi_V$ are absolutely
+continuous with respect to $\mu$. Equation~\eqref{eq:marginaltail}
+and absolute continuity for the first finitely many $n$ show that
+all the one-point marginals of $\zeta_n$ are uniformly absolutely
+continuous with respect to $\mu$. Approximate each side of an
+arbitrary fixed box in $\mu$-measure by a union of cells at a
+common fixed stage. The sum of the marginal errors controls the
+error on the box. This proves \eqref{eq:boxes} for $F$.
+
+\subsection{Restoring leaves and proving necessity}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:boxes}]
+If the core is nonempty, the preceding argument applies to it.
+For a tree start with a single vertex. In each case we have box
+convergence and uniform absolute continuity of the one-point
+marginals. Restore the deleted leaves one at a time.
+
+For a leaf with parent $v$, \eqref{eq:induced} gives a step from
+the parent. With $E_n$ denoting conditional expectation at stage
+$n$, the step at the partition level is $E_n P E_n$. A fixed test
+set $B$ at the leaf thus gives a factor $h_n=E_nPE_n\one_B$
+at $v$. These functions converge in $L^1(\mu)$ to $h=P\one_B$
+by contractivity and the strong convergence of $E_n$ there.
+All are between zero and one. Uniform absolute continuity of the
+parent marginals and boundedness of the total masses make the
+error of replacing $h_n$ by $h$ tend to zero. For $h$ use uniform
+approximation by simple functions and box convergence before adding
+the leaf. The old marginals are unchanged. For the new one, if
+$\mu(B)\le\delta$ then $\int h_n\,d\mu\le\delta$. The set
+$\{h_n>\sqrt\delta\}$ has $\mu$-measure at most $\sqrt\delta$,
+so the new marginals are also uniformly absolutely continuous.
+
+For necessity take the single density from Theorem~\ref{thm:recovery}
+if the core is nonempty and fails to be weakly norming. Every
+induced edge product is integrable, and the factorization in the
+proof of Corollary~\ref{cor:kls} works verbatim for $H$.
+The resulting compatible family has finite mass on every induced
+subgraph, yet one sequence of masses tends to infinity.
+\end{proof}
+
+\subsection{A singular example without the degree moment}
+
+Here is an application beyond direct use of the degree assumptions
+in \cite[Theorem~6.15, p.~52]{KLS}. It also illustrates why one
+might have a finite compatible family without the corresponding
+complete bipartite moment.
+
+\begin{proposition}\label{prop:cube}
+Let $F$ be the cube, presented with parts $L_1,\ldots,L_4$ and
+$R_1,\ldots,R_4$ and edges $L_iR_j$ for $i\ne j$.
+There is a reversible transition with singular one-step law, a
+compatible finite family for $F$, and a three-leaf density outside
+$L^3$. For every exhausting sequence the conclusion
+\eqref{eq:boxes} holds for this family.
+\end{proposition}
+\begin{proof}
+Simultaneously transposing $i,j$ in both parts gives a cut involution
+whose kept side can be $\{L_i,R_j\}$. It sends $L_j$ to $L_i$
+and $R_i$ to $R_j$ under the associated fold.
+First take $i=1$ and successively $j=2,3,4$. Then take $j=4$
+and successively $i=2,3$. All edges now map to $L_1R_4$.
+
+On a countable space take atom masses $r_j=2^{-j-2}$ for $j\ge1$
+and an exterior atom for the remaining mass. Use
+$c_j=r_j^{1/3}j^{-1/9}$ and put $B(j,j)=c_j/r_j$, zero elsewhere.
+As $c_j\le1/2$ we may use \eqref{eq:repair}. For a connected
+subgraph $D$ of $F$ with an edge the contribution of atom $j$ to
+$t(D,B)$ is
+\[
+              r_j^{v(D)-2e(D)/3} j^{-e(D)/9}.
+\]
+For a proper such subgraph at least one degree is less than three
+by connectedness of the cube, and all degrees are at most three.
+The power of $r_j$ is then positive. For the whole cube we get
+$j^{-4/3}$. Expanding against the bounded correction as in
+Lemma~\ref{lem:assemble} gives a finite compatible edge-product
+family. But for $K_{3,3}$ these diagonal terms are $1/j$, so
+the three-leaf density has infinite third moment.
+
+We describe the singular factor explicitly. On the product of
+uniform spaces of sizes $n=2,3,\ldots$, use independent walks on
+the loopless complete graphs, as in \cite[Example~6.20, p.~59]{KLS}.
+The one-step endpoints differ in every coordinate, a null event
+under independent labels since $\prod_{n=2}^M(1-1/n)=1/M$.
+We only need finiteness and compatibility for this factor. The
+following direct construction avoids any assumption of independence
+of leaves after the centre has been integrated out.
+
+At coordinate $n$ let $\xi_{S,n}$ be the ordinary measure for
+the induced graph $F[S]$ with one-step density
+$n\one_{\{x\ne y\}}/(n-1)$. Its mass $m_{S,n}$ is strictly positive
+by bipartiteness. Under independent labels the probability of
+any given edge collision is $1/n$, and of two distinct specified
+collisions is $1/n^2$, even for incident edges. The union bound
+and the first two inclusion-exclusion bounds give
+\[
+ m_{S,n}=(1-1/n)^{-e(F[S])}
+           (1-e(F[S])/n+O_F(n^{-2}))=1+O_F(n^{-2}).
+\]
+Use the finite positive measure
+\[
+ \xi_S=\left(\prod_n m_{S,n}\right)
+            \bigotimes_n (\xi_{S,n}/m_{S,n}).
+\]
+The required normalizations are immediate.
+
+For $S\subseteq T$ let $N_n$ be the extension kernel from $S$
+to $T$ at coordinate $n$, using just the additional edge factors,
+and write $d_n$ for its mass. On proper colourings of $S$,
+$d_n=1+O_F(1/n)$ uniformly, by the union bound on new collisions
+and the normalization of the new edges. Under the probability
+$\xi_{S,n}/m_{S,n}$ its mean is $b_n=m_{T,n}/m_{S,n}$.
+Consequently the independent products of $d_n/b_n$ through
+coordinate $M$ form a mean-one martingale bounded in $L^2$ under
+the normalized $\xi_S$. Indeed each second moment is
+$1+O_F(n^{-2})$ and the finitely many early ones are finite.
+As $\prod_n b_n$ is positive and finite, $\prod_{n=2}^M d_n$
+converges almost surely and in $L^1$ to a finite nonnegative $d$.
+
+Use as extension kernel the product of the probability kernels
+$N_n/d_n$, multiplied by $d$. If some $d_n=0$ set the extension
+to zero, and take an arbitrary probability wherever normalization
+of a factor is immaterial. The construction is measurable by
+testing cylinders. To verify disintegration, test the full measure
+on finitely many coordinates and integrate all other coordinates
+of the base labels. By $L^1$ convergence their factors give
+the product of the corresponding $b_n$'s. On the retained coordinates
+we have exactly the original disintegration. Thus the product
+with $\xi_S$ is $\xi_T$ and the projection is absolutely continuous.
+For a separation with base $S$, the coordinate kernels for the
+two extensions multiply. Their masses multiply too, so the same
+is true of the limiting masses almost surely. The normalized
+kernels factor wherever the limiting product is positive, and
+both sides are zero elsewhere. This proves \eqref{eq:induced}.
+
+Finally take the product of the countable transition and this
+singular one, with independent choices in the two factors.
+The induced measures and extension kernels multiply, retaining
+compatibility and finiteness. The one-step law is singular by
+projection to the second factor. Each factor has a three-leaf
+density since $F$ contains an induced three-leaf star and its
+leaves form an independent set. The product density has infinite
+third moment by the first factor and the unit integral of the
+second density. Theorem~\ref{thm:boxes} applies by the displayed
+folds. A higher pair of degree indices cannot supply the missing
+moment, by projection to three leaves and inclusion of $L^p$
+spaces on a probability space.
+\end{proof}
+
+We do not claim box convergence from finiteness of one mass alone,
+nor classify all families of sigma-finite induced measures.
+
+\subsection*{Origin of the arguments}
+
+The initial AI research developed the vertex-weight test, the
+single-partition arguments, the three-atom example and the recovery
+classification. Subsequent AI review proposed using the same
+tensor construction for every noncycle core in the negative direction. Section~\ref{sec:negative}
+uses that argument with the original strictness lemma. The reduction
+to the core before applying the mixed estimate in
+Section~\ref{sec:count} was made during manuscript preparation.
+The folding argument was also part of the original investigation.
+Its internal checks supplied the example with the cube. During
+manuscript preparation we gave the direct product-measure argument
+for the singular factor in Proposition~\ref{prop:cube}.
+The proofs here do not depend on other drafts in this project.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCCZ}
+C.~Borgs, J.~T.~Chayes, H.~Cohn and Y.~Zhao,
+\emph{An $L^p$ theory of sparse graph convergence I: Limits,
+sparse random graph models, and power law distributions},
+\href{https://arxiv.org/abs/1401.2906v4}{arXiv:1401.2906v4} (2014).
+
+\bibitem{DGHRR}
+M.~Dole\v zal, J.~Greb\'ik, J.~Hladk\'y, I.~Rocha and
+V.~Rozho\v n,
+\emph{Cut distance identifying graphon parameters over weak* limits},
+\href{https://arxiv.org/abs/1809.03797v5}{arXiv:1809.03797v5} (2021).
+
+\bibitem{GHL}
+F.~Garbe, J.~Hladk\'y and J.~Lee,
+\emph{Two remarks on graph norms},
+\href{https://arxiv.org/abs/1909.10987v1}{arXiv:1909.10987v1} (2019).
+
+\bibitem{Hatami}
+H.~Hatami,
+\emph{Graph norms and Sidorenko's conjecture},
+\href{https://arxiv.org/abs/0806.0047v1}{arXiv:0806.0047v1} (2008).
+
+\bibitem{KMPW}
+D.~Kr\'al', T.~L.~Martins, P.~P.~Pach and M.~Wrochna,
+\emph{The step Sidorenko property and non-norming edge-transitive graphs},
+\href{https://arxiv.org/abs/1802.05007v4}{arXiv:1802.05007v4} (2019).
+
+\bibitem{KLS}
+D.~Kunszenti-Kov\'acs, L.~Lov\'asz and B.~Szegedy,
+\emph{Subgraph densities in Markov spaces},
+\href{https://arxiv.org/abs/2206.04493v2}{arXiv:2206.04493v2} (2023).
+Journal version in \emph{Advances in Mathematics} \textbf{437}
+(2024), 109414,
+\href{https://doi.org/10.1016/j.aim.2023.109414}{doi:10.1016/j.aim.2023.109414}.
+
+\bibitem{LX}
+R.~Li and C.~Xu,
+\emph{Counterexamples to the KNRS conjecture from subdivisions of $K_4$},
+\href{https://hexagonmath.org/2612.01621v1}{Hexagon 2612.01621v1} (2026).
+
+\bibitem{Rozhon}
+V.~Rozho\v n,
+\emph{Classifying graph norms by cut-percolation},
+\href{https://hexagonmath.org/2612.00836v1}{Hexagon 2612.00836v1} (2026).
+
+\end{thebibliography}
+\end{document}

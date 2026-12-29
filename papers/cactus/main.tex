@@ -1,0 +1,801 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rooted counts and Cayley averages on bipartite subdivisions},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\cay}{\mathrm{Cay}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\dd}{\,d}
+\title{Rooted counts and Cayley averages\\ on bipartite subdivisions}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+We characterize cacti by three tests on all bipartite subdivisions
+of a finite simple graph. The first requires the normalized
+homomorphism density in every regular host of positive degree
+to be at least one after fixing any one vertex image. The other
+two use a nonnegative function on a finite group to define
+a Cayley kernel, with either choice of sides in each component.
+In one test, averaging the function over conjugacy classes must
+never increase the density. In the other, we require this for
+averaging over cosets of any normal subgroup. Each test alone
+characterizes cacti. For a fixed original root in a connected
+graph we obtain a more general block criterion. We also determine exactly
+which internal roots of a bipartite generalized theta graph
+allow arbitrarily small normalized densities. These tests
+impose additional conditions on a counting argument. Their failure
+does not imply failure of the ordinary Sidorenko inequality.
+\end{abstract}
+
+\section{Two tests with the same boundary}
+
+Fixing the image of one vertex makes it possible to glue lower
+bounds at a cut vertex. Averaging a function on a finite group
+can make a homomorphism count easier to estimate by giving the
+host additional symmetry. Both approaches work on a cycle.
+We ask what happens if every edge of a fixed graph may first
+be replaced by an arbitrarily long path. A theta graph then
+gives different obstructions to these two approaches.
+
+All graphs here are finite, simple and undirected. A subdivision
+replaces every edge by a path of positive integer length, all
+interior vertices new and distinct across the paths. A cactus
+is a graph in which each edge belongs to at most one simple cycle.
+The graph need not be connected.
+
+\subsection{Fixing a vertex image}
+
+A host $G$ is a regular graph of positive degree on $N$ vertices
+with edge density $p=2|E(G)|/N^2$. For a graph $H$, root
+$v\in V(H)$ and $x\in V(G)$ put
+\[
+  T_v(H,G;x)=
+   \frac{|\{\phi:H\to G\text{ a homomorphism with }\phi(v)=x\}|}
+        {N^{|V(H)|-1}p^{|E(H)|}} .
+\]
+Homomorphisms preserve edges and may identify vertices.
+Averaging over $x$ gives the usual ratio of the homomorphism
+density to the edge density raised to $|E(H)|$.
+
+We also use a finite probability space $(X,\mu)$ of positive
+atom masses and a symmetric Markov density $P$, meaning a
+nonnegative symmetric kernel with row integrals one.
+On fixing the root to $x$, integrate the edge factors
+$P(x_i,x_j)$ over independent labels of law $\mu$ at all other
+vertices. Denote the result by $T_v(H,P;x)$. Uniform measure and
+adjacency divided by $p$ give the preceding graph definition.
+Composition and inner products use $\mu$. Write $f_j$ for the
+kernel of $P^j$, $j\ge1$, and $J$ for the constant-one kernel.
+Thus $f_j$ is the integral for a path with both ends fixed.
+
+\begin{theorem}[A root on a theta graph]\label{th:theta}
+Let $H$ consist of at least two internally vertex-disjoint paths
+between distinct vertices $a,b$, all lengths of the same parity,
+at most one of length one. If the root $v$ is an endpoint $a$ or $b$,
+the infimum over hosts and root images is one.
+If $v$ is an internal vertex of one
+path, write the two distances from it to the ends \emph{along that
+path} as $r,r+d$ in increasing order, with $r\ge1,\ d\ge0$.
+Let $\ell_1,\ldots,\ell_k$ be the lengths of the other paths.
+The infimum of $T_v(H,G;x)$ over regular hosts and root images
+is zero exactly under the joint conditions
+\begin{equation}\label{eq:bad}
+ v\notin\{a,b\},\qquad 0<d<\min_i\ell_i,\qquad
+                      |\{\ell_1,\ldots,\ell_k\}|\ge2.
+\end{equation}
+In every other case the infimum is one. The same classification
+holds for the infimum over finite symmetric Markov densities.
+\end{theorem}
+
+For example take lengths $3,3,5$. At an internal vertex of a
+three-edge path the other lengths are distinct and the distance
+difference is one. The infimum is zero. At either endpoint the
+ratio is always at least one.
+
+A block of a connected graph is a maximal $2$-connected subgraph
+of order at least three or a bridge with its endpoints.
+For a fixed original vertex $o$ let $w_B$ be the entry vertex of a
+block $B$, namely $o$ when $o\in B$, and otherwise the unique
+vertex of $B$ through which one first reaches it from $o$.
+
+\begin{theorem}[A fixed original root]\label{th:fixed}
+For a connected graph $R$ with root $o$, the following are equivalent.
+\begin{enumerate}
+\item $B-w_B$ is a forest for every block $B$ of $R$.
+\item For every bipartite subdivision $H$ of $R$,
+$T_o(H,G;x)\ge1$ for all regular hosts and every $x$.
+\item The same lower bound holds for all finite symmetric Markov
+densities on these bipartite subdivisions.
+\item For every subdivision $H$ of $R$, with no bipartiteness
+restriction, $T_o(H,P;x)\ge1$ for every finite symmetric Markov
+density whose operator is positive semidefinite, and every $x$.
+\end{enumerate}
+If the first condition fails, for any prescribed minimum path
+length one subdivision using only even lengths above that minimum
+has infimum zero in each of the three tests. For the last test it
+suffices to use composition squares of symmetric Markov densities.
+\end{theorem}
+
+\subsection{Averaging on a finite group}
+
+For a bipartite graph $H$ with specified sides and a nonnegative
+function $a$ on a finite group $\Gamma$, write $t_{\cay}(H,a)$
+for the integral with independent uniform labels in $\Gamma$ at
+all vertices and factors $a(x^{-1}y)$ from left to right.
+We do not require $a$ to be invariant under inversion.
+Use the two averages
+\[
+  a^\cl(z)=\E_{g\in\Gamma}a(g^{-1}zg),\qquad
+  a^K(z)=\E_{g\in K}a(zg)
+\]
+where $K$ is a normal subgroup and all averages are uniform.
+
+\begin{theorem}[All roots and two averaging tests]\label{th:cactus}
+For a finite simple graph $R$ the following are equivalent.
+\begin{enumerate}
+\item $R$ is a cactus.
+\item On every bipartite subdivision $H$, for every vertex $v$
+including new vertices, $T_v(H,G;x)\ge1$ for every regular host
+and every image $x$.
+\item On every bipartite subdivision $H$ with either choice of sides
+in each component, for every finite group and nonnegative function,
+\begin{equation}\label{eq:cl}
+           t_{\cay}(H,a)\ge t_{\cay}(H,a^\cl).
+\end{equation}
+\item The comparison in \eqref{eq:cl} holds with $a^K$ in place
+of $a^\cl$ for every normal subgroup, with the same quantifiers.
+\end{enumerate}
+It suffices in condition 3 to test indicators of inverse-closed
+sets. In condition 4 it suffices to test indicators on elementary
+abelian groups of exponent two with $|K|=2$. If $R$ is not a
+cactus, each averaging test can be violated with an arbitrarily
+large minimum replacement length. For positive real functions
+the examples use fixed groups of orders $32$ and $8$, respectively.
+The restrictions to indicators need not preserve those group orders.
+\end{theorem}
+
+\paragraph{What these results compare.}
+For odd generalized theta graphs the usual lower bound is known,
+for instance \cite[Proposition~4.3]{ILL}. The rooted assertion here
+asks for each image in a regular host, while the smoothness framework
+of Li and Szegedy \cite[Definition~3.2]{LS} uses an averaged logarithm.
+The argument at the two endpoints is a direct extension of the
+three-path argument in \cite[\S10.1]{LX}.
+The group test in \eqref{eq:cl} is the full sufficient condition
+of Zhao \cite[Theorem~1.3]{Zhao} for the fixed-side inequality.
+We do not assert equivalence of the two tests on an individual
+subdivision, or necessity of either test for the ordinary inequality.
+
+\section{The positive rooted bounds for theta graphs}
+
+For the lower bounds first assume $P$ strictly positive.
+Approximation by $(1-\eta)P+\eta J$ and continuity of finite
+products remove this assumption. For a probability density $u$
+and any integer $s\ge0$,
+\begin{equation}\label{eq:jensen}
+     \int u\log(P^{2s}u)\dd\mu
+       \ge\int(P^s u)\log(P^s u)\dd\mu\ge0 .
+\end{equation}
+Use logarithmic Jensen, self-adjointness, then convexity of
+$x\log x$. The zero-th power is the identity and $0\log0=0$.
+At endpoint $a$ keep the shortest path density $f_h(x,\cdot)$
+as a probability density for the other endpoint. Each other
+length is $h+2s$, so \eqref{eq:jensen} gives a nonnegative
+expected logarithm for its factor. Jensen on the product gives
+the bound one. The argument at $b$ is identical.
+
+At an internal root the two endpoints have independent densities
+$\rho=f_r(x,\cdot)$ and $\sigma=P^d\rho$ when the two pieces of
+the rooted path are integrated on their own. The full quantity is
+\begin{equation}\label{eq:z}
+  Z_d(P,\rho)=
+       \int\rho(y)\sigma(z)\prod_{i=1}^k f_{\ell_i}(y,z)
+                         \dd\mu(y)\dd\mu(z).
+\end{equation}
+We have $\ell_i\equiv d\pmod2$. The following arguments hold for
+any probability density $\rho$.
+\begin{itemize}
+\item If $d=0$ then $\sigma=\rho$. Every $P^{\ell_i}-J$ is positive
+semidefinite since $\ell_i$ is even. The pointwise product of the
+$f_{\ell_i}$ also dominates $J$ as a quadratic form, by expansion
+about $J$ and the Schur product theorem. Indeed pointwise products
+of positive semidefinite kernels are Gram kernels of tensor products.
+Testing on $\rho$ gives at least one.
+\item If every other length equals $L$, Jensen with respect to
+$\rho\mu\otimes\sigma\mu$ gives a lower bound
+$\langle \rho,P^{d+L}\rho\rangle^k\ge1$ since $d+L$ is even.
+\item If $h=\min_i\ell_i\le d$, use the probability with density
+$\rho(y) f_h(y,z)$ in \eqref{eq:z}. At each $y$, every remaining
+path factor has nonnegative expected log by \eqref{eq:jensen}.
+The $z$ marginal has density $P^h\rho$ and
+$\sigma=P^{d-h}P^h\rho$. Applying \eqref{eq:jensen} again, now
+with $2s=d-h$, gives the same for $\sigma$. Jensen proves the bound.
+\end{itemize}
+The constant kernel attains one. For graph hosts use complete
+graphs of increasing order. With a fixed root label the probability
+of a collision on any specified edge is $1/N$, so the numerator
+after division by $N^{|V(H)|-1}$ and the normalization $p^{|E(H)|}$
+both tend to one.
+
+\section{Making an internal root deficient}
+
+Suppose \eqref{eq:bad} holds. We first make the product in
+\eqref{eq:z} small for an engineered endpoint distribution.
+The construction uses different powers of one operator. Their
+pairings on the entire space can be nonnegative while the relevant
+pairings on a proper subset have the opposite sign.
+
+\subsection{Specifying projected powers}
+
+Let $p_i=\ell_i-d$, positive even integers. Let
+$q_1<\cdots<q_b$ be the distinct values among them, $b\ge2$.
+Choose real numbers $\alpha_{q_j}$, not all zero, such that
+$\sum_i\alpha_{p_i}=0$, using opposite signed inverse multiplicities
+on the first two values and zero on the rest. Then
+\[
+        \sum_{i<i'}\alpha_{p_i}\alpha_{p_{i'}}
+                    =-\tfrac12\sum_i\alpha_{p_i}^2<0 .
+\]
+
+Split a finite probability space into $S,S^c$, each of mass
+$1/2$. Put three equal atoms in $S$ and $b+1$ equal atoms in
+$S^c$. Write $Q$ for multiplication by $\one_S$.
+Choose orthonormal mean-zero functions $e_0,e_1$ supported on $S$.
+For the least atom mass $\mu_*$ choose $0<z<\mu_*/2$ and let
+$\lambda_j=z^j$. Fix $c>0$ with $bc^2<1/2$. Solve
+\begin{equation}\label{eq:van}
+       c\sum_{j=1}^b u_j\lambda_j^{q_i}=\alpha_{q_i}
+                     \qquad(1\le i\le b).
+\end{equation}
+The coefficient matrix, apart from $c$, consists of the first
+through $b$-th powers of the distinct nonzero numbers $z^{q_i}$
+and is invertible by the Vandermonde determinant.
+
+For small $\beta>0$ choose orthonormal functions $w_1,\ldots,w_b$
+with mean zero on each of $S,S^c$ and
+$Qw_j=\beta u_j e_0+c e_1$. Indeed the Gram matrix of these
+specified projections is positive semidefinite with trace
+$\beta^2\sum_j u_j^2+bc^2<1$. The difference from the identity
+is realized as a Gram matrix on the $b$-dimensional mean-zero
+space on $S^c$. Put
+\[
+             P_0=J+\sum_j\lambda_j w_j\otimes w_j .
+\]
+Here $w\otimes w$ denotes the product of function values.
+By Bessel applied to the normalized atom indicators and by
+Cauchy--Schwarz, the perturbation at each pair has modulus at most
+$z/\mu_*<1/2$. Thus $P_0$ is strictly positive, symmetric and Markov.
+For $\eta=2\one_S$ we have $P_0\eta=1$. Moreover
+\begin{equation}\label{eq:project}
+ QP_0^{p_i}e_0
+    =\beta\alpha_{p_i} e_1+
+                 \beta^2\left(\sum_j u_j^2\lambda_j^{p_i}\right)e_0
+\end{equation}
+by \eqref{eq:van} and orthonormality.
+
+Consider the two densities $\rho_\pm=\eta\pm t e_0$, positive
+on $S$ and zero outside for sufficiently small $t>0$. Set
+\[
+ Z_*=\frac12\sum_{\sigma\in\{+,-\}}
+             \int\eta(y)\prod_i(P_0^{p_i}\rho_\sigma)(y)\dd\mu(y).
+\]
+This is an even polynomial in $t$ with constant term one.
+By \eqref{eq:project} its quadratic coefficient is
+\[
+ 2\sum_{i<i'}\langle QP_0^{p_i}e_0,QP_0^{p_{i'}}e_0\rangle
+           =-\beta^2\sum_i\alpha_{p_i}^2+O(\beta^4).
+\]
+Fix $\beta$ making this negative and then $t>0$ so small that
+the densities have the stated signs and $Z_*<1$.
+
+\subsection{A finite extension of a transition}
+
+We explain how to realize these densities as the first steps of
+several paths. Start from a finite symmetric Markov density $P$
+with positive atom masses $\mu$. To its joint probabilities
+$\mu(x)\mu(y)P(x,y)$ append new states $u$ by adding
+$\xi m_u\pi_u(y)$ at both $(u,y)$ and $(y,u)$, for $y$ old.
+The $m_u>0$ sum to one and each $\pi_u$ is a probability on the
+old states. Use no mass between new states and divide the whole
+array by $1+2\xi$. Denote its marginal by $\mu'$ and use the
+density with respect to $(\mu')^2$ as the new kernel. This makes
+the exact one-step probability from $u$ equal to $\pi_u$.
+
+As $\xi\downarrow0$ with the old space fixed, the old atom masses
+and old kernel entries tend to their original values. The new-to-old
+entries equal $\pi_u(y)/\mu'(y)$ and stay bounded. Each new mass
+tends to zero. In a finite edge integral with specified starting
+states in this layer, every term using a new state at any other
+integrated vertex therefore vanishes in the limit. The first step
+from a specified starting state uses precisely $\pi_u$.
+These observations also apply when the starting states are sampled
+with fixed probabilities on the new layer.
+
+Append two states $+,-$ to $P_0$, each with $m_u=1/2$ and one-step
+law $\rho_\pm\mu$. Add another $d-1$ layers of two states each,
+taking each new state to the previous state of the same sign
+with probability one. At the end use as $\rho$ in \eqref{eq:z}
+the density of the uniform probability on the last two states,
+relative to the resulting reference distribution.
+
+To evaluate \eqref{eq:z}, choose two independent signs at the last
+layer. Use the first as the starting point $y$ of all the
+$\ell_i$-paths and from the second take $d$ steps to $z$.
+Equivalently this last walk gives the law with density $P^d\rho$
+for $z$ by reversibility. All bounds on new entries are for one
+layer with the older masses fixed. They need not be uniform as
+older masses vary. Take iterated limits of the new masses
+starting with the last layer. At each of the last $d-1$ layers
+we remove one deterministic step on each path. After the first
+layer is removed, $z$ has law $\eta\mu$ because the second sign
+was averaged. Conditional on the first sign $\sigma$ the other
+paths start independently with law $\rho_\sigma\mu$ and have
+$p_i$ steps remaining to $z$, giving the factors
+$P_0^{p_i}\rho_\sigma$. All $p_i>0$. Thus the iterated limit
+is $Z_*<1$. Choose the positive masses successively from the
+oldest added layer to the newest, sufficiently small at each
+stage to retain strict inequality. This gives $Z_d(P,\rho)<1$
+on one fixed finite space.
+
+Finally add a single state stepping uniformly to those last two
+states, and $r-1$ further single states stepping to their respective
+predecessors. Fix the root at the last state. Its two paths of
+lengths $r,r+d$ have independent endpoints before inserting
+the other path factors. The same iterated limit, removing newest
+layers first, gives \eqref{eq:z} with the $\rho$ just obtained.
+Hence positive masses can be fixed so that the rooted count is
+below one. A small mixture with $J$ makes the kernel strictly
+positive while preserving the deficit. Tensor powers, with the
+root fixed at the corresponding tuple, raise the count to the
+same powers. The infimum over Markov densities is therefore zero.
+
+\subsection{Passing to simple regular graphs}
+
+\begin{lemma}\label{lem:regular}
+For a fixed finite simple rooted pattern, if the infimum over
+finite symmetric Markov densities and root labels is zero, the
+infimum over simple regular hosts of positive degree and root
+images is also zero.
+\end{lemma}
+\begin{proof}
+Start with an arbitrarily small rooted count. Approximate the
+symmetric joint probability array by a rational symmetric one,
+using its marginal as the new reference probability. Positive
+marginal masses persist and the rooted integral varies continuously.
+Split atoms into copies proportional to their masses. This gives
+a rational symmetric density $P$ on a uniform space of size $b_0$
+with the same new count at any chosen copy of the root image.
+
+Choose a rational $\lambda>0$ with all entries of $B=\lambda P$
+less than one. Replace each state by $N$ copies indexed by
+$\mathbb Z/N\mathbb Z$, for $N$ running through even multiples
+of all denominators so that every $NB_{ij}$ is even.
+Between distinct blocks $i<j$ choose uniformly a set of $NB_{ij}$
+differences, using the negative set in reverse. Within block $i$
+exclude $0,N/2$ and choose uniformly $NB_{ii}/2$ pairs of opposite
+differences. This is possible for large $N$. Use independent choices
+for the unordered block pairs, including diagonal pairs, and join
+copies if the difference is allowed. The graph is simple and regular
+of degree $\lambda N b_0$, with edge density $\lambda$.
+
+Fix the root image at index zero of its chosen block and take the
+other vertex labels independently uniformly. Conditional on their
+blocks, the probability of a forbidden diagonal difference or
+a collision of required differences for two edges using the same
+block pair is $O_H(1/N)$, counting collisions up to sign within
+diagonal blocks. Indeed two distinct simple edges have a nonroot
+vertex used by only one of them. Expose this index last.
+Away from these events the probabilities for each block pair are
+sampling probabilities without replacement, tending to the products
+of the corresponding $B_{ij}$. Averaging over the finitely many
+block assignments and dividing by the fixed $\lambda^{|E(H)|}$
+shows that the expected normalized rooted count tends to the
+chosen count for $P$. A realization no larger than its expectation
+suffices.
+\end{proof}
+
+Lemma~\ref{lem:regular} completes Theorem~\ref{th:theta}.
+
+\section{One specified root in a subdivision}
+
+\subsection{A block made acyclic by the root}
+
+\begin{lemma}\label{lem:forest}
+Let $H$ be connected with $H-o$ a forest. If $H$ is bipartite or
+the symmetric Markov density $P$ has positive semidefinite operator,
+then $T_o(H,P;x)\ge1$ at every $x$.
+\end{lemma}
+\begin{proof}
+We may assume $P$ strictly positive by mixing with $J$, which also
+preserves positive semidefiniteness. Fix $x$ and write
+$\rho_j=f_j(x,\cdot)$, $D_j=\int\rho_j\log\rho_j\dd\mu$.
+For each vertex $u\ne o$ prescribe marginal density $\rho_{d_u}$
+where $d_u$ is its distance from $o$. Orient edges between different
+levels away from the root, taking $d_o=0$. Their distance increments
+are one. Let $b_u$ count such incoming edges, including edges from
+$o$. Each $b_u\ge1$.
+
+For an oriented edge $uv$ away from the root with $u\ne o$, prescribe
+joint density $\rho_{d_u}(y)P(y,z)$. The marginals are correct and
+\begin{equation}\label{eq:profit}
+ \E\log P(Y_u,Y_v)-I(Y_u;Y_v)=D_{d_v},
+\end{equation}
+where $I$ is mutual information, the relative entropy from the product
+of the two marginal laws. For a root edge the expected log entry
+alone is $D_1$.
+
+Edges within a level are absent for bipartite $H$. In the other
+case take the common marginal density $\rho$. There is a positive
+function $a$ with $a(Pa)=\rho$ pointwise. Indeed minimize
+\[
+          \tfrac12\langle e^u,P e^u\rangle-\int \rho u\dd\mu
+\]
+over real functions on the finite space. The diagonal terms have
+strictly positive coefficients and the off-diagonal terms are
+nonnegative. The sum of the diagonal terms and the linear term
+is a sum of functions of individual coordinates each tending to
+infinity in both directions. A minimum therefore exists, and
+differentiation gives the equation for $a=e^u$.
+Use joint density $a(y)P(y,z)a(z)$. Then
+$1=\langle a,Pa\rangle\ge(\int a\dd\mu)^2$ since $P\succeq J$.
+The left side of \eqref{eq:profit} for this pair equals
+\[
+         2\int\rho\log(\rho/a)\dd\mu
+                \ge -2\log\int a\dd\mu\ge0
+\]
+by relative entropy from the normalized density proportional to $a$.
+
+Root each component of $H-o$ arbitrarily. Generate its labels by
+starting with the specified marginal at its root and drawing children
+independently given their parent using the prescribed pair laws.
+This order need not follow the earlier orientations. Use independent
+components. All required pairs in the forest have the stated laws.
+The log density from the independent reference labels is a sum
+of log marginal densities and log pair densities relative to their
+marginal products, by the tree factorization. Its expectation is
+$\sum_{u\ne o}D_{d_u}$ plus the sum of the forest edge mutual
+informations. Changing to this law in the rooted integral and
+using logarithmic Jensen now yields
+\[
+                  \log T_o(H,P;x)\ge
+                           \sum_{u\ne o}(b_u-1)D_{d_u}\ge0
+\]
+by \eqref{eq:profit} and the within-level estimates.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{th:fixed}]
+Split a graph at a cut vertex by keeping that vertex with each
+component after deletion. A $2$-connected subgraph cannot cross
+the split, and an edge is a bridge on its side precisely when it
+was a bridge before the split. Iteration gives the blocks.
+The parts meet only at single vertices, which also proves uniqueness
+of the entry to each block viewed from $o$.
+
+Subdivision preserves $2$-connectivity of a block. On deleting
+an original vertex, the remaining fragments reach the other ends.
+On deleting a path interior vertex, an alternative route connects
+the original ends. Bridges subdivide into chains of bridges.
+Removing an entry vertex from a subdivided block satisfying
+condition 1 leaves a subdivision of a forest with path fragments
+attached, still a forest. Integrate the outermost blocks first,
+holding the entry label fixed in each. Lemma~\ref{lem:forest}
+gives at least one at each step, both for bipartite graphs and
+for arbitrary subdivisions with positive semidefinite $P$.
+This proves the two kernel assertions and hence the regular host
+assertion. The isolated single root gives the empty product one.
+\end{proof}
+
+\subsection{A theta graph away from a cycle}
+
+\begin{proof}[Necessity in Theorem~\ref{th:fixed}]
+Choose a block $B$ with a cycle $C$ avoiding its entry $w$.
+There are two paths from $w$ to distinct vertices $a,b$ of $C$
+with no other common vertices and no interiors in $C$.
+Here is a direct two-path argument. Add a sink adjacent to all
+vertices of $C$, and split each original vertex except $w$ into
+an entrance and exit joined by a directed arc of capacity one.
+Use arcs of capacity two for both directions of old edges
+(from exits to entrances) and for connections to the sink.
+Use $w$ as a single source vertex. A cut of capacity less than two
+would disconnect $w$ from the cycle by removing at most one original
+vertex other than $w$, impossible by $2$-connectivity. Two integral
+units can be sent. Indeed start at zero and augment one unit along
+a residual path whenever possible, allowing cancellation on used
+arcs. If this stops early, reachable vertices give a cut whose
+forward arcs are saturated and whose backward arcs carry no flow,
+so its capacity is the flow value. Decompose two units into paths
+after deleting cycles and stop at first contact with $C$. The unit
+vertex capacities give the assertion.
+
+The two arcs of $C$ and the route through $w$ form a theta graph.
+If $o\ne w$ attach a simple path from $o$ to $w$ avoiding $B$ until
+its end. Choose positive even lengths for all used original edges
+above the prescribed minimum. Make the two lengths from $w$ along
+its route equal to $r,r+2$ for some sufficiently large even $r$.
+Choose distinct even lengths greater than two along the two arcs
+of $C$. These choices concern totals on edge-disjoint segments,
+so one can first give all edges a common even lower bound and
+then increase one on each segment. Fix the length of the root
+path as well. Call this partial subdivision $F$.
+
+Temporarily subdivide every edge of $F$ once more to double each
+length. On the doubled theta graph the difference at $w$ is four,
+and the two other lengths are distinct and greater than four.
+Theorem~\ref{th:theta} gives a finite Markov density and a label at
+$w$ with rooted value below one. To account for the doubled root
+path, if present, append one new state per step by the construction
+of Section~3. The first new state moves deterministically to the selected
+label at $w$, and the others to their respective predecessors.
+Fix $o$ at the last state. Removing the added layers in the iterated
+limit gives the previous deficient value. Thus some choice of
+positive masses keeps the strict inequality. A small mixture with
+$J$ yields a strictly positive Markov density $Q$ with the same
+strict inequality.
+
+Integrating out the vertices added in the doubling step gives
+a deficiency for $F$ with $P=Q^2$, now positive semidefinite.
+Its powers converge uniformly to $J$. In fact write
+$P=\delta J+(1-\delta)P'$ for small $\delta>0$ with $P'$ Markov.
+Then $P^h-J=(1-\delta)^h((P')^h-J)$, with the bracket bounded on
+this fixed finite space by positivity of the atom masses.
+This use of long paths to suppress the effect of other edges
+also occurs in \cite[\S10.2]{LX} for a different counting problem.
+Give all unused original edges sufficiently large even lengths.
+Their path densities tend uniformly to one, so the full subdivision
+$H$ still has a deficit. All original vertices can be put in one
+bipartition class since all replacements have even length.
+Tensor powers retain the composition-square representation and
+give infimum zero. Lemma~\ref{lem:regular} transfers this conclusion
+to regular graph hosts with the same fixed $H$.
+\end{proof}
+
+\begin{proof}[Equivalence of conditions 1 and 2 of Theorem~\ref{th:cactus}]
+A cactus has only bridge and cycle blocks. To see this, if a
+$2$-connected block has more than a chosen cycle, there is a chord
+or a path through an outside component between two distinct cycle
+vertices, since a unique contact would be a cut vertex. This
+would give cycles sharing edges. Subdivisions preserve the block
+description. Whichever root is chosen, each entry deletion leaves
+a forest in its block, so the preceding proof applies even to a
+new root.
+
+Conversely in a noncycle $2$-connected block there is a cycle
+missing a vertex of the block. Start with any cycle. If it spans
+the block then there is a chord giving a smaller cycle. Choose
+a missed original vertex as root and apply Theorem~\ref{th:fixed}.
+For a disconnected graph the positive assertion follows by averaging
+a root in every other nontrivial component and multiplying.
+For a failure keep the strictly deficient positive kernel on the
+bad component and give every edge of the others large even lengths.
+Their contributions tend to one. As before tensor powers and
+Lemma~\ref{lem:regular} finish the argument.
+\end{proof}
+
+\section{Averaging a group kernel}
+
+\subsection{The positive comparison}
+
+Cayley kernels are invariant under simultaneous left translation,
+so fixing any one vertex label does not change the integral.
+Consequently the integral factors over the blocks. Every bridge
+contributes $\E a$, unchanged by either average. Every even cycle of
+length $2k$ contributes $\Tr((W_a W_a^*)^k)=\|W_a\|_{\Sch_{2k}}^{2k}$
+where $W_a(x,y)=a(x^{-1}y)$ and the norm is the $\ell^{2k}$ norm
+of the singular values with uniform probability inner product.
+Indeed the orientations alternate around the cycle. Conjugating
+the group argument amounts to simultaneously permuting both
+variables by right translation. Translating just the argument
+on the right amounts to permuting only the second variable.
+Each resulting operator has the same singular values.
+
+For clarity, convexity of the Schatten norm used here follows by
+duality. For $p=2k$ and conjugate $p'$, the trace pairing of two
+matrices is bounded in modulus by the product of their $\Sch_p$
+and $\Sch_{p'}$ norms. Expand in two singular decompositions.
+The matrix of absolute products of the two overlaps of the
+orthonormal systems has row and column sums at most one by
+Cauchy--Schwarz. Apply weighted H\"older to the two singular value
+lists. Equality in the dual norm formula follows by taking the same
+singular vectors and normalized $(p-1)$-st powers of the singular
+values for a nonzero matrix. Thus averaging cannot increase the
+norm. Multiplying the block comparisons proves both assertions for
+cacti.
+
+\subsection{The first nonzero coefficient on a theta graph}
+
+Suppose $R$ is not a cactus. Choose two simple cycles sharing an
+edge. One has a segment outside the other with distinct ends on it,
+giving three internally disjoint paths between those ends when
+combined with the two arcs. Subdivide the three paths to have
+distinct large odd total lengths $\ell_1<\ell_2<\ell_3$.
+This gives a bipartite theta graph $F$. Each original edge length
+can exceed a prescribed minimum by choosing sufficiently large
+totals and putting any final adjustment on one edge of each path.
+
+On $D=(\mathbb Z/2\mathbb Z)^2$ take the two coordinate sign
+characters $\chi,\psi$ and choose
+\[
+             2^{-1/\ell_1}<r<2^{-1/\ell_2},\qquad
+             b=1-r\chi-r\psi .
+\]
+Use convolution $(f*g)(x)=\E_y f(y)g(x-y)$ with uniform probability
+on the additive group, and write $b_j$ for the $j$-fold convolution.
+Since distinct characters convolve to zero and each sign character
+is idempotent under convolution, $b_j=1-r^j(\chi+\psi)$ for odd $j$.
+Thus
+\begin{equation}\label{eq:opposite}
+                   b_{\ell_1}(0)<0<b_{\ell_2}(0).
+\end{equation}
+
+For $0<\epsilon<1$ let $q=(1-\epsilon)|D|\one_{\{0\}}+\epsilon$
+and let $q_j$ be its convolution powers. Use the direct product
+$K$ of $D$ and one or two further sign coordinates with
+componentwise multiplication on the signs. In the first case set
+$h(u)=u_1$, in the second $h(u)=u_1-u_2$. Set
+\[
+                      f(x,u)=q(x)+t b(x)h(u).
+\]
+It has mean one and is positive for sufficiently small $t>0$
+after $\epsilon$ is fixed. For odd $j$ its convolution power is
+\[
+                  f_j(x,u)=q_j(x)+t^j b_j(x)h(u)
+\]
+by orthogonality on the extra coordinates. In this subsection
+$f_j$ is a function of the group argument. All elements of $K$
+are self-inverse, so reversing an edge is harmless. Integrating
+path interiors gives
+\[
+   t_{\cay}(F,f)=\E_{x,u}
+            \prod_{i=1}^3\big(q_{\ell_i}(x)+
+                               t^{\ell_i}b_{\ell_i}(x)h(u)\big).
+\]
+The constant term equals $t_{\cay}(F,q)$, with $q$ extended
+independently of $u$. The single-perturbation terms have zero mean.
+The lowest remaining degree is $\ell_1+\ell_2$, with coefficient
+\[
+           \E h^2 \ \E_x b_{\ell_1}(x)b_{\ell_2}(x)q_{\ell_3}(x).
+\]
+As $\epsilon\downarrow0$ this tends to
+$\E h^2\, b_{\ell_1}(0)b_{\ell_2}(0)<0$. Choose $\epsilon$ and then
+$t$ so that $f>0$ and
+\begin{equation}\label{eq:reverse}
+                  t_{\cay}(F,f)<t_{\cay}(F,q).
+\end{equation}
+
+Extend the bipartition of $F$ arbitrarily to the other original
+vertices of $R$. Replace unused edges by sufficiently long paths
+of compatible parity. Since $f,q$ are strictly positive with mean
+one, their convolution powers tend uniformly to one by the same
+constant-mixture argument as in Section~4. Thus \eqref{eq:reverse}
+persists on some full bipartite subdivision $H$.
+For one extra sign, $|K|=8$ and $q$ is exactly the coset average
+over the order-two subgroup changing that sign. This proves the
+reverse implication for the coset comparison with positive functions.
+
+\subsection{Conjugation and indicators}
+
+With two extra signs, extend the group $K$ by the involution
+swapping the two signs to form a semidirect product $\Gamma$
+of order $32$. Extend $f$ by zero outside $K$ and call the result
+$a$. Conjugation by $K$ is trivial on $K$ and the other coset
+interchanges the two signs. Consequently $a^\cl$ is $q$ on $K$
+and zero outside. Both functions are inverse-invariant.
+For any contributing labelling, each connected component has all
+its labels in one left coset of $K$. On a fixed such coset, common
+left translation reduces the calculation to $K$. Thus
+\[
+  t_{\cay}(H,a)=2^{c(H)-|V(H)|}t_{\cay}(H,f)
+\]
+where $c(H)$ is the number of components and the right integral
+uses $K$. The same factor occurs for $a^\cl,q$. The strict
+comparison survives adding a sufficiently small positive constant
+to $a$, giving a strictly positive function on $\Gamma$.
+
+For either strict reversal take its finite group $G$ and rescale
+the inverse-invariant function $a$ by a common positive factor
+to lie in $[0,1]$, preserving strictness by homogeneity.
+Take a direct product with a large elementary abelian group $U$
+of exponent two. For every inverse pair $(z,u),(z^{-1},u)$,
+including singletons, independently include the pair in a random
+set with probability $a(z)$. For the coset comparison use the
+old subgroup times the trivial subgroup of $U$.
+Both averaging operations preserve the $U$ coordinate.
+With independent uniform vertex labels the $U$ differences for
+two distinct edges coincide with probability $1/|U|$ by exposing
+a vertex belonging to one edge alone. Fix the vertex labels
+outside this union of collision events. With respect to the random
+choice of the set, the factors across all edges are independent even
+for the averaged functions, since their $U$ differences are
+distinct. Their conditional expectations are the original function or its
+prescribed average, respectively. All values are at most one, so
+both expected integrals differ from their target values by
+$O_H(1/|U|)$. For large enough $U$ the expected difference remains
+strictly negative. One inverse-closed set gives that reversal.
+In the coset case the product group still has exponent two and
+the subgroup still has order two. This completes
+Theorem~\ref{th:cactus}.
+
+\section*{Scope and origin}
+
+The rooted construction uses low-mass states at the chosen root.
+A small value at that root need not imply a small average over
+the root. The group construction violates the comparison already
+on an odd generalized theta graph, which satisfies the ordinary
+lower bound by \cite[Proposition~4.3]{ILL}. Zhao notes after
+\cite[Theorem~1.3]{Zhao} that a more restricted comparison on
+symmetric groups for indicators of products of two subgroups
+suffices in the proof. We do not refute that restricted test.
+The comparison here also differs from a lower bound on the
+averaged kernel itself.
+
+The root classification and both group obstructions arose in
+the original AI investigation. Here the two results are presented
+together to distinguish their quantifiers. The two-path argument
+includes the short flow proof of the needed case of the vertex
+form of Menger's theorem. We do not claim priority.
+
+\begin{thebibliography}{9}
+\bibitem{ILL}
+S. Im, R. Li and H. Liu, \emph{Sidorenko's conjecture for
+subdivisions and theta substitutions},
+\href{https://arxiv.org/abs/2408.03491}{arXiv:2408.03491v2}
+(2024), Proposition~4.3, p.~10.
+
+\bibitem{LS}
+X. Li and B. Szegedy,
+\emph{On the logarithmic calculus and Sidorenko's conjecture},
+Acta Math. Hungar. \textbf{177} (2025), 450--463.
+\href{https://doi.org/10.1007/s10474-026-01582-2}{Journal record}.
+Definition~3.2 is cited from
+\href{https://arxiv.org/abs/1107.1153}{arXiv:1107.1153v1} (2011),
+p.~6.
+
+\bibitem{LX}
+R. Li and C. Xu, \emph{Counterexamples to the KNRS conjecture from
+subdivisions of $K_4$},
+\href{https://hexagonmath.org/2612.01621v1}{Hexagon 2612.01621v1}
+(2026), \S\S10.1--10.2, pp.~24--25.
+
+\bibitem{Zhao}
+Y. Zhao, \emph{Conjugacy class averages and Sidorenko's conjecture},
+\href{https://arxiv.org/abs/2606.15368}{arXiv:2606.15368v1}
+(2026), Theorem~1.3, p.~4, and pp.~14--15.
+\end{thebibliography}
+\end{document}

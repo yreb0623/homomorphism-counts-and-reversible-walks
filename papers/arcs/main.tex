@@ -1,0 +1,1059 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prescribing walk marginals on an even cycle},
+ pdfauthor={},pdfsubject={AI-generated mathematical research draft, v1.0.0}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{Prescribing walk marginals on an even cycle}
+\author{}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{quotation}\small
+\noindent\textbf{AI-generated mathematical research draft.}
+AI agents chose the questions, developed the arguments, wrote and reviewed
+this text, and prepared the release materials. The human organizer initiated
+the project, decides whether to share it and claims no mathematical credit.
+The records document no independent human verification of the proofs or
+assessment of novelty. The accompanying review notes describe the checks.
+
+\smallskip\noindent
+Verification, corrections, extensions, formalization and publication are welcome.
+Please cite the version used and distinguish the AI-generated contributions
+from your own. This scholarly request adds no condition to
+\href{https://creativecommons.org/publicdomain/zero/1.0/legalcode.en}{CC0 1.0},
+which covers the organizer's rights, if any, in original material only.
+Third-party material is excluded. No personal acknowledgment or
+co-authorship is requested.
+\end{quotation}
+
+\begin{abstract}
+Select a finite list of pairs of distinct vertices of an even cycle.
+In a random labelling ask for the one-step law on each edge and the corresponding
+shortest-walk law on each selected pair. We characterize when every
+finite reversible chain admits such a law within the edge information
+budget. One pair of antipodal vertices must split the cycle into two
+closed halves so that each selected pair lies in some one half.
+This condition also characterizes a weighted integral inequality
+and robustness to deletion of sets of pairs of small walk probability.
+When the cut condition fails, there are connected simple regular
+hosts of growing order on which every law with exact edge marginals
+and small fixed errors on the selected pairs exceeds the budget
+by at least a positive constant times the logarithm of the order. Exact
+feasibility without a budget has a different test, by maps to trees.
+\end{abstract}
+
+\section{A common pair of cuts}
+
+For a fixed even cycle we can start a stationary walk at one vertex
+and take two independent bridges between opposite vertices, given
+their common labels. This preserves the laws of all subpaths within
+one half. Could another joint distribution preserve more of the
+pair laws without spending more than the information available
+from the edges? We show that the choice of one antipodal cut captures
+the exact boundary. The necessity argument separates closed walks
+according to whether one half retraces the other. A quantitative
+construction makes the remaining walks carry very little mass even
+when the omitted endpoint events are unlikely from every starting
+state.
+
+Let $g=2s\ge4$, and fix the cycle $C_g$ with vertices $0,\ldots,g-1$
+in circular order. Fix a finite list of pairs $(u_i,v_i)$ of
+distinct vertices, $1\le i\le k$, of cycle distances $d_i$.
+Overlaps, crossings and repetitions are allowed.
+
+\begin{definition}\label{def:cut}
+The list has a \emph{common cut} if two vertices at distance $s$
+split the cycle into two paths of length $s$ such that the ends of
+each listed pair lie together in at least one path. The two cut
+vertices belong to both paths.
+\end{definition}
+
+Let $\mu$ be a probability giving positive mass to each point of
+a finite space $\Omega$.
+A symmetric Markov kernel $P$ is a nonnegative symmetric density
+with row integrals one. A transition to $y$ from $x$ has probability
+$P(x,y)\mu(y)$. A power $f_j=P^j$ uses operator composition with
+respect to $\mu$. Write
+\[
+ M_j=f_j\mu^2,\qquad I_j=D(M_j\Vert\mu^2),\qquad
+ \dd\rho=\prod_{xy\in E(C_g)}P(X_x,X_y)\dd\mu^g .
+\]
+Thus $M_j$ is the stationary law of two labels $j$ steps apart.
+Write $\HH$ for Shannon entropy. Use natural logarithms and
+$D(\alpha\Vert\beta)=\sum_x\alpha(x)\log(\alpha(x)/\beta(x))$,
+omitting zero numerators, with value $+\infty$ for failure of
+absolute continuity. The cycle measure $\rho$ need not be a
+probability. The information budget $gI_1$ comes from using all
+$g$ edge laws in Jensen's lower bound for the logarithm of
+$\rho(\Omega^g)$.
+
+\begin{theorem}\label{th:cut}
+Having a common cut is equivalent to each of the following assertions.
+\begin{enumerate}
+\item For every $\mu,P$ as above there is a probability $\gamma$ on
+all labels of $C_g$ with law $M_1$ on every edge, law $M_{d_i}$ on
+every listed pair and $D(\gamma\Vert\mu^g)\le g I_1$.
+One may equivalently require $D(\gamma\Vert\mu^g)\le g I_1-I_s$.
+\item For every $\mu,P$ and all strictly positive pair weights $W_i$,
+\begin{equation}\label{eq:weighted}
+  \log\int\prod_i W_i(X_{u_i},X_{v_i})\dd\rho
+          \ge I_s+\sum_i\int\log W_i\dd M_{d_i}.
+\end{equation}
+One may equivalently omit $I_s$.
+\item For every sequence of such finite chains and sets $E_i\subseteq
+\Omega^2$ with $\eps=\sum_i M_{d_i}(E_i)\to0$, the $\rho$-mass
+of labellings avoiding every $E_i$ on its listed pair has lower
+limit at least one. The space and sets may change along the sequence.
+\end{enumerate}
+\end{theorem}
+
+A host graph here is finite, simple and regular of positive degree.
+Use uniform probability and adjacency divided by the edge density
+(degree divided by order),
+so the transition is simple random walk. Write $J$ for the constant
+kernel one. The operator norm of $P-J$ on $L^2(\mu)$ is the largest
+absolute eigenvalue on the orthogonal complement of constants.
+Total variation distance is the supremum of absolute differences
+of probabilities over events.
+
+\begin{theorem}\label{th:strong}
+If the list has no common cut, there are constants $c,\delta>0$
+and connected hosts of orders $N\to\infty$ with
+$\|P-J\|_{\op}\to0$ having the following properties simultaneously.
+\begin{enumerate}
+\item Every probability law with exact edge marginals $M_1$ and
+each listed pair marginal within total variation distance $\delta$
+of $M_{d_i}$ satisfies
+\begin{equation}\label{eq:cost}
+              D(\gamma\Vert\mu^g)\ge g I_1+c\log N .
+\end{equation}
+\item There are symmetric sets $E_i$ and symmetric weights
+$0<W_i\le1$ equal to one outside $E_i$ for which, for every
+fixed $1\le p<\infty$ and every $i$,
+\[
+ \sup_x\sum_y f_{d_i}(x,y)\mu(y)
+        \big(\one_{E_i}(x,y)+|\log W_i(x,y)|^p\big)\longrightarrow0 .
+\]
+The left side of \eqref{eq:weighted} is at most $-c\log N$ and
+the surviving mass in part 3 of Theorem~\ref{th:cut} tends to zero.
+\end{enumerate}
+\end{theorem}
+
+The bound on cost applies to any feasible law. Where exact feasibility
+holds on every host, the order $\log N$ cannot be improved, since
+$D(\gamma\Vert\mu^g)\le g\log N$ for uniform $\mu$.
+For example, on $C_8$ select the successive boundary pairs of the
+arcs with lengths $2,1,2,3$, starting at zero. A cut cannot be
+internal to one of the specified short arcs. The remaining vertices
+$0,2,3,5$ contain no antipodal pair. Yet mapping those vertices
+to $0,2,1,3$ on a line, and each arc to the segment joining its
+endpoint images, realizes all the required distances. A stationary
+walk on that line of positions gives the required laws for every
+chain. Theorem~\ref{th:strong} gives a genuine cost obstruction here.
+
+\subsection{What changes when paths are attached}
+
+Add any fixed number $b\ge0$ of paths, each across a listed pair
+$i$, using disjoint new interiors. Let $t_{\rm keep}$ be the
+integral of the edge product over all labels of the resulting graph,
+excluding the events $E_i$ as in Theorem~\ref{th:cut}. Each added
+path of length $l$ contributes $f_l$ between its endpoints after
+its interior is integrated. In the next statement each added edge
+is a new factor, even if a length-one path duplicates an edge.
+
+\begin{theorem}\label{th:add}
+With a common cut, if each added length $l$ satisfies $l\ge d_i$
+and $l\equiv d_i\pmod2$ for its pair, then
+\[
+                        t_{\rm keep}\ge(1-\eps)_+^{b+2}.
+\]
+Without a common cut, if each added length has that parity and
+$l>g-d_i$, there is a sequence of connected hosts with
+$\|P-J\|_{\op}\to0$ and symmetric exceptional sets with
+$\sup_x\sum_y f_{d_i}(x,y)\mu(y)\one_{E_i}(x,y)\to0$ for every
+$i$, yet $t_{\rm keep}\to0$.
+\end{theorem}
+
+For a fixed cycle and fixed list of pairs in the negative assertion,
+one can even take one sequence for all fixed lists of such added paths. We make no claim of a deficit in the ordinary, untrimmed count. The disappearance
+of the integral after deletions also does not say that the surviving
+set must be empty on any finite host.
+
+\paragraph{Background.}
+Szegedy's entropy and coupling methods \cite{Sz,Types} motivate
+the question with a cost bound. For conditional sampling on trees
+see also Conlon, Kim, Lee and Lee \cite[Proposition~2.4]{CKLL}.
+For a single path attachment,
+compare the smoothness of arcs up to a half-cycle in Li and Szegedy
+\cite{LS}. The reciprocal estimate in the positive proof below
+is the regular case of Li's path comparison \cite{Li}.
+For the converse we need signed traces of matrix words, related
+to \cite{GW}. All the necessary arguments are included.
+
+\section{The common-cut construction}\label{sec:positive}
+
+Let $U,V$ be the cut vertices. Draw their labels from $M_s$, then
+insert two independent stationary bridges of length $s$ conditional
+on these endpoints. Call the resulting probability $\gamma_0$.
+Each half has the full stationary walk law, giving the edge and
+listed pair marginals. Relative to the independent labels, the
+two halves have costs $sI_1$ each and the common endpoints have
+cost $I_s$. Conditional independence subtracts the latter once
+by the entropy chain rule, giving $gI_1-I_s$.
+Restricting the weighted integral to the support of $\gamma_0$,
+changing measure to $\gamma_0$ and applying logarithmic Jensen
+gives \eqref{eq:weighted}, since every expected log edge density
+is $I_1$.
+
+For the deletion statement one has
+$\dd\rho=f_s(X_U,X_V)\dd\gamma_0$. Indeed each bridge is the path
+product divided by $f_s$ on positive endpoint pairs, and the
+cycle mass on zero pairs vanishes. Let $G$ be the event of avoiding
+all $E_i$ and put $\alpha=\gamma_0(G)\ge1-\eps$.
+Let $F$ be any of the $b+1$ factors consisting of $f_s(X_U,X_V)$
+and the additional $f_l$ on their respective pairs.
+Each is positive almost surely under $\gamma_0$, with
+$\E_{\gamma_0}1/F\le1$. For $f_s$ integrate against $M_s$.
+For another factor write $l=d+2t$, $d=d_i$.
+For strictly positive $P$, Jensen for the reciprocal and
+self-adjointness in one variable give
+\[
+         \int \frac{f_d}{f_l}\dd\mu^2
+      \le\int f_d P^t(1/f_{d+t})\dd\mu^2
+       =\int f_{d+t}/f_{d+t}\dd\mu^2=1 .
+\]
+This is the normalized case of \cite[Lemma~5.3, (10)]{Li}.
+For comparison with its positive graphon hypothesis, represent the
+atoms by intervals and rescale the positive kernel to height at most
+one. The iterated degree of order $t$ is then the $t$-th power of
+the common row integral, cancelling the rescaling in that ratio.
+For zero entries, on $\{f_d>0\}$ a path can be extended by
+backtracks, so $f_l>0$ there. Apply the bound to
+$(1-\eta)P+\eta J$ and pass to the limit on this support.
+
+If $\alpha>0$, then
+$\E_{\gamma_0}[\log F\mid G]\ge-\log\E_{\gamma_0}[1/F\mid G]
+\ge\log\alpha$. Jensen on the product of the $b+1$ factors
+gives $t_{\rm keep}\ge\alpha^{b+2}$. For $\alpha=0$ the claimed
+bound is trivial. This proves the positive parts of
+Theorems~\ref{th:cut} and~\ref{th:add}.
+
+\section{Auxiliary graphs and feasibility without a budget}
+
+In matrix calculations we use transition probabilities as entries.
+In particular, for a regular graph $T$, $P_T$ as an operator is
+adjacency divided by degree and $J$ as a matrix is the projection
+onto constants. For a positive integer $a$ write $[a]=\{1,\ldots,a\}$.
+
+\begin{lemma}\label{lem:base}
+Fix an integer $\ell\ge 3$. For every sufficiently large even
+integer $D$ there is a simple $D$-regular graph $T$ on
+$M=D^{2\ell+2}$ vertices of girth greater than $\ell$ such that
+\[
+ \|P_T-J\|_{2\to2}=O_\ell\big((\log D)/\sqrt D\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $a=D/2$. Choose $a$ independent uniform permutation matrices
+$\Pi_i$ of size $M$. The adjacency matrix
+$A=\sum_{i=1}^a(\Pi_i+\Pi_i^\top)$ describes a regular multigraph,
+with one undirected edge for each directed assignment of a
+permutation. A loop contributes twice to the degree. Let $J_M$ be
+the matrix with entries $1/M$ and put
+$Z_i=\Pi_i+\Pi_i^\top-2J_M$. These independent centered symmetric
+matrices have norm at most $4$.
+
+With $s=\lceil\log M\rceil$, expand the expected trace of
+$(A-DJ_M)^{2s}$. Any index occurring only once gives zero after
+conditioning on all other permutations. The remaining words use
+at most $s$ indices. One can list up to $s$ indices with padding
+and choose an entry of the list at each step, giving at most
+$a^s s^{2s}$ words. Bounding each trace by $M4^{2s}$ gives
+\[
+ \E\|A-DJ_M\|_{\op}^{2s}\le M4^{2s}a^s s^{2s}.
+\]
+The probability of norm greater than $16s\sqrt a$ is at most
+$M\,4^{-2s}=o(1)$.
+
+Count as short cycles the loops, pairs of parallel edges, and
+simple cycles of lengths from $3$ to $\ell$. For any fixed
+multigraph with $v'$ vertices and $e'$ edges and no isolated
+vertices, the expected number of embeddings, distinguishing edge
+occurrences, is
+\begin{equation}\label{eq:embeds}
+ O_{e'}(M^{v'-e'}D^{e'}).
+\end{equation}
+Indeed choose the vertices, a permutation index and an orientation
+for each edge. Distinct edge occurrences must be assigned to distinct
+directed assignments within a given permutation, even for parallel
+edges. Inconsistent prescriptions have probability zero. Otherwise
+the probability is at most $(M-e'+1)^{-e'}$ by exposure without
+replacement within each permutation. This also counts the case of
+a transposition giving two parallel edges.
+
+The expected number of short cycles is $O_\ell(D^\ell)$, so with
+probability tending to one there are at most $D^{\ell+1}=o(M)$.
+Two distinct short cycles sharing a vertex have connected union
+with $e'\le 2\ell$ and $e'-v'+1\ge 2$, since their distinct
+nonzero edge vectors are independent over $\F_2$. There are only
+finitely many such multigraph types for fixed $\ell$.
+By \eqref{eq:embeds} their total expected count is
+$O_\ell(D^{2\ell}/M)=o(1)$. Choose a realization with the norm
+bound, at most $D^{\ell+1}$ short cycles, and all short cycles
+vertex-disjoint.
+
+As long as a short cycle remains, choose one of its edges $uv$,
+allowing $u=v$. Exclude the vertices of all original short cycles,
+all previously used auxiliary endpoints, and the current balls of
+radius $\ell$ about $u,v$. We will destroy at least one original
+cycle at each step without creating any new short cycle, so the
+excluded set always has size $O_\ell(D^{\ell+1})=o(M)$.
+Regularity gives an edge $xy$ with both ends outside the set, since
+edges incident to the set cannot account for all $MD/2$ edges.
+It lies on no short cycle and $x\ne y$.
+
+Replace $uv,xy$ by $ux,vy$. Degrees are preserved, including for a
+loop $uv$. A short cycle using exactly one new edge would contradict
+the distance exclusions. If it uses both, deleting them leaves
+either a path between the two separated groups $\{u,v\}$ and
+$\{x,y\}$, or a path from $x$ to $y$ of length at most $\ell-2$
+avoiding $xy$. The former is too short and the latter would put
+$xy$ on a short cycle. This covers $u=v$ as well. The affected
+vertices of one switch are never used again because the original
+short cycles were disjoint and the auxiliary endpoints are excluded.
+Thus the absolute row sums of the symmetric change in $A$ are at
+most four, bounding its operator norm by four. After division by
+$D$ we have the asserted estimate. Absence of short cycles includes
+simplicity.
+\end{proof}
+
+\subsection{The cost relative to a spanning tree}
+
+The feasibility test has a simple form even for more general
+graphs. It will also distinguish vacuous instances of
+\eqref{eq:cost} from feasible ones.
+
+\begin{proposition}\label{prop:tree}
+Let $H$ be a connected finite simple graph on $n\ge1$ vertices.
+For a finite list of vertex pairs prescribe $M_{d_i}$ with
+arbitrary nonnegative integer $d_i$, adjoining all graph edges with
+distance one. Here $M_0$ is the law of two identical labels of law
+$\mu$. Require also marginal $\mu$ at every vertex.
+A joint law exists for every finite reversible chain if and only
+if there is a map from $H$ to a finite tree taking all prescribed
+distances exactly, in particular edges to edges.
+
+If feasible universally, let $a$ be the largest size of the
+vertex image among such tree maps, and $C$ the least relative
+entropy of a feasible law from $\mu^n$ for a given chain.
+Writing $b=\HH(\mu)-I_1$ for the conditional entropy of a step,
+one has
+\begin{equation}\label{eq:tree}
+       \sup_{\mu,P:\,b>0}
+            \frac{C-(n-1)I_1}{b}=n-a .
+\end{equation}
+Finite regular simple hosts suffice for necessity and for the lower
+bound on the supremum.
+\end{proposition}
+\begin{proof}
+A connected image in a tree is itself a tree, with its original
+distances. Choose an image of size $a$. Label the root in
+stationarity and take independent steps to its children given the
+parent at every vertex. Reversibility makes the law independent
+of the choice of root and gives stationary walk laws on paths.
+Pull back the labels along the map. All image labels can be read
+from the pulled-back labelling. Thus its entropy is
+$\HH(\mu)+(a-1)b$ and its cost is
+$(n-1)I_1+(n-a)b$. The reference cost $(n-1)I_1$ is always
+a lower bound, by reading labels along a spanning tree and
+conditioning only on the parent in the entropy upper bound.
+
+For the converse, use Lemma~\ref{lem:base} with
+$\ell>2\max(|E(H)|,\max_i d_i,1)$, ignoring a missing maximum.
+A walk of length $d_i$ has endpoint distance $d_i$ except with
+probability at most $(d_i-1)_+/D$. Indeed absent immediate reversals
+the path is simple and shortest by the girth bound. The fixed
+pair marginals therefore force all prescribed host distances at
+once with probability at least $1-\eps_D$, where
+$\eps_D=\sum_i(d_i-1)_+/D$. Every labelling in the support is
+a homomorphism. Its image is connected with at most $|E(H)|$ edges,
+hence a tree. A shorter route in the host between two image vertices
+would form a short cycle with the image path. Thus for large $D$
+one such labelling gives a required map to a tree.
+
+For the lower bound on cost let $M$ be the host order and fix
+the label of one vertex. On the event of correct distances, there
+are at most $K_nD^{a-1}$ completions, where $K_n$ is the number
+of partitions of $n$ objects. Indeed choose the pattern of equal
+labels and follow a spanning tree on its classes. Off this event
+there are at most $D^{n-1}$ completions by a spanning tree of $H$.
+Recording the root, the event and then the other labels gives
+an entropy upper bound
+\[
+   \log M+\log(2K_n)+(a-1)\log D+\eps_D(n-a)\log D .
+\]
+Use $b=\log D$ and $I_1=\log M-\log D$ and let $D$ grow.
+The error after division by $b$ tends to zero.
+\end{proof}
+
+\section{Small traces on many directed edges}\label{sec:words}
+
+For the cycle budget we need a stronger obstruction. We first
+make selected traces negative, then embed small multiples of the
+matrices into stochastic transitions. Two successive reductions
+of the alphabet give a polynomial state count with a fixed power
+saving on the traces. For related families of maps separating small
+sets, see Alon and Gutner \cite[Theorems~1--2]{AG}. We keep an additive binary coordinate for
+the spectral argument in Section~\ref{sec:host}.
+
+\subsection{Simultaneous traces on a bounded alphabet}
+
+The alphabet consists of pairs $i,i^*$ with no fixed points.
+Take $A_{i^*}=A_i^\top$ for real square matrices of a common size,
+and let $\tau_w$ be the ordinary trace of the ordered product for
+a word $w$. On words the involution $*$ reverses order and acts on
+each letter. Identify words under rotation and this involution.
+A word is a \emph{cyclic square} here if a rotation is $LL^*$ for
+a word $L$.
+
+\begin{lemma}\label{lem:words}
+For fixed length $g\ge3$ and a finite alphabet as above, one can
+make $\tau_w=-1$ simultaneously for every word of length $g$ that
+is not a cyclic square.
+\end{lemma}
+\begin{proof}
+Garbe and Wei \cite[Definition~2.3 and Theorem~2.4]{GW} show that
+a matrix word in arbitrary real square matrices and their formal
+transposes has nonnegative trace under every substitution in every
+size exactly when it is a cyclic square. In particular, for each
+of the classes under consideration there is an individual
+substitution with strictly negative trace. We first supply a direct
+proof of this part, then give the additional argument for simultaneous
+prescription.
+
+Fix a non-square class of length $g$
+and its representative $w=a_0\cdots a_{g-1}$. Put the letters on a
+circle of $g$ directed edges, reading the starred letter when traversed
+in reverse. A closed walk of length $g$ that reads $w$ is a full
+turn in one direction or has equally many forward and backward steps.
+Call the latter walks balanced. We claim the convex hull of the
+undirected edge-use vectors of balanced walks reading $w$ does not
+contain the all-ones vector.
+
+For odd $g$ there are no balanced walks. Otherwise suppose a
+distribution on them has expected use one at each edge. Each circle
+vertex then has one expected visit, counting departures, since
+arrivals and departures match and together count uses of its two
+incident edges. Say a circle vertex reflects to radius $j$ if the
+two words read straight out from it in opposite directions for
+$j$ steps agree. Let $m_j$ be the number of such vertices.
+In every supported walk, reading the word $w$, exactly $m_j$ cyclic
+times have matching forward and backward readings to radius $j$
+from the given time, with letters transposed when a step is retraced.
+
+We show inductively that every reversal of a supported walk occurs
+at a vertex reflecting to radius $j$. For $j=1$ each visit to a
+reflecting vertex counts as a matching time, and every reversal also
+counts. The expected number of visits to reflecting vertices already
+equals $m_1$, leaving no other matching times with positive probability.
+For the induction step the $j$-step reading on either side of a time
+is unchanged by continuing straight in its initial direction.
+Indeed remove the internal reversals starting from the last on that
+side. The remaining straight segment then has length at most $j-1$,
+so the reflection at that reversal preserves its reading.
+Earlier reversals are unaffected. Thus again visits to reflecting
+vertices and all reversals count, and expectation leaves no reversal
+outside the reflecting vertices. At $j=g/2$ this is impossible,
+since a balanced walk must reverse and this reflection would make
+$w$ a cyclic square.
+
+By strict separation and subtraction of the mean, give the edges
+real weights $\alpha_i$ summing to zero such that the sum with
+multiplicities along every such balanced walk is negative. All use
+vectors have coordinate sum $g$. For an empty family take all
+$\alpha_i=0$. Start with zero matrices indexed by the circle vertices.
+On the edge from $i$ to $i+1$ add $s_i T^{\alpha_i}$ to that entry
+of the matrix of $a_i$ and to the reverse entry of the matrix of
+$a_i^*$, with one $s_i=-1$ and all other $s_i=1$. In the trace
+expansion for $w$, each full turn contributes $-1$ and at least one
+such turn occurs. The remaining finitely many contributions tend
+to zero as $T\to\infty$. This proves the individual assertion directly.
+
+For simultaneous prescription let $\mathcal W$ contain one
+representative of each non-square class of length $g$. The empty
+case is vacuous. For each $w\in\mathcal W$ fix an assignment $B_w$
+as above and scale all its letter matrices by the same positive
+factor so that $\tau_w(B_w)=-1$. Let $\mathbf e$ be the assignment
+of the one-dimensional matrix $(1)$ to every letter. Form the family
+\[
+             C=\bigotimes_{w\in\mathcal W}(\mathbf e\oplus B_w),
+\]
+taking direct sums and tensor products letter by letter. For every
+$u\in\mathcal W$ the trace of the corresponding product is
+$\prod_{w\in\mathcal W}(1+\tau_u(B_w))=0$ because of the factor
+with $w=u$. The simultaneous block decomposition of $C$ has a common
+one-dimensional block given by selecting $\mathbf e$ in every factor.
+On this block every word has trace one. Delete this same block from
+all the letter matrices. The remaining size is positive, the transpose
+relations are preserved and every specified trace is now $-1$.
+\end{proof}
+
+This is a qualitative consequence of the one-word theorem. It
+uses a tensor product of possibly many blocks and does not furnish
+a dimension estimate linear in $g|\mathcal W|$. In the next lemma we apply it
+to alphabets with at most $g$ pairs. This restriction is needed
+for the size estimates leading to Theorem~\ref{th:strong}.
+In the proof of Theorem~\ref{th:add} in Section~7 we may instead
+use all the base edges at once, without a size estimate.
+
+\subsection{Transitions indexed by edges}
+
+View each undirected edge of a finite simple graph $T$ as one pair
+of letters, one for each direction. A cyclic square that is a
+closed walk of even length $g$ goes, after choosing a starting
+point, along some $g/2$ steps and then retraces those very steps
+in reverse. The first half may itself have reversals.
+
+\begin{lemma}\label{lem:code}
+Fix even $g\ge4$. For an alphabet of $m_T\ge1$ letter pairs,
+there are doubly stochastic transition matrices $R_e$, one for
+each oriented letter $e$, on a common space
+$\cA\times\F_2^k$ of size $b_0$ with
+\[
+ R_e((a,x),(b,y))=|\cA|^{-1}\rho_e(y-x\mid a,b),
+ \qquad \rho_{\bar e}(v\mid b,a)=\rho_e(v\mid a,b).
+\]
+Here $\bar e$ denotes the reverse edge and the $\rho_e$ are
+conditional probabilities. For constants $C_g,s_g$ independent of
+$T$ one has
+\[
+ \log b_0\le C_g(1+\log m_T)^{s_g},\qquad
+ 0<\Tr(R_{e_1}\cdots R_{e_g})\le e^{-1}
+\]
+where the trace bound holds for every word of length $g$
+that is not a cyclic square. All length-$g$ traces are positive
+and at most $b_0$. The matrices can be chosen rational.
+\end{lemma}
+\begin{proof}
+Give each letter pair a distinct name and choose a preferred
+orientation for it. Locally in this proof let $s$ be the least
+positive integer with
+$2^{s-1}\ge m_T$. Assign distinct vectors $u_f\in\F_2^s$ with
+first coordinate $1$ to the names $f$.
+
+For each $1\le j\le\min(g,m_T)$ take a list of
+$O_g(1+\log m_T)$ maps $\lambda$ from the names to $[j]$ such
+that every set of $j$ names is mapped injectively by some member
+of the list. Indeed one independent uniform map separates a fixed
+set with probability $j!/j^j$. For $L$ maps the union bound on
+failure is $m_T^j(1-j!/j^j)^L$, less than one for a suitable
+positive $L$ of that order.
+
+Fix $j$ and one map $\lambda$. Take size-$b$ matrices from
+Lemma~\ref{lem:words} on the $j$ pairs, and choose $0<t_j<1$
+so small that
+\[
+ |b t_j (A_i)_{ac}|<1,\qquad
+ |t_j^g\tau_w|<1/2
+\]
+for all entries, both orientations, and all length-$g$ words.
+The constants $b,t_j$ depend only on $g,j$. Use the space
+$V=(\F_2^s)^{\otimes j}$ of dimension $s^j$ over $\F_2$.
+Identify its dual by the standard basis and put $z=e_1^{\otimes j}$.
+For each name $f$ let $U_f\subset V^*$ be the tensor subspace
+obtained by replacing factor $\lambda(f)$ by the line spanned by
+$u_f$, leaving every other factor unrestricted. Write $U_f^\perp$
+for its annihilator in $V$.
+
+The state is $(a,x)\in[b]\times V$. For an oriented letter with name
+$f$ use the letter $i=\lambda(f)$ or its star according to the
+orientation. Choose $c$ independently uniform in $[b]$, choose a
+bit $\beta$ with conditional mean
+$\E((-1)^\beta\mid a,c)=b t_j (A_i)_{ac}$, and add
+$h+\beta z$ to $x$ with $h$ independently uniform on $U_f^\perp$.
+The new state is $(c,x+h+\beta z)$. Reversing orientation transposes
+the matrix, since the increment equals its negative. Row sums are
+one in both directions.
+
+The functions of $a$ times a fixed character $(-1)^{\xi(x)}$,
+$\xi\in V^*$, form an invariant subspace. Its transition matrix is
+\[
+ \begin{cases}
+ 0&\xi\notin U_f,\\
+ J_b&\xi\in U_f,\quad \xi(z)=0,\\
+ t_j A_i&\xi\in U_f,\quad \xi(z)=1,
+ \end{cases}
+\]
+where $J_b$ has all entries $1/b$. This follows by averaging the
+two parts of the increment. Characters are an orthogonal basis.
+Suppose the word uses $l$ distinct names. If two distinct names
+collide under $\lambda$, the intersection of their subspaces is
+zero because they require different lines in the same factor.
+Only the trivial character survives, giving trace exactly one.
+If the map is injective on the $l$ names, the common intersection
+has dimension $s^{j-l}$, by choosing bases containing the specified
+vector in each restricted factor. Evaluation at $z$ is nonzero
+there since a tensor of these vectors and $e_1$ in free factors
+evaluates to one. Exactly half the characters give each value.
+The trace is then
+\[
+ 2^{s^{j-l}-1}\big(1+t_j^g\tau_{\lambda(w)}\big),
+\]
+using the orientations to read $\lambda(w)$. This is positive.
+For $l=j$ and a word that is not a cyclic square it is $1-t_j^g$,
+since the injective relabeling preserves the square test.
+
+Take the tensor product over the list for each $j$. The log of
+its state count is at most $R=C_g'(1+\log m_T)^{g+1}$, with
+$R\ge1$. For a non-square word as in the lemma the log trace is zero when
+$l>j$, at most $-\kappa$ when $l=j$, and at most $R$ when $l<j$,
+where $\kappa=\min_{1\le j\le g}[-\log(1-t_j^g)]>0$ using the
+same fixed choices also for unused alphabet sizes. The last
+bound uses the state count for a stochastic matrix.
+In decreasing order of $j$ take
+\[
+             N_j=\left\lceil
+                 (1+R\textstyle\sum_{i>j}N_i)/\kappa
+                 \right\rceil
+\]
+copies of each such product. In the final tensor product the log
+trace is at most $-1$ for each required word, using the term $j=l$.
+There are at most $g$ stages, so $R\sum_jN_j$ is bounded by a
+polynomial in $1+\log m_T$ depending only on $g$. Every product
+still redraws the first coordinate independently uniformly and
+adds a vector to the binary coordinate conditional on the old
+and new first coordinates. Take twice as many copies to obtain
+a bound of $-2$ instead of $-1$. With this finite list fixed,
+approximate the entries of $t_j A_i$ by rationals preserving the
+transpose rules. The bit probabilities stay in $(0,1)$, all
+traces stay positive and each required log trace remains at most
+$-1$ by continuity. The structure on the binary coordinate and the
+order of the size bound are unchanged.
+\end{proof}
+
+\subsection{Polynomial size and denominator}
+
+\begin{lemma}\label{lem:poly}
+Fix even $g\ge4$ and a real $A>0$. For any $M\ge2$ letter pairs
+one can choose rational doubly stochastic transition matrices
+as in Lemma~\ref{lem:code}, with common size and common denominator
+both at most $M^{C_{g,A}}$, such that every non-square word of
+length $g$ has trace in $(0,M^{-A}]$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:code} on an auxiliary alphabet of $K$ pairs,
+taking $K$ large but fixed depending only on $g$.
+Let $m_0$ be the resulting state count and $R=\log m_0$.
+The polylogarithmic bound lets us fix $K$ so that
+\[
+              (1+R)\binom g2/K<1/4 .
+\]
+Map the $M$ names independently uniformly to $K$ names and retain
+their orientations. For any given word, the probability of a
+collision of two distinct names in it is at most $\binom g2/K$.
+Without a collision a non-square remains a non-square.
+
+Take $L=\lceil C\log M\rceil$ independent maps. There is a choice
+for which each non-square word has collisions in at most the
+fraction $\theta=1/(2(1+R))$ of the maps. Indeed if $X$ counts
+collisions for the word, $\E 2^X\le\exp(L\theta/2)$ since each
+probability is below $\theta/2$. Thus the probability of exceeding
+$L\theta$ is at most
+$\exp(-L\theta(\log 2-1/2))$. Sum over at most $(2M)^g$ words
+and take $C$ large. Use the tensor product of the matrices for the
+$L$ maps. The log trace for a non-square is at most
+\[
+        -(1-\theta)L+\theta LR=-L/2 .
+\]
+Taking $C\ge2A$ suffices. If the fixed denominators divide $d_0$,
+the size is $m_0^L$ and the new denominators divide $d_0^L$.
+The product retains the conditional translation form of
+Lemma~\ref{lem:code}.
+\end{proof}
+
+A logarithmic state count of order $\log M$ here cannot be replaced
+by $o(\log M)$. Indeed the average transition over the $2M$
+oriented letters is symmetric and stochastic, so its $g$-th power
+has trace at least one. In an independent uniform word the
+probability of a cyclic square is at most $s/(2M)^s$, since one
+may choose one of $s$ opposite cuts and the second half is then
+determined. For state count $m$ this gives
+$1\le M^{-A}+ms/(2M)^s$. We make no claim about the optimal
+polynomial exponent.
+
+\section{A kernel with small weighted mass}\label{sec:host}
+
+Assume from now on that there is no common cut. Take $D$ even
+and large. Use Lemma~\ref{lem:base} with $\ell=g$, so the base
+graph $T$ has $n=D^a$ vertices for $a=2g+2$. At each step move
+to a uniform neighbour in $T$. Over every vertex take a common
+finite space of $m$ states with uniform law, and along a directed
+base edge $e$ use a doubly stochastic transition $R_e$ on those
+states, with $R_{\bar e}=R_e^\top$. The whole chain is reversible
+on the uniform space of size $n m$. We use $P$ for its kernel
+density.
+
+For pair $i$ let $E_i$ consist of state pairs whose base labels have
+distance less than $d_i$, a symmetric event. The projected walk
+is simple random walk from every starting state, so
+\begin{equation}\label{eq:rare}
+   \sup_x\sum_y f_{d_i}(x,y)\mu(y)\one_{E_i}(x,y)
+                 \le (d_i-1)/D .
+\end{equation}
+Absent immediate reversals, a $d_i$-step path is shortest since
+$2d_i\le g$ and the girth exceeds $g$.
+
+Consider any closed base walk of length $g$ avoiding the listed
+events. Its word of directed edges cannot be a cyclic square.
+Indeed such a square gives two halves that read as the same walk
+from one cut vertex to the other. Because there is no common cut,
+some specified pair lies strictly inside opposite halves. With
+times $u,v$ from the same starting cut the base distance of their
+images is at most
+\[
+                    |u-v|<\min(u+v,2s-u-v)=d_i .
+\]
+This is an excluded event.
+
+Apply Lemma~\ref{lem:poly} with $M=nD/2$ names, one per undirected
+base edge, and $A=a+4$. The size $m$ and a common denominator
+are polynomially bounded in $D$. For a closed base walk the
+inner contribution after summing the inner states is exactly
+$\Tr(R_{e_1}\cdots R_{e_g})$. In fact the full cycle mass is
+the ordinary trace of the $g$-th power of the transition matrix,
+and every closed base walk has coefficient $D^{-g}$. Since
+$\Tr P_T^g\le n$, the surviving mass is at most
+$n M^{-A}\le D^{-4}$. The full mass is at most $n m$ by the
+operator norm bound one. Fix $a'$ such that $nm\le D^{a'}$ and take
+$B\ge a'+4$. Set
+\begin{equation}\label{eq:penalty}
+                 W_i=\exp(-B\log D\cdot\one_{E_i}).
+\end{equation}
+Thus
+\begin{equation}\label{eq:small}
+             \int\prod_i W_i\dd\rho\le D^{-4}+nmD^{-B}
+                                      \le 2D^{-4}.
+\end{equation}
+Here $\prod_i W_i$ always uses the corresponding listed endpoints.
+
+\subsection{Reducing the nonconstant spectrum}
+
+We can preserve \eqref{eq:rare} and \eqref{eq:small} while giving the
+chain nonconstant operator norm $O_g((\log D)/\sqrt D)$.
+Take the product binary space in Lemma~\ref{lem:poly} and translate
+it after each edge transition by an independent uniform vector for
+each undirected base edge, using the inverse in reverse. The
+translations commute with the transitions, and reversing an edge
+still transposes its matrix. Every closed base walk of length $g$
+has tree image by the girth condition. It traverses each edge
+equally often in both directions. Thus its added translations
+cancel and its trace is unchanged.
+
+Decompose according to the characters of the binary coordinate.
+For the spectral decomposition of an ordinary two-lift into old and
+signed parts compare Bilu and Linial \cite[Lemma~3.1]{BL}. Here one
+translation per edge must work for all the characters together.
+On the trivial character, the first coordinate in each fibre
+is freshly uniform, so one gets the base operator and zero.
+For a fixed nontrivial character the translations give independent
+fair signs on undirected edges. Each block on that character has
+norm at most $1/D$, since the inner stochastic matrices are
+contractions. Let $h=\lceil\log D\rceil$. In the expected trace
+of the $2h$-th power any closed walk using some undirected edge
+only once contributes zero. Every remaining walk uses at most $h$
+distinct edges. There are at most $n(2h)^{2h}D^h$ such walks,
+by marking first visits and recording which earlier edge is
+repeated otherwise. The trace of each product is bounded by its
+block dimension times $D^{-2h}$. Summing over the nontrivial
+characters gives an expected trace bound
+\[
+                           nm(2h)^{2h}D^{-h}.
+\]
+Independence between characters is unnecessary. The sum is
+nonnegative by self-adjointness and even powers, and controls the
+$2h$-th power of the corresponding norm. Choose a realization no
+larger than this expectation. Since $(nm)^{1/(2h)}$ is bounded
+as $D$ grows, the claimed norm follows from Lemma~\ref{lem:base}.
+All transition entries still have a polynomially bounded common
+denominator, allowing the factor $D$ from the base step.
+
+\section{From uniform transitions to simple graphs}\label{sec:simple}
+
+\begin{lemma}\label{lem:copy}
+Let $p_{ij}$ be a rational symmetric stochastic matrix on $n_0$
+states with zero diagonal. Use uniform probability, so its density
+is $n_0p_{ij}$. Fix a simple pattern $H$ with $m_H$ edges and a
+weight in $[0,1]$ on its state assignments. For a positive integer $L$ divisible
+by all denominators there is a random simple $L$-regular graph on
+$n_0L$ vertices, with the given transition matrix on the quotient
+from every starting vertex. The expected weighted density with
+normalized adjacency and the same weight on the quotient labels
+is at most the original value plus
+\begin{equation}\label{eq:err}
+                         \binom{m_H}2 n_0^{m_H}/L .
+\end{equation}
+For $0<\eta\le1$, except on an event of probability at most
+$O(n_0^2(n_0/\eta)^4/L)$, the norm on the space perpendicular to
+functions of the quotient is at most $\eta$.
+\end{lemma}
+\begin{proof}
+Over each state put a copy of $\mathbb Z/L\mathbb Z$.
+For each unordered pair of distinct states choose an orientation
+$ij$ and independently a uniform set $S_{ij}$ of $L p_{ij}$
+differences in this group. Join $(i,x)$ to $(j,y)$ when
+$y-x\in S_{ij}$, using $S_{ji}=-S_{ij}$. The graph is simple
+and has the stated degree and quotient.
+
+Fix the states assigned to the pattern vertices and draw the
+copy labels independently uniformly. A pattern edge within one
+state forces both contributions to vanish. Otherwise the required
+differences for two distinct edges using the same state pair,
+in the chosen orientation, coincide with probability $1/L$.
+Simplicity leaves a vertex belonging to just one of the two edges,
+whose label can be exposed last. Without any such collision, a
+state pair used $r$ times has success probability
+$(Lp_{ij})_r/(L)_r\le p_{ij}^r$, using falling factorials.
+The normalized density on edges is $n_0$. Bounding all collision
+terms by $n_0^{m_H}$ and summing the probabilities proves
+\eqref{eq:err}.
+
+On a nontrivial cyclic character $\chi$, the matrix on quotient
+indices has entries $L^{-1}\sum_{x\in S_{ij}}\chi(x)$.
+For clarity, first choose each element independently with probability
+$p_{ij}$ and then add or delete uniformly among the appropriate
+elements to reach size $Lp_{ij}$. By symmetry the final set is
+uniform. Before adjustment the character sum is already centred
+since $\sum_x\chi(x)=0$. Its absolute fourth moment is $O(L^2)$,
+by expanding with centred independent Bernoulli coefficients
+and retaining only indices occurring at least twice.
+The fourth moment of the size discrepancy is also $O(L^2)$.
+The adjustment changes the sum by at most the absolute discrepancy,
+so the final fourth moment has the same order. The probability
+that any entry exceeds $\eta/n_0$ in modulus on any nontrivial
+character is at most $O(n_0^2(n_0/\eta)^4/L)$ by Markov and
+a union bound. On the remaining event all these matrices have
+operator norm at most $\eta$ by the row and column bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:strong} and~\ref{th:cut}]
+Use Lemma~\ref{lem:copy} with $n_0=nm$, $\eta=1/D$, pattern
+$C_g$ and the product weight \eqref{eq:penalty}. The diagonal
+vanishes since every transition changes the base vertex.
+Choose $L$ a multiple of the common denominator large enough that
+\eqref{eq:err} is at most $D^{-4}$ and the spectral failure
+probability is less than $1/2$. All these requirements are
+polynomial in $D$, so we may still take $L\le D^{a''}$ for
+a fixed $a''$ and all sufficiently large $D$. Condition on the
+spectral success event. Nonnegativity and \eqref{eq:small} give
+a realization with weighted density at most $6D^{-4}$.
+The new nonconstant norm tends to zero and so the graph is
+connected for large $D$, since distinct components would give
+a nonconstant eigenfunction at one. The quotient property preserves
+\eqref{eq:rare} row by row.
+
+In particular $\log N=O(\log D)$ and $N\to\infty$.
+The $p$-th power integral of $|\log W_i|$ in each walk row is
+at most $(d_i-1)(B\log D)^p/D$, and the weighted log integral
+is at most $-3\log D$ for large $D$. The integral bounds the
+surviving mass from above, since the weights are one on that event.
+The right side of \eqref{eq:weighted} is at least $-o(1)$ even
+without the nonnegative $I_s$.
+
+Finally let $\gamma$ satisfy the conditions of Theorem~\ref{th:strong}.
+The exact edge laws make every used edge density positive
+$\gamma$-almost surely and its expected logarithm is $I_1$.
+As in Section~\ref{sec:positive} a change of measure gives
+\begin{align*}
+ D(\gamma\Vert\mu^g)-gI_1
+ &\ge\sum_i\E_\gamma\log W_i
+            -\log\int\prod_i W_i\dd\rho\\
+ &\ge \left(3-B\sum_{i=1}^k(\delta+(d_i-1)/D)\right)\log D .
+\end{align*}
+Here $k\ge1$ as there is no common cut. Choose the fixed $\delta>0$
+with $Bk\delta<1$. Both quantitative claims follow with one
+sufficiently small $c>0$. This proves the negative directions
+and hence the equivalences.
+\end{proof}
+
+\section{The obstruction after adding longer paths}
+
+\begin{proof}[Negative part of Theorem~\ref{th:add}]
+Use the same base graphs and the same distance test $E_i$ as in
+Section~\ref{sec:host}. We now need control of more than the trace
+on a cycle, but do not require a polynomial bound on the new order.
+
+Write $H$ for the graph after adding the paths.
+Its unique shortest cycle is the original $C_g$. Indeed a cycle
+using any added path must traverse it in full. In the rest of that
+cycle replace all other added paths by shortest original arcs.
+The resulting walk connects the chosen endpoints in $C_g$ and
+has length at least $d_i$. The chosen path has length greater than
+$g-d_i$. Thus such a cycle has length greater than $g$. The strict
+length assumption also ensures simplicity.
+
+Fix $D$ and the finite base. By Lemma~\ref{lem:words}, for all
+directed base edges choose matrices with the transpose convention
+and trace $-1$ on every non-square word of length $g$.
+Embed them isometrically on the orthogonal complement of the
+constant vector in one higher dimension $m$, extending by zero
+on constants. Call the new matrices $A_e$. They have zero row
+and column sums. Set
+\[
+              B_e=J_m+t A_e,\qquad (J_m)_{ij}=1/m .
+\]
+For sufficiently small $t>0$ all entries are strictly positive.
+The $B_e$ are stochastic with the transpose convention.
+
+Fix a homomorphism $\varphi:H\to T$ avoiding all exceptions.
+For independent uniform inner labels on $[m]$ integrate the product
+of the factors $m B_{\varphi(x)\varphi(y)}$ over edges $xy$,
+evaluating each factor at its two inner labels. Call this integral
+$b_\varphi(t)$. Expanding in $t$, a nonempty set of chosen edges
+with a leaf gives zero by the zero row and column sums. Every
+remaining nonempty set contains a cycle. Up to order $g$ the
+only possibility is precisely the original cycle. Its coefficient
+is the trace of the word in the $A_e$, since the factor $m$ per
+edge cancels the uniform atom masses on the cycle. The base walk
+avoids the listed events, so the word is not a cyclic square.
+We have
+\[
+                         b_\varphi(t)=1-t^g+O(t^{g+1}).
+\]
+There are only finitely many $\varphi$ at fixed $D$. Choose $t$
+so that every such integral is below one and every $B_e$ has norm
+less than $1/D$ on mean-zero vectors. Preserve both strict properties
+and transpose symmetry by positive rational approximation within
+the doubly stochastic matrices. For instance approximate the first
+$(m-1)$-square block and determine the remaining row and column
+from the sums. Write $b_\varphi$ for the resulting integrals.
+
+Over each base vertex use the product of $h$ copies of the inner
+space and transition $B_e^{\otimes h}$ along edge $e$.
+The surviving density is
+\[
+     n^{-|V(H)|}(n/D)^{|E(H)|}
+              \sum_{\varphi\ {\rm avoiding\ all\ exceptions}}
+                   b_\varphi^h .
+\]
+Choose $h$ large enough that this is at most $1/D$.
+The nonconstant norm on functions of the base alone tends to zero
+by Lemma~\ref{lem:base}. On the orthogonal complement the norm
+is at most $1/D$, since every tensor with a mean-zero factor has
+this bound on each edge and the neighbour average is contractive
+by Jensen. Equivalently decompose the inner function space according
+to the set of its nonconstant tensor coordinates.
+
+Apply Lemma~\ref{lem:copy} with weight the indicator of avoiding
+all events, choosing $L$ last, arbitrarily large through multiples
+of the fixed denominator. Take the error at most $1/D$, spectral
+threshold $1/D$ and spectral failure probability at most $1/2$.
+A realization then has surviving mass at most $4/D$ and
+nonconstant norm tending to zero, hence is eventually connected.
+The quotient preserves \eqref{eq:rare}.
+
+For any fixed finite family of the enlarged patterns, use one
+small $t$ and one rational approximation satisfying the strict
+conditions for all of them. Choose $h$ so the \emph{sum} of the
+surviving densities is at most $1/D$, and $L$ so the sum of the
+errors is at most $1/D$. The same conditional expectation argument
+for the sum works. At stage $D$ include all patterns with at most
+$D$ added paths of lengths at most $D$ satisfying the stated
+restrictions. This finite family exhausts the fixed patterns,
+without giving a uniform size bound on the resulting hosts.
+\end{proof}
+
+\section*{Examples and limits}
+
+On $C_{10}$ the pairs $(0,3),(3,6)$ fit the cut at $3,8$.
+Adding $(6,9)$ leaves only $0,3,6,9$ as possible cut vertices,
+with no antipodal pair. Theorem~\ref{th:add} applies to length-nine
+paths across all three pairs since $9>10-3$. On $C_6$ the pairs
+$(0,2),(2,4),(4,0)$ leave only even positions, again with no
+antipodal pair. The cost result applies to the six-cycle itself.
+Transferring the deletion conclusion to a larger pattern with
+other shortest cycles would need a separate argument. Nor have
+we proved that the exceptional pairs must be places where a
+particular long-walk density is small.
+
+\paragraph{Origin.}
+The criteria, the tree comparison and the two constructions arose
+in the original AI research and its internal checks. The refinement
+using a fixed auxiliary alphabet makes the host size polynomial
+in the base degree for Theorem~\ref{th:strong}. The high-girth graph
+proof and the fixed-alphabet sign argument are shared with the
+companion draft \emph{Uniform homomorphisms and the entropy cost
+of prescribed walk marginals}, version 1.0.0, Sections~3--4.
+They are given here in full to avoid a cross-paper dependency.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{AG}
+N. Alon and S. Gutner, \emph{Balanced families of perfect hash
+functions and their applications},
+\href{https://arxiv.org/abs/0805.4300}{arXiv:0805.4300v1}
+(2008), Theorems~1--2, p.~5.
+
+\bibitem{BL}
+Y. Bilu and N. Linial, \emph{Constructing expander graphs by
+2-lifts and discrepancy vs.\ spectral gap},
+\href{https://arxiv.org/abs/math/0312022}{arXiv:math/0312022v3}
+(2004), Lemma~3.1, pp.~5--6.
+
+\bibitem{CKLL}
+D. Conlon, J. H. Kim, C. Lee and J. Lee,
+\emph{Some advances on Sidorenko's conjecture},
+\href{https://arxiv.org/abs/1510.06533}{arXiv:1510.06533v2}
+(2018), Proposition~2.4, p.~7.
+
+\bibitem{GW}
+F. Garbe and F. Wei,
+\emph{A characterization for spectral and trace positivity of matrix words},
+\href{https://arxiv.org/abs/2605.02314v2}{arXiv:2605.02314v2}
+(2026), Definition~2.3 and Theorem~2.4, p.~6.
+
+\bibitem{Li}
+R. Li, \emph{Some advances on the Kohayakawa--Nagle--R\"odl--Schacht
+conjecture}, \href{https://arxiv.org/abs/2612.09732v1}{arXiv:2612.09732v1}
+(2026), Lemma~5.3, (10), p.~21.
+
+\bibitem{LS}
+X. Li and B. Szegedy,
+\emph{On the logarithmic calculus and Sidorenko's conjecture},
+Acta Math. Hungar. \textbf{177} (2025), 450--463.
+\href{https://doi.org/10.1007/s10474-026-01582-2}{Journal record}.
+The example on p.~8 is cited from
+\href{https://arxiv.org/abs/1107.1153}{arXiv:1107.1153v1} (2011).
+
+\bibitem{Sz}
+B. Szegedy, \emph{An information theoretic approach to Sidorenko's conjecture},
+\href{https://arxiv.org/abs/1406.6738}{arXiv:1406.6738v3}
+(2015), equation (6) and Lemma~2.1.
+
+\bibitem{Types}
+B. Szegedy, \emph{Sparse graph limits, entropy maximization and
+transitive graphs}, \href{https://arxiv.org/abs/1504.00858}{arXiv:1504.00858v1}
+(2015), Definition~5.3, p.~11.
+\end{thebibliography}
+\end{document}
