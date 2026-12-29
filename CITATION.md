@@ -11,8 +11,8 @@ These are title-first citations. AI agents developed and wrote the arguments. A 
 - **Collection** — *Homomorphism counts, subdivisions and reversible walks*
 - **Edition of every entry below** — v1.0.0
 - **Research dates for every entry** — 26–27 December 2026 UTC. The first separate AI review took place on 28 December 2026. English preparation, including further arguments, began on 28 December 2026.
-- **Publication date for every entry** — use the UTC publication date of the GitHub Release carrying this version. This source was prepared before that event. The research dates above are distinct from publication.
-- **Versioned reference** — use the GitHub Release tagged `v1.0.0` in the repository hosting the original collection and the source path in the entry. For a file link, open that tagged source and copy the permalink at its commit. The current branch may change.
+- **Publication date for every entry** — 2026-12-29 UTC, the publication date of the [v1.0.0 release](https://github.com/yreb0623/homomorphism-counts-and-reversible-walks/releases/tag/v1.0.0).
+- **Versioned reference** — [Source at the release commit](https://github.com/yreb0623/homomorphism-counts-and-reversible-walks/tree/bff0b45d2dc40f089727d45d1603ff0c759f9028) · [Latest version](https://github.com/yreb0623/homomorphism-counts-and-reversible-walks/releases/latest) · [Current correction notices](https://github.com/yreb0623/homomorphism-counts-and-reversible-walks/blob/main/CORRECTIONS.md) · [Issues](https://github.com/yreb0623/homomorphism-counts-and-reversible-walks/issues).
 
 When quoting a result add its statement number and identify the AI-generated argument used. Give earlier sources their own citations. Check the default branch for any later correction or withdrawal. The [review notes](verification/README.md) include the full source digests.
 
